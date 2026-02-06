@@ -99,8 +99,8 @@ export default function Home() {
             className="max-w-4xl"
           >
             <motion.div variants={fadeIn} className="flex items-center gap-3 mb-8">
-               <div className="h-0.5 w-12 bg-primary"></div>
-               <span className="text-xs font-bold tracking-[0.2em] text-primary uppercase">
+               <div className="h-0.5 w-12 bg-orange-600"></div>
+               <span className="text-xs font-bold tracking-[0.2em] text-orange-600 uppercase">
                  Established Excellence
                </span>
             </motion.div>
