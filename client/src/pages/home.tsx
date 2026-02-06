@@ -1,8 +1,9 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Leaf, Heart, ShieldCheck, Sun, Star, ShoppingBag, MapPin, Flame, Droplets, Mail, Phone, Instagram, Linkedin, Twitter } from "lucide-react";
+import { ArrowRight, Leaf, Heart, ShieldCheck, Sun, Star, ShoppingBag, MapPin, Flame, Droplets, Mail, Phone, Instagram, Linkedin, Twitter, CheckCircle2, Trash2, X } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -27,7 +28,6 @@ const heroImages = [
 ];
 
 const makhanaProducts = [
-  // Removed Classic Himalayan Salt from here as requested to be separate
   {
     name: "Zesty Peri Peri",
     description: "A bold, citrus-spiced blend for active palates.",
@@ -61,7 +61,8 @@ const seedProducts = [
 export default function Home() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<"makhana" | "seeds">("makhana");
-  const [cartCount, setCartCount] = useState(0);
+  const [cartItems, setCartItems] = useState<{name: string, quantity: number}[]>([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
   const { toast } = useToast();
   const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -75,11 +76,21 @@ export default function Home() {
   }, []);
 
   const addToCart = (productName: string) => {
-    setCartCount(prev => prev + 1);
+    setCartItems(prev => {
+      const existing = prev.find(item => item.name === productName);
+      if (existing) {
+        return prev.map(item => item.name === productName ? { ...item, quantity: item.quantity + 1 } : item);
+      }
+      return [...prev, { name: productName, quantity: 1 }];
+    });
     toast({
       title: "Added to Cart",
       description: `${productName} has been added to your cart.`,
     });
+  };
+
+  const removeFromCart = (productName: string) => {
+    setCartItems(prev => prev.filter(item => item.name !== productName));
   };
 
   const handleContactSubmit = (e: React.FormEvent) => {
@@ -94,12 +105,78 @@ export default function Home() {
         title: "Enquiry Sent",
         description: "We have received your message and will get back to you via email shortly.",
       });
+      
+      // Open mail client
+      window.location.href = `mailto:rvijayar5996@gmail.com?subject=Enquiry from ${contactForm.name}&body=${encodeURIComponent(contactForm.message + "\n\nFrom: " + contactForm.email)}`;
     }, 1500);
   };
+
+  const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/20">
       
+      {/* Cart Sidebar Overlay */}
+      <AnimatePresence>
+        {isCartOpen && (
+          <>
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsCartOpen(false)}
+              className="fixed inset-0 bg-black/40 z-[60] backdrop-blur-sm"
+            />
+            <motion.div 
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 20 }}
+              className="fixed right-0 top-0 h-full w-full max-w-md bg-white z-[70] shadow-2xl flex flex-col"
+            >
+              <div className="p-6 border-b border-border flex items-center justify-between">
+                <h2 className="text-xl font-sans font-black italic tracking-tight text-primary">YOUR CART ({cartCount})</h2>
+                <button onClick={() => setIsCartOpen(false)} className="p-2 hover:bg-secondary/20 rounded-full">
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              
+              <ScrollArea className="flex-1 p-6">
+                {cartItems.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center h-64 text-muted-foreground">
+                    <ShoppingBag className="w-12 h-12 mb-4 opacity-20" />
+                    <p>Your cart is empty.</p>
+                  </div>
+                ) : (
+                  <div className="space-y-6">
+                    {cartItems.map((item, i) => (
+                      <div key={i} className="flex items-center justify-between group">
+                        <div>
+                          <h4 className="font-bold text-primary">{item.name}</h4>
+                          <p className="text-xs text-muted-foreground">Quantity: {item.quantity}</p>
+                        </div>
+                        <button 
+                          onClick={() => removeFromCart(item.name)}
+                          className="p-2 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-full transition-colors"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </ScrollArea>
+              
+              <div className="p-6 border-t border-border bg-secondary/10">
+                <button className="w-full bg-primary text-primary-foreground py-4 text-sm font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors">
+                  Checkout
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-md border-b border-border/40 transition-all duration-300">
         <div className="container mx-auto px-6 h-24 flex items-center justify-between">
@@ -116,15 +193,18 @@ export default function Home() {
 
           {/* Navigation Links */}
           <div className="hidden md:flex items-center gap-10 text-sm font-bold tracking-widest text-foreground/70 uppercase">
-            <a href="#belief" className="hover:text-primary transition-colors">Who We Are</a>
             <a href="#collection" className="hover:text-primary transition-colors">Products</a>
+            <a href="#partner" className="hover:text-primary transition-colors">Partnership</a>
             <a href="#belief" className="hover:text-primary transition-colors">Why HSnack</a>
             <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
           </div>
 
           {/* Actions */}
           <div className="flex items-center gap-6">
-             <button className="relative group p-2 hover:bg-secondary/20 rounded-full transition-colors">
+             <button 
+               onClick={() => setIsCartOpen(true)}
+               className="relative group p-2 hover:bg-secondary/20 rounded-full transition-colors"
+             >
               <ShoppingBag className="w-6 h-6 text-primary" />
               <AnimatePresence>
                 {cartCount > 0 && (
@@ -139,7 +219,7 @@ export default function Home() {
                 )}
               </AnimatePresence>
             </button>
-            <a href="#contact" className="hidden sm:block bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-bold tracking-wide uppercase hover:bg-primary/90 transition-colors shadow-sm">
+            <a href="#partner" className="hidden sm:block bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-bold tracking-wide uppercase hover:bg-primary/90 transition-colors shadow-sm">
               Partner With Us
             </a>
           </div>
@@ -308,17 +388,17 @@ export default function Home() {
                 {/* Featured Product: Classic Himalayan Salt */}
                 <div className="bg-rose-50/50 p-12 md:p-16 mb-12 flex flex-col md:flex-row items-center gap-12 border border-border/40">
                   <div className="w-full md:w-1/2 flex justify-center">
-                    <div className="bg-white p-8 shadow-sm max-w-sm w-full relative">
-                       <div className="text-center mb-6">
+                    <div className="bg-white p-8 md:p-12 shadow-sm max-w-sm w-full relative aspect-[4/5] flex flex-col items-center justify-center">
+                       <div className="absolute top-8 text-center w-full">
                          <div className="text-[10px] font-bold tracking-widest mb-1">HSNACK</div>
                          <div className="text-[8px] tracking-wider text-muted-foreground">BY HARA FOODS</div>
                        </div>
                        <img 
-                          src="/images/makhana-salt.png" 
+                          src="/images/himalayan-salt-correct.png" 
                           alt="Classic Himalayan Salt Makhana" 
-                          className="w-full h-auto object-contain saturate-[1.1]"
+                          className="w-48 h-48 object-contain saturate-[1.1] scale-125"
                        />
-                       <div className="text-center mt-6">
+                       <div className="absolute bottom-8 text-center w-full">
                          <div className="text-[10px] font-bold tracking-widest uppercase opacity-40">Roasted Makhana</div>
                        </div>
                     </div>
@@ -344,23 +424,27 @@ export default function Home() {
                   {makhanaProducts.map((product, i) => (
                     <div key={i} className="group">
                       <div className={`aspect-[4/5] ${product.bg} flex items-center justify-center p-8 mb-6 transition-transform duration-500 group-hover:-translate-y-2`}>
-                        <div className="relative w-full h-full bg-white shadow-sm flex flex-col items-center p-6 text-center">
-                           <div className="text-[10px] font-bold tracking-widest mb-1">HSNACK</div>
-                           <div className="text-[8px] tracking-wider text-muted-foreground mb-4">BY HARA FOODS</div>
+                        <div className="relative w-full h-full bg-white shadow-sm flex flex-col items-center justify-center p-6 text-center">
+                           <div className="absolute top-6 text-center w-full">
+                             <div className="text-[10px] font-bold tracking-widest mb-1">HSNACK</div>
+                             <div className="text-[8px] tracking-wider text-muted-foreground">BY HARA FOODS</div>
+                           </div>
                            <img 
                             src={product.image} 
                             alt={product.name}
-                            className="w-32 h-32 object-contain my-auto drop-shadow-xl saturate-[1.1] brightness-105"
+                            className="w-40 h-40 object-contain my-auto drop-shadow-xl saturate-[1.1] brightness-105 scale-110"
                           />
-                          <div className="mt-auto text-[10px] font-bold tracking-widest uppercase opacity-40">Roasted Makhana</div>
+                          <div className="absolute bottom-6 text-center w-full">
+                            <div className="text-[10px] font-bold tracking-widest uppercase opacity-40">Roasted Makhana</div>
+                          </div>
                         </div>
                       </div>
                       <div>
                         <h3 className="text-xl font-bold text-primary mb-2">{product.name}</h3>
                         <p className="text-sm text-muted-foreground mb-4 min-h-[40px]">{product.description}</p>
                         <div className="flex gap-4">
-                          <button onClick={() => addToCart(product.name)} className="text-xs font-bold tracking-widest text-primary uppercase border-b border-primary/20 pb-0.5 hover:border-primary transition-colors">
-                            Add to Cart
+                          <button onClick={() => addToCart(product.name)} className="text-xs font-bold tracking-widest text-primary uppercase border border-primary px-6 py-2 hover:bg-primary hover:text-white transition-all">
+                            View Nutrition
                           </button>
                         </div>
                       </div>
@@ -393,8 +477,8 @@ export default function Home() {
                     </div>
                     <h3 className="text-lg font-bold text-primary mb-1">{product.name}</h3>
                     <p className="text-xs text-muted-foreground mb-3">Premium Raw Seeds</p>
-                    <button onClick={() => addToCart(product.name)} className="text-[10px] font-bold tracking-widest text-primary uppercase border-b border-primary/20 pb-0.5 hover:border-primary transition-colors">
-                      Add to Cart
+                    <button onClick={() => addToCart(product.name)} className="text-[10px] font-bold tracking-widest text-primary uppercase border border-primary px-4 py-1.5 hover:bg-primary hover:text-white transition-colors">
+                      View Nutrition
                     </button>
                   </div>
                 ))}
@@ -447,6 +531,54 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Partner Section */}
+      <section id="partner" className="py-32 bg-primary text-primary-foreground relative overflow-hidden">
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-4xl">
+            <h2 className="text-5xl md:text-7xl font-sans font-black italic tracking-tight mb-8 leading-[0.9]">
+              PARTNERSHIPS & <br/>BULK ORDERS.
+            </h2>
+            <p className="text-xl text-primary-foreground/80 mb-12 max-w-2xl leading-relaxed">
+              Join the HSnack network. We serve corporate pantries, gyms, institutions, and retail partners across India with custom healthy snacking solutions.
+            </p>
+            
+            <div className="grid md:grid-cols-2 gap-8 mb-16">
+              <div className="flex items-center gap-4">
+                <div className="w-8 h-8 rounded-full border border-primary-foreground/30 flex items-center justify-center">
+                  <CheckCircle2 className="w-5 h-5 text-secondary" />
+                </div>
+                <span className="font-bold tracking-widest text-sm uppercase">Corporate Gifting</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-8 h-8 rounded-full border border-primary-foreground/30 flex items-center justify-center">
+                  <CheckCircle2 className="w-5 h-5 text-secondary" />
+                </div>
+                <span className="font-bold tracking-widest text-sm uppercase">Gyms & Cafes</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-8 h-8 rounded-full border border-primary-foreground/30 flex items-center justify-center">
+                  <CheckCircle2 className="w-5 h-5 text-secondary" />
+                </div>
+                <span className="font-bold tracking-widest text-sm uppercase">Institutional Supply</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-8 h-8 rounded-full border border-primary-foreground/30 flex items-center justify-center">
+                  <CheckCircle2 className="w-5 h-5 text-secondary" />
+                </div>
+                <span className="font-bold tracking-widest text-sm uppercase">Retail Partnerships</span>
+              </div>
+            </div>
+            
+            <a href="#contact" className="bg-white text-primary px-10 py-4 rounded-sm text-sm font-bold tracking-widest uppercase hover:bg-secondary transition-colors inline-block">
+              Partner With Us
+            </a>
+          </div>
+        </div>
+        
+        {/* Decorative background elements */}
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3"></div>
       </section>
 
       {/* Contact Section */}
