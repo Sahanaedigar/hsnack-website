@@ -1,9 +1,10 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Leaf, Heart, ShieldCheck, Sun, Star, MapPin, Flame, Droplets, Mail, Phone, Instagram, Linkedin, Twitter, CheckCircle2, X } from "lucide-react";
 import { Link } from "wouter";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import heroVideo from "../assets/videos/hero-bg.mp4";
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -281,59 +282,119 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
+      <section className="relative h-screen flex items-center overflow-hidden">
+        {/* Video Background */}
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-transparent z-10" />
-          <AnimatePresence mode="popLayout">
-            <motion.img 
-              key={currentImageIndex}
-              src={heroImages[currentImageIndex]} 
-              alt="Natural Ingredients" 
-              initial={{ opacity: 0, scale: 1.1 }}
-              animate={{ opacity: 0.8, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.5, ease: "easeInOut" }}
-              className="absolute inset-0 w-full h-full object-cover saturate-[1.2] brightness-105 contrast-[1.05]"
-            />
-          </AnimatePresence>
+          <div className="absolute inset-0 bg-black/40 z-10" />
+          <video 
+            autoPlay 
+            loop 
+            muted 
+            playsInline
+            className="w-full h-full object-cover"
+          >
+            <source src={heroVideo} type="video/mp4" />
+          </video>
         </div>
         
-        <div className="container mx-auto px-6 relative z-20">
+        <div className="container mx-auto px-6 relative z-20 h-full flex flex-col md:flex-row items-center justify-center gap-12 pt-20">
+          {/* Text Content */}
           <motion.div 
-            initial="initial"
-            animate="animate"
-            variants={staggerContainer}
-            className="max-w-4xl"
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="flex-1 text-center md:text-left text-white"
           >
-            <motion.div variants={fadeIn} className="flex items-center gap-3 mb-8">
-               <div className="h-0.5 w-12 bg-orange-600"></div>
-               <span className="text-xs font-bold tracking-[0.2em] text-orange-600 uppercase">
-                 Established Excellence
-               </span>
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-6"
+            >
+              <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+              <span className="text-xs font-bold tracking-widest uppercase">New Arrival</span>
             </motion.div>
             
-            <motion.h1 variants={fadeIn} className="text-6xl md:text-8xl font-sans font-black tracking-tight text-primary mb-8 text-balance leading-[0.9]">
-              The Standard <br/>
-              for <br/>
-              <span className="italic text-primary">Honest</span> <br/>
-              Snacking.
-            </motion.h1>
+            <h1 className="text-6xl md:text-8xl font-black italic tracking-tighter mb-6 leading-[0.9] drop-shadow-2xl">
+              ZESTY <br/>
+              <span className="text-orange-500">PERI PERI</span> <br/>
+              CRUNCH
+            </h1>
             
-            <motion.p variants={fadeIn} className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-12 text-balance font-medium">
-              HSnack is redefining the Indian snacking category with premium sourcing, roasted integrity, and transparent nutrition. No compromises, just clean power.
-            </motion.p>
+            <p className="text-lg md:text-xl text-white/80 font-medium mb-8 max-w-xl leading-relaxed drop-shadow-md">
+              Experience the perfect collision of roasted crunch and bold spices. 
+              The snack that swings between healthy and addictive.
+            </p>
             
-            <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4">
-              <a href="#collection" className="h-14 px-8 rounded-sm bg-primary text-primary-foreground font-bold text-sm tracking-widest uppercase hover:bg-primary/90 transition-all flex items-center justify-center gap-2 group">
-                Explore Collection
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+              <a 
+                href="#collection" 
+                className="px-8 py-4 bg-orange-500 text-white font-black text-sm tracking-widest uppercase hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/30 rounded-full"
+              >
+                Shop Now
               </a>
-              <a href="#roadmap" className="h-14 px-8 rounded-sm bg-transparent border-2 border-primary text-primary font-bold text-sm tracking-widest uppercase hover:bg-primary hover:text-primary-foreground transition-all flex items-center justify-center">
-                Read Roadmap
+              <a 
+                href="#belief" 
+                className="px-8 py-4 bg-white/10 backdrop-blur-md text-white border border-white/30 font-bold text-sm tracking-widest uppercase hover:bg-white/20 transition-colors rounded-full"
+              >
+                Learn More
               </a>
-            </motion.div>
+            </div>
           </motion.div>
+
+          {/* Swinging Product */}
+          <div className="flex-1 relative flex items-center justify-center h-full max-h-[80vh]">
+            <motion.div
+              animate={{ 
+                rotate: [5, -5, 5],
+                y: [0, -20, 0]
+              }}
+              transition={{ 
+                rotate: {
+                  repeat: Infinity,
+                  duration: 6,
+                  ease: "easeInOut"
+                },
+                y: {
+                  repeat: Infinity,
+                  duration: 4,
+                  ease: "easeInOut"
+                }
+              }}
+              className="relative z-20 origin-top"
+              style={{ transformOrigin: "top center" }}
+            >
+              <img 
+                src="/images/hsnack-packet-peri.png" 
+                alt="HSnack Peri Peri" 
+                className="w-full max-w-md object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+              />
+              
+              {/* Floating Elements */}
+              <motion.div 
+                animate={{ y: [0, -30, 0], opacity: [0, 1, 0] }}
+                transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
+                className="absolute -top-10 -right-10 w-16 h-16 bg-orange-500/20 backdrop-blur-md rounded-full"
+              />
+               <motion.div 
+                animate={{ y: [0, 40, 0], opacity: [0, 1, 0] }}
+                transition={{ duration: 4, repeat: Infinity, delay: 1 }}
+                className="absolute -bottom-10 -left-10 w-24 h-24 bg-yellow-500/20 backdrop-blur-md rounded-full"
+              />
+            </motion.div>
+          </div>
         </div>
+        
+        {/* Scroll Indicator */}
+        <motion.div 
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50"
+        >
+          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center p-2">
+            <div className="w-1 h-2 bg-white rounded-full" />
+          </div>
+        </motion.div>
       </section>
 
       {/* Bridging the Nutrition Gap */}
