@@ -47,7 +47,8 @@ export default function Home() {
             <div className="text-3xl font-sans font-black italic tracking-tighter text-primary leading-none">
               HSNACK
             </div>
-            <div className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground uppercase mt-1">
+            <div className="h-px bg-primary/20 w-full my-1"></div>
+            <div className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground uppercase">
               BY HARA FOODS & NUTRITION
             </div>
           </div>
