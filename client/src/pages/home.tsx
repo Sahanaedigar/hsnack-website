@@ -29,6 +29,12 @@ const heroImages = [
 
 const makhanaProducts = [
   {
+    name: "Classic Himalayan Salt",
+    description: "Hand-harvested pink salt for a pure, nutty finish.",
+    image: "/images/himalayan-salt-correct.png",
+    bg: "bg-rose-50"
+  },
+  {
     name: "Zesty Peri Peri",
     description: "A bold, citrus-spiced blend for active palates.",
     image: "/images/makhana-peri.png",
@@ -384,39 +390,8 @@ export default function Home() {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.4 }}
               >
-                {/* Featured Product: Classic Himalayan Salt */}
-                <div className="bg-rose-50/50 p-12 md:p-16 mb-12 flex flex-col md:flex-row items-center gap-12 border border-border/40">
-                  <div className="w-full md:w-1/2 flex justify-center">
-                    <div className="bg-white p-8 md:p-12 shadow-sm max-w-sm w-full relative aspect-[4/5] flex flex-col items-center justify-center">
-                       <div className="absolute top-8 text-center w-full">
-                         <div className="text-[10px] font-bold tracking-widest mb-1">HSNACK</div>
-                         <div className="text-[8px] tracking-wider text-muted-foreground">BY HARA FOODS</div>
-                       </div>
-                       <img 
-                          src="/images/himalayan-salt-correct.png" 
-                          alt="Classic Himalayan Salt Makhana" 
-                          className="w-48 h-48 object-contain saturate-[1.1] scale-125"
-                       />
-                       <div className="absolute bottom-8 text-center w-full">
-                         <div className="text-[10px] font-bold tracking-widest uppercase opacity-40">Roasted Makhana</div>
-                       </div>
-                    </div>
-                  </div>
-                  <div className="w-full md:w-1/2">
-                    <h3 className="text-4xl font-serif font-bold text-primary mb-4">Classic Himalayan Salt</h3>
-                    <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                      Hand-harvested pink salt from the Himalayan foothills, dusted over crunchy, air-popped makhana. A pure, nutty finish that honors the ingredient's natural integrity.
-                    </p>
-                    <div className="flex gap-4">
-                       <button onClick={() => addToCart("Classic Himalayan Salt")} className="bg-primary text-primary-foreground px-8 py-3 text-xs font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors">
-                         Add to Cart
-                       </button>
-                    </div>
-                  </div>
-                </div>
-
                 {/* Grid for other flavors */}
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                   {makhanaProducts.map((product, i) => (
                     <div key={i} className="group">
                       <div className={`aspect-[4/5] ${product.bg} flex items-center justify-center p-8 mb-6 transition-transform duration-500 group-hover:-translate-y-2`}>
