@@ -1,0 +1,119 @@
+Absolutely. Below is a single, high-quality, copy-paste-ready prompt you can use inside Gemini to generate a killer, intentional, founder-grade company website for HARA FOODS & NUTRITION Pvt. Ltd.
+
+This prompt is written the way top D2C + FMCG founders would brief a branding agency.
+
+⸻
+
+🔥 GEMINI PROMPT – COMPANY WEBSITE (COPY–PASTE)
+
+You are a senior brand strategist and UX copywriter building a world-class company website for an Indian nutrition company.
+
+Company Name: HARA FOODS & NUTRITION Pvt. Ltd.
+Industry: Food, Nutrition, Healthy Eating
+Stage: Early-stage, demand-validation phase
+Geography: India (urban & mass-urban)
+
+CONTEXT & INTENT
+
+HARA Foods & Nutrition is building a daily nutrition platform for India, starting with affordable healthy snacking under its first consumer brand, HSnack.
+
+The website should:
+	•	Build trust and credibility (not salesy)
+	•	Clearly explain why the company exists
+	•	Position the company for long-term scale
+	•	Appeal to consumers, partners, and future investors
+	•	Feel calm, confident, and intentional
+
+Avoid hype, exaggeration, or influencer language.
+
+⸻
+
+BRAND POSITIONING
+	•	Health-first, not trend-first
+	•	Honest, simple, transparent
+	•	Affordable everyday nutrition
+	•	Indian context, global quality mindset
+
+Tone:
+	•	Clear
+	•	Thoughtful
+	•	Trust-led
+	•	Minimal but warm
+
+⸻
+
+WEBSITE STRUCTURE (CREATE FULL CONTENT)
+
+1. Hero Section
+	•	Strong headline explaining what we do
+	•	Sub-headline explaining why it matters now in India
+	•	One-line mission statement
+
+2. The Problem
+	•	How India snacks today
+	•	Why most snacks are unhealthy or misleading
+	•	Why consumers are confused but willing to change
+
+3. Our Belief
+	•	Our philosophy on food, health, and daily habits
+	•	Why nutrition should be simple, affordable, and honest
+
+4. What We’re Building
+	•	Explain HARA Foods & Nutrition as a parent company
+	•	Introduce HSnack as the first brand
+	•	Explain the “daily nutrition platform” vision
+
+5. Our Products (Phase 1)
+	•	Healthy snacks: makhana, seeds, seed mixes
+	•	Why these products
+	•	Ingredient transparency & simplicity
+
+6. Who We’re For
+	•	Health-conscious adults
+	•	Families & children
+	•	People replacing fried snacks with better options
+
+7. How We’re Different
+	•	Affordable vs premium healthy brands
+	•	Daily consumption vs occasional treats
+	•	Trust vs hype
+
+8. Our Roadmap
+	•	Phase 1: Healthy snacking
+	•	Phase 2: Functional nutrition
+	•	Phase 3: Everyday nutrition platform
+
+9. Our Commitment
+	•	Clean ingredients
+	•	Honest labeling
+	•	Long-term health over short-term profits
+
+10. Call to Action
+	•	Follow our journey
+	•	Join early
+	•	Partner with us
+	•	Simple, soft CTA (no hard selling)
+
+⸻
+
+DESIGN DIRECTION (WRITE WITH THIS IN MIND)
+	•	White space
+	•	Earthy colors (green, beige, off-white)
+	•	Minimal icons
+	•	Calm, premium-mass feel
+
+⸻
+
+OUTPUT FORMAT
+	•	Write full website copy for each section
+	•	Use clean headings and short paragraphs
+	•	No emojis
+	•	No buzzwords
+	•	No marketing fluff
+	•	Make it sound like a serious, thoughtful Indian company
+
+The final output should feel like a brand that will exist for decades, not a short-term startup.
+
+⸻
+
+Create a web page
