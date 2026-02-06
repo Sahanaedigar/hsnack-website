@@ -1,6 +1,7 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Leaf, Heart, ShieldCheck, Sun, Star } from "lucide-react";
 import { Link } from "wouter";
+import { useState, useEffect } from "react";
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -16,7 +17,25 @@ const staggerContainer = {
   }
 };
 
+const heroImages = [
+  "/images/hero-ingredients.png", // Keep the original generated one as part of rotation or remove if desired. I'll keep it for variety.
+  "/images/hero-1.png",
+  "/images/hero-2.png",
+  "/images/hero-3.png",
+  "/images/hero-4.png"
+];
+
 export default function Home() {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+    }, 5000); // Change image every 5 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/20">
       
@@ -38,14 +57,21 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20">
+      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-transparent z-10" />
-          <img 
-            src="/images/hero-ingredients.png" 
-            alt="Natural Ingredients" 
-            className="w-full h-full object-cover opacity-80"
-          />
+          <AnimatePresence mode="popLayout">
+            <motion.img 
+              key={currentImageIndex}
+              src={heroImages[currentImageIndex]} 
+              alt="Natural Ingredients" 
+              initial={{ opacity: 0, scale: 1.1 }}
+              animate={{ opacity: 0.8, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.5, ease: "easeInOut" }}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          </AnimatePresence>
         </div>
         
         <div className="container mx-auto px-6 relative z-20">
