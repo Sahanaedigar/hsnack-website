@@ -29,12 +29,6 @@ const heroImages = [
 
 const makhanaProducts = [
   {
-    name: "Classic Himalayan Salt",
-    description: "Hand-harvested pink salt for a pure, nutty finish.",
-    image: "/images/himalayan-salt-correct.png",
-    bg: "bg-rose-50"
-  },
-  {
     name: "Zesty Peri Peri",
     description: "A bold, citrus-spiced blend for active palates.",
     image: "/images/makhana-peri.png",
