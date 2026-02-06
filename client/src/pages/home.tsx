@@ -385,9 +385,9 @@ export default function Home() {
                 transition={{ duration: 0.4 }}
               >
                 {/* Grid for other flavors */}
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="flex flex-wrap justify-center gap-6">
                   {makhanaProducts.map((product, i) => (
-                    <div key={i} className="group">
+                    <div key={i} className="group w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(25%-1.5rem)] max-w-sm">
                       <div className={`aspect-[4/5] ${product.bg} flex items-center justify-center p-8 mb-6 transition-transform duration-500 group-hover:-translate-y-2`}>
                         <div className="relative w-full h-full bg-white shadow-sm flex flex-col items-center justify-center p-6 text-center">
                            <div className="absolute top-6 text-center w-full">
