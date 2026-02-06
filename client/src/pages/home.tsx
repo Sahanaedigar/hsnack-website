@@ -151,8 +151,47 @@ const seedProducts = [
   }
 ];
 
+const heroSlides = [
+  {
+    title: "ZESTY",
+    subtitle: "PERI PERI",
+    suffix: "CRUNCH",
+    description: "Experience the perfect collision of roasted crunch and bold spices. The snack that swings between healthy and addictive.",
+    color: "text-orange-500",
+    bgColor: "bg-orange-500",
+    shadowColor: "shadow-orange-500/30",
+    image: "/images/hsnack-packet-peri.png",
+    accent1: "bg-orange-500/20",
+    accent2: "bg-yellow-500/20"
+  },
+  {
+    title: "TANGY",
+    subtitle: "TOMATO",
+    suffix: "TWIST",
+    description: "Sun-ripened tomatoes meet a hint of sweetness. A nostalgic yet modern flavor that keeps you coming back.",
+    color: "text-red-500",
+    bgColor: "bg-red-500",
+    shadowColor: "shadow-red-500/30",
+    image: "/images/hsnack-packet-tomato.png",
+    accent1: "bg-red-500/20",
+    accent2: "bg-orange-500/20"
+  },
+  {
+    title: "MINTY",
+    subtitle: "PUDINA",
+    suffix: "BREEZE",
+    description: "Cool mint leaves blended with zesty black salt. A refreshing crunch that cleanses the palate.",
+    color: "text-emerald-500",
+    bgColor: "bg-emerald-500",
+    shadowColor: "shadow-emerald-500/30",
+    image: "/images/hsnack-packet-pudina.png",
+    accent1: "bg-emerald-500/20",
+    accent2: "bg-teal-500/20"
+  }
+];
+
 export default function Home() {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
   const [activeTab, setActiveTab] = useState<"makhana" | "seeds">("makhana");
   const [selectedNutrition, setSelectedNutrition] = useState<{name: string, nutrition: any} | null>(null);
   const { toast } = useToast();
@@ -161,7 +200,7 @@ export default function Home() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
     }, 5000);
 
     return () => clearInterval(interval);
@@ -299,102 +338,164 @@ export default function Home() {
         
         <div className="container mx-auto px-6 relative z-20 h-full flex flex-col md:flex-row items-center justify-center gap-12 pt-20">
           {/* Text Content */}
-          <motion.div 
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex-1 text-center md:text-left text-white"
-          >
+          <AnimatePresence mode="wait">
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-6"
+              key={currentSlide}
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 50 }}
+              transition={{ duration: 0.5 }}
+              className="flex-1 text-center md:text-left text-white"
             >
-              <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-              <span className="text-xs font-bold tracking-widest uppercase">New Arrival</span>
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-6"
+              >
+                <span className={`w-2 h-2 rounded-full animate-pulse ${heroSlides[currentSlide].bgColor}`} />
+                <span className="text-xs font-bold tracking-widest uppercase">New Flavors</span>
+              </motion.div>
+              
+              <h1 className="text-6xl md:text-8xl font-black italic tracking-tighter mb-6 leading-[0.9] drop-shadow-2xl uppercase">
+                {heroSlides[currentSlide].title} <br/>
+                <span className={heroSlides[currentSlide].color}>{heroSlides[currentSlide].subtitle}</span> <br/>
+                {heroSlides[currentSlide].suffix}
+              </h1>
+              
+              <p className="text-lg md:text-xl text-white/80 font-medium mb-8 max-w-xl leading-relaxed drop-shadow-md">
+                {heroSlides[currentSlide].description}
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                <a 
+                  href="#collection" 
+                  className={`px-8 py-4 ${heroSlides[currentSlide].bgColor} text-white font-black text-sm tracking-widest uppercase hover:brightness-110 transition-all shadow-lg ${heroSlides[currentSlide].shadowColor} rounded-full`}
+                >
+                  Shop Now
+                </a>
+                <a 
+                  href="#seeds-hero" 
+                  className="px-8 py-4 bg-white/10 backdrop-blur-md text-white border border-white/30 font-bold text-sm tracking-widest uppercase hover:bg-white/20 transition-colors rounded-full"
+                >
+                  Explore Seeds
+                </a>
+              </div>
             </motion.div>
-            
-            <h1 className="text-6xl md:text-8xl font-black italic tracking-tighter mb-6 leading-[0.9] drop-shadow-2xl">
-              ZESTY <br/>
-              <span className="text-orange-500">PERI PERI</span> <br/>
-              CRUNCH
-            </h1>
-            
-            <p className="text-lg md:text-xl text-white/80 font-medium mb-8 max-w-xl leading-relaxed drop-shadow-md">
-              Experience the perfect collision of roasted crunch and bold spices. 
-              The snack that swings between healthy and addictive.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-              <a 
-                href="#collection" 
-                className="px-8 py-4 bg-orange-500 text-white font-black text-sm tracking-widest uppercase hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/30 rounded-full"
-              >
-                Shop Now
-              </a>
-              <a 
-                href="#belief" 
-                className="px-8 py-4 bg-white/10 backdrop-blur-md text-white border border-white/30 font-bold text-sm tracking-widest uppercase hover:bg-white/20 transition-colors rounded-full"
-              >
-                Learn More
-              </a>
-            </div>
-          </motion.div>
+          </AnimatePresence>
 
           {/* Swinging Product */}
           <div className="flex-1 relative flex items-center justify-center h-full max-h-[80vh]">
-            <motion.div
-              animate={{ 
-                rotate: [5, -5, 5],
-                y: [0, -20, 0]
-              }}
-              transition={{ 
-                rotate: {
-                  repeat: Infinity,
-                  duration: 6,
-                  ease: "easeInOut"
-                },
-                y: {
-                  repeat: Infinity,
-                  duration: 4,
-                  ease: "easeInOut"
-                }
-              }}
-              className="relative z-20 origin-top"
-              style={{ transformOrigin: "top center" }}
-            >
-              <img 
-                src="/images/hsnack-packet-peri.png" 
-                alt="HSnack Peri Peri" 
-                className="w-full max-w-md object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
-              />
-              
-              {/* Floating Elements */}
-              <motion.div 
-                animate={{ y: [0, -30, 0], opacity: [0, 1, 0] }}
-                transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
-                className="absolute -top-10 -right-10 w-16 h-16 bg-orange-500/20 backdrop-blur-md rounded-full"
-              />
-               <motion.div 
-                animate={{ y: [0, 40, 0], opacity: [0, 1, 0] }}
-                transition={{ duration: 4, repeat: Infinity, delay: 1 }}
-                className="absolute -bottom-10 -left-10 w-24 h-24 bg-yellow-500/20 backdrop-blur-md rounded-full"
-              />
-            </motion.div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentSlide}
+                initial={{ opacity: 0, rotate: 0, scale: 0.8 }}
+                animate={{ 
+                  opacity: 1, 
+                  rotate: [5, -5, 5],
+                  scale: 1,
+                  y: [0, -20, 0]
+                }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ 
+                  opacity: { duration: 0.5 },
+                  scale: { duration: 0.5 },
+                  rotate: {
+                    repeat: Infinity,
+                    duration: 6,
+                    ease: "easeInOut",
+                    delay: 0.5
+                  },
+                  y: {
+                    repeat: Infinity,
+                    duration: 4,
+                    ease: "easeInOut",
+                    delay: 0.5
+                  }
+                }}
+                className="relative z-20 origin-top"
+                style={{ transformOrigin: "top center" }}
+              >
+                <img 
+                  src={heroSlides[currentSlide].image} 
+                  alt={heroSlides[currentSlide].subtitle} 
+                  className="w-full max-w-md object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+                />
+                
+                {/* Floating Elements */}
+                <motion.div 
+                  animate={{ y: [0, -30, 0], opacity: [0, 1, 0] }}
+                  transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
+                  className={`absolute -top-10 -right-10 w-16 h-16 ${heroSlides[currentSlide].accent1} backdrop-blur-md rounded-full`}
+                />
+                 <motion.div 
+                  animate={{ y: [0, 40, 0], opacity: [0, 1, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, delay: 1 }}
+                  className={`absolute -bottom-10 -left-10 w-24 h-24 ${heroSlides[currentSlide].accent2} backdrop-blur-md rounded-full`}
+                />
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
         
-        {/* Scroll Indicator */}
-        <motion.div 
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50"
-        >
-          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center p-2">
-            <div className="w-1 h-2 bg-white rounded-full" />
-          </div>
-        </motion.div>
+        {/* Slide Indicators */}
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-30">
+          {heroSlides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              className={`w-3 h-3 rounded-full transition-all ${
+                index === currentSlide 
+                  ? "bg-white scale-125" 
+                  : "bg-white/30 hover:bg-white/50"
+              }`}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Seeds Hero Section */}
+      <section id="seeds-hero" className="relative h-screen flex items-center overflow-hidden bg-[#F5F5F0]">
+         <div className="container mx-auto px-6 relative z-20 h-full flex flex-col-reverse md:flex-row items-center justify-center gap-12">
+            
+            <div className="flex-1 relative flex items-center justify-center h-full max-h-[80vh]">
+              <motion.img
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+                src="/images/hero-seeds-mix.png"
+                alt="Premium Seeds"
+                className="w-full max-w-xl object-contain drop-shadow-2xl"
+              />
+            </div>
+
+            <div className="flex-1 text-center md:text-left">
+               <motion.div
+                 initial={{ opacity: 0, x: 50 }}
+                 whileInView={{ opacity: 1, x: 0 }}
+                 viewport={{ once: true }}
+                 transition={{ duration: 0.8 }}
+               >
+                 <span className="text-sm font-bold tracking-[0.3em] text-primary uppercase block mb-4">Pure & Raw</span>
+                 <h2 className="text-5xl md:text-7xl font-serif font-black text-primary mb-6 leading-tight">
+                   The Power of <br/>
+                   <span className="italic text-emerald-600">Living Seeds.</span>
+                 </h2>
+                 <p className="text-lg text-muted-foreground mb-8 max-w-xl leading-relaxed">
+                   Packed with omega-3s, protein, and vital minerals. Our seeds are raw, unsalted, and uncompromised. The ultimate fuel for your daily rhythm.
+                 </p>
+                 <a 
+                   href="#collection" 
+                   onClick={() => setActiveTab("seeds")}
+                   className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-bold text-sm tracking-widest uppercase hover:bg-primary/90 transition-all rounded-sm"
+                 >
+                   Shop Seeds Collection
+                   <ArrowRight className="w-5 h-5" />
+                 </a>
+               </motion.div>
+            </div>
+         </div>
       </section>
 
       {/* Bridging the Nutrition Gap */}
