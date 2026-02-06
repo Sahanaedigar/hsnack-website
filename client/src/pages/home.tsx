@@ -69,7 +69,7 @@ export default function Home() {
               animate={{ opacity: 0.8, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 1.5, ease: "easeInOut" }}
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover saturate-[1.2] brightness-105 contrast-[1.05]"
             />
           </AnimatePresence>
         </div>
@@ -112,7 +112,7 @@ export default function Home() {
                <img 
                 src="/images/product-makhana.png" 
                 alt="Simplicity in food" 
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover saturate-[1.2] brightness-105 contrast-[1.05]"
               />
             </div>
             <div className="order-1 md:order-2">
@@ -193,7 +193,7 @@ export default function Home() {
                 <img 
                   src="/images/product-makhana.png" 
                   alt="Roasted Makhana" 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 saturate-[1.2] brightness-105 contrast-[1.05]"
                 />
               </div>
               <div className="p-8">
@@ -212,7 +212,7 @@ export default function Home() {
                 <img 
                   src="/images/product-seeds.png" 
                   alt="Super Seeds Mix" 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 saturate-[1.2] brightness-105 contrast-[1.05]"
                 />
               </div>
               <div className="p-8">
