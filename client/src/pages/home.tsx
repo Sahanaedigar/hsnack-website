@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Leaf, Heart, ShieldCheck, Sun, Star, ShoppingBag, MapPin, Flame, Droplets, Mail, Phone, Instagram, Linkedin, Twitter, CheckCircle2, Trash2, X } from "lucide-react";
+import { ArrowRight, Leaf, Heart, ShieldCheck, Sun, Star, MapPin, Flame, Droplets, Mail, Phone, Instagram, Linkedin, Twitter, CheckCircle2, X } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -153,8 +153,6 @@ const seedProducts = [
 export default function Home() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<"makhana" | "seeds">("makhana");
-  const [cartItems, setCartItems] = useState<{name: string, quantity: number}[]>([]);
-  const [isCartOpen, setIsCartOpen] = useState(false);
   const [selectedNutrition, setSelectedNutrition] = useState<{name: string, nutrition: any} | null>(null);
   const { toast } = useToast();
   const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
@@ -167,24 +165,6 @@ export default function Home() {
 
     return () => clearInterval(interval);
   }, []);
-
-  const addToCart = (productName: string) => {
-    setCartItems(prev => {
-      const existing = prev.find(item => item.name === productName);
-      if (existing) {
-        return prev.map(item => item.name === productName ? { ...item, quantity: item.quantity + 1 } : item);
-      }
-      return [...prev, { name: productName, quantity: 1 }];
-    });
-    toast({
-      title: "Added to Cart",
-      description: `${productName} has been added to your cart.`,
-    });
-  };
-
-  const removeFromCart = (productName: string) => {
-    setCartItems(prev => prev.filter(item => item.name !== productName));
-  };
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -203,8 +183,6 @@ export default function Home() {
       window.location.href = `mailto:rvijayar5996@gmail.com?subject=Enquiry from ${contactForm.name}&body=${encodeURIComponent(contactForm.message + "\n\nFrom: " + contactForm.email)}`;
     }, 1500);
   };
-
-  const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/20">
@@ -261,74 +239,10 @@ export default function Home() {
               
               <div className="mt-8">
                 <button 
-                  onClick={() => {
-                    addToCart(selectedNutrition.name);
-                    setSelectedNutrition(null);
-                  }}
+                  onClick={() => setSelectedNutrition(null)}
                   className="w-full bg-primary text-primary-foreground py-3 text-xs font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors"
                 >
-                  Add to Cart
-                </button>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-
-      {/* Cart Sidebar Overlay */}
-      <AnimatePresence>
-        {isCartOpen && (
-          <>
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsCartOpen(false)}
-              className="fixed inset-0 bg-black/40 z-[60] backdrop-blur-sm"
-            />
-            <motion.div 
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 20 }}
-              className="fixed right-0 top-0 h-full w-full max-w-md bg-white z-[70] shadow-2xl flex flex-col"
-            >
-              <div className="p-6 border-b border-border flex items-center justify-between">
-                <h2 className="text-xl font-sans font-black italic tracking-tight text-primary">YOUR CART ({cartCount})</h2>
-                <button onClick={() => setIsCartOpen(false)} className="p-2 hover:bg-secondary/20 rounded-full">
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              
-              <ScrollArea className="flex-1 p-6">
-                {cartItems.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center h-64 text-muted-foreground">
-                    <ShoppingBag className="w-12 h-12 mb-4 opacity-20" />
-                    <p>Your cart is empty.</p>
-                  </div>
-                ) : (
-                  <div className="space-y-6">
-                    {cartItems.map((item, i) => (
-                      <div key={i} className="flex items-center justify-between group">
-                        <div>
-                          <h4 className="font-bold text-primary">{item.name}</h4>
-                          <p className="text-xs text-muted-foreground">Quantity: {item.quantity}</p>
-                        </div>
-                        <button 
-                          onClick={() => removeFromCart(item.name)}
-                          className="p-2 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-full transition-colors"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </ScrollArea>
-              
-              <div className="p-6 border-t border-border bg-secondary/10">
-                <button className="w-full bg-primary text-primary-foreground py-4 text-sm font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors">
-                  Checkout
+                  Close
                 </button>
               </div>
             </motion.div>
@@ -359,24 +273,6 @@ export default function Home() {
 
           {/* Actions */}
           <div className="flex items-center gap-6">
-             <button 
-               onClick={() => setIsCartOpen(true)}
-               className="relative group p-2 hover:bg-secondary/20 rounded-full transition-colors"
-             >
-              <ShoppingBag className="w-6 h-6 text-primary" />
-              <AnimatePresence>
-                {cartCount > 0 && (
-                  <motion.span 
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    exit={{ scale: 0 }}
-                    className="absolute -top-1 -right-1 w-4 h-4 bg-accent text-accent-foreground text-[10px] font-bold flex items-center justify-center rounded-full"
-                  >
-                    {cartCount}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </button>
             <a href="#partner" className="hidden sm:block bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-bold tracking-wide uppercase hover:bg-primary/90 transition-colors shadow-sm">
               Partner With Us
             </a>
