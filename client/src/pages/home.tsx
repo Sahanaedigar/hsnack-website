@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Leaf, Heart, ShieldCheck, Sun, Star } from "lucide-react";
+import { ArrowRight, Leaf, Heart, ShieldCheck, Sun, Star, ShoppingBag } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect } from "react";
 
@@ -40,19 +40,35 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/20">
       
       {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border/40">
-        <div className="container mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="text-2xl font-serif font-semibold tracking-tight text-primary">
-            HARA<span className="text-foreground/80 font-normal">FOODS</span>
+      <nav className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-md border-b border-border/40 transition-all duration-300">
+        <div className="container mx-auto px-6 h-24 flex items-center justify-between">
+          {/* Brand Logo Area */}
+          <div className="flex flex-col">
+            <div className="text-3xl font-sans font-black italic tracking-tighter text-primary leading-none">
+              HSNACK
+            </div>
+            <div className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground uppercase mt-1">
+              BY HARA FOODS & NUTRITION
+            </div>
           </div>
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-foreground/80">
-            <a href="#belief" className="hover:text-primary transition-colors">Our Belief</a>
+
+          {/* Navigation Links */}
+          <div className="hidden md:flex items-center gap-10 text-sm font-bold tracking-widest text-foreground/70 uppercase">
             <a href="#products" className="hover:text-primary transition-colors">Products</a>
-            <a href="#roadmap" className="hover:text-primary transition-colors">Roadmap</a>
+            <a href="#belief" className="hover:text-primary transition-colors">Why HSnack</a>
+            <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
           </div>
-          <button className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full text-sm font-medium hover:bg-primary/90 transition-colors">
-            Join Early
-          </button>
+
+          {/* Actions */}
+          <div className="flex items-center gap-6">
+             <button className="relative group p-2 hover:bg-secondary/20 rounded-full transition-colors">
+              <ShoppingBag className="w-6 h-6 text-primary" />
+              <span className="absolute -top-1 -right-1 w-4 h-4 bg-accent text-accent-foreground text-[10px] font-bold flex items-center justify-center rounded-full">0</span>
+            </button>
+            <button className="hidden sm:block bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-bold tracking-wide uppercase hover:bg-primary/90 transition-colors shadow-sm">
+              Partner With Us
+            </button>
+          </div>
         </div>
       </nav>
 
