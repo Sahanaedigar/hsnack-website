@@ -194,7 +194,6 @@ export default function Home() {
           {/* Navigation Links */}
           <div className="hidden md:flex items-center gap-10 text-sm font-bold tracking-widest text-foreground/70 uppercase">
             <a href="#collection" className="hover:text-primary transition-colors">Products</a>
-            <a href="#partner" className="hover:text-primary transition-colors">Partnership</a>
             <a href="#belief" className="hover:text-primary transition-colors">Why HSnack</a>
             <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
           </div>
@@ -412,9 +411,6 @@ export default function Home() {
                        <button onClick={() => addToCart("Classic Himalayan Salt")} className="bg-primary text-primary-foreground px-8 py-3 text-xs font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors">
                          Add to Cart
                        </button>
-                       <button className="border border-primary text-primary px-8 py-3 text-xs font-bold tracking-widest uppercase hover:bg-secondary/20 transition-colors">
-                         View Nutrition
-                       </button>
                     </div>
                   </div>
                 </div>
@@ -444,7 +440,7 @@ export default function Home() {
                         <p className="text-sm text-muted-foreground mb-4 min-h-[40px]">{product.description}</p>
                         <div className="flex gap-4">
                           <button onClick={() => addToCart(product.name)} className="text-xs font-bold tracking-widest text-primary uppercase border border-primary px-6 py-2 hover:bg-primary hover:text-white transition-all">
-                            View Nutrition
+                            Add to Cart
                           </button>
                         </div>
                       </div>
@@ -478,7 +474,7 @@ export default function Home() {
                     <h3 className="text-lg font-bold text-primary mb-1">{product.name}</h3>
                     <p className="text-xs text-muted-foreground mb-3">Premium Raw Seeds</p>
                     <button onClick={() => addToCart(product.name)} className="text-[10px] font-bold tracking-widest text-primary uppercase border border-primary px-4 py-1.5 hover:bg-primary hover:text-white transition-colors">
-                      View Nutrition
+                      Add to Cart
                     </button>
                   </div>
                 ))}
