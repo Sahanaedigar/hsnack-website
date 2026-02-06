@@ -1,7 +1,8 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Leaf, Heart, ShieldCheck, Sun, Star, ShoppingBag, MapPin, Flame, Droplets } from "lucide-react";
+import { ArrowRight, Leaf, Heart, ShieldCheck, Sun, Star, ShoppingBag, MapPin, Flame, Droplets, Mail, Phone, Instagram, Linkedin, Twitter } from "lucide-react";
 import { Link } from "wouter";
 import { useState, useEffect } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -26,12 +27,7 @@ const heroImages = [
 ];
 
 const makhanaProducts = [
-  {
-    name: "Classic Himalayan Salt",
-    description: "Hand-harvested pink salt for a pure, nutty finish.",
-    image: "/images/makhana-salt.png",
-    bg: "bg-rose-50"
-  },
+  // Removed Classic Himalayan Salt from here as requested to be separate
   {
     name: "Zesty Peri Peri",
     description: "A bold, citrus-spiced blend for active palates.",
@@ -65,6 +61,10 @@ const seedProducts = [
 export default function Home() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<"makhana" | "seeds">("makhana");
+  const [cartCount, setCartCount] = useState(0);
+  const { toast } = useToast();
+  const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -73,6 +73,29 @@ export default function Home() {
 
     return () => clearInterval(interval);
   }, []);
+
+  const addToCart = (productName: string) => {
+    setCartCount(prev => prev + 1);
+    toast({
+      title: "Added to Cart",
+      description: `${productName} has been added to your cart.`,
+    });
+  };
+
+  const handleContactSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    // Simulate API call
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setContactForm({ name: "", email: "", message: "" });
+      toast({
+        title: "Enquiry Sent",
+        description: "We have received your message and will get back to you via email shortly.",
+      });
+    }, 1500);
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/20">
@@ -93,6 +116,7 @@ export default function Home() {
 
           {/* Navigation Links */}
           <div className="hidden md:flex items-center gap-10 text-sm font-bold tracking-widest text-foreground/70 uppercase">
+            <a href="#belief" className="hover:text-primary transition-colors">Who We Are</a>
             <a href="#collection" className="hover:text-primary transition-colors">Products</a>
             <a href="#belief" className="hover:text-primary transition-colors">Why HSnack</a>
             <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
@@ -102,11 +126,22 @@ export default function Home() {
           <div className="flex items-center gap-6">
              <button className="relative group p-2 hover:bg-secondary/20 rounded-full transition-colors">
               <ShoppingBag className="w-6 h-6 text-primary" />
-              <span className="absolute -top-1 -right-1 w-4 h-4 bg-accent text-accent-foreground text-[10px] font-bold flex items-center justify-center rounded-full">0</span>
+              <AnimatePresence>
+                {cartCount > 0 && (
+                  <motion.span 
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    exit={{ scale: 0 }}
+                    className="absolute -top-1 -right-1 w-4 h-4 bg-accent text-accent-foreground text-[10px] font-bold flex items-center justify-center rounded-full"
+                  >
+                    {cartCount}
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </button>
-            <button className="hidden sm:block bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-bold tracking-wide uppercase hover:bg-primary/90 transition-colors shadow-sm">
+            <a href="#contact" className="hidden sm:block bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-bold tracking-wide uppercase hover:bg-primary/90 transition-colors shadow-sm">
               Partner With Us
-            </button>
+            </a>
           </div>
         </div>
       </nav>
@@ -269,31 +304,69 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.4 }}
-                className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
               >
-                {makhanaProducts.map((product, i) => (
-                  <div key={i} className="group">
-                    <div className={`aspect-[4/5] ${product.bg} flex items-center justify-center p-8 mb-6 transition-transform duration-500 group-hover:-translate-y-2`}>
-                      <div className="relative w-full h-full bg-white shadow-sm flex flex-col items-center p-6 text-center">
+                {/* Featured Product: Classic Himalayan Salt */}
+                <div className="bg-rose-50/50 p-12 md:p-16 mb-12 flex flex-col md:flex-row items-center gap-12 border border-border/40">
+                  <div className="w-full md:w-1/2 flex justify-center">
+                    <div className="bg-white p-8 shadow-sm max-w-sm w-full relative">
+                       <div className="text-center mb-6">
                          <div className="text-[10px] font-bold tracking-widest mb-1">HSNACK</div>
-                         <div className="text-[8px] tracking-wider text-muted-foreground mb-4">BY HARA FOODS</div>
-                         <img 
-                          src={product.image} 
-                          alt={product.name}
-                          className="w-32 h-32 object-contain my-auto drop-shadow-xl saturate-[1.1] brightness-105"
-                        />
-                        <div className="mt-auto text-[10px] font-bold tracking-widest uppercase opacity-40">Roasted Makhana</div>
-                      </div>
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-primary mb-2">{product.name}</h3>
-                      <p className="text-sm text-muted-foreground mb-4 min-h-[40px]">{product.description}</p>
-                      <button className="text-xs font-bold tracking-widest text-primary uppercase flex items-center gap-2 hover:gap-3 transition-all">
-                        View Nutrition <ArrowRight className="w-3 h-3" />
-                      </button>
+                         <div className="text-[8px] tracking-wider text-muted-foreground">BY HARA FOODS</div>
+                       </div>
+                       <img 
+                          src="/images/makhana-salt.png" 
+                          alt="Classic Himalayan Salt Makhana" 
+                          className="w-full h-auto object-contain saturate-[1.1]"
+                       />
+                       <div className="text-center mt-6">
+                         <div className="text-[10px] font-bold tracking-widest uppercase opacity-40">Roasted Makhana</div>
+                       </div>
                     </div>
                   </div>
-                ))}
+                  <div className="w-full md:w-1/2">
+                    <h3 className="text-4xl font-serif font-bold text-primary mb-4">Classic Himalayan Salt</h3>
+                    <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+                      Hand-harvested pink salt from the Himalayan foothills, dusted over crunchy, air-popped makhana. A pure, nutty finish that honors the ingredient's natural integrity.
+                    </p>
+                    <div className="flex gap-4">
+                       <button onClick={() => addToCart("Classic Himalayan Salt")} className="bg-primary text-primary-foreground px-8 py-3 text-xs font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors">
+                         Add to Cart
+                       </button>
+                       <button className="border border-primary text-primary px-8 py-3 text-xs font-bold tracking-widest uppercase hover:bg-secondary/20 transition-colors">
+                         View Nutrition
+                       </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Grid for other flavors */}
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {makhanaProducts.map((product, i) => (
+                    <div key={i} className="group">
+                      <div className={`aspect-[4/5] ${product.bg} flex items-center justify-center p-8 mb-6 transition-transform duration-500 group-hover:-translate-y-2`}>
+                        <div className="relative w-full h-full bg-white shadow-sm flex flex-col items-center p-6 text-center">
+                           <div className="text-[10px] font-bold tracking-widest mb-1">HSNACK</div>
+                           <div className="text-[8px] tracking-wider text-muted-foreground mb-4">BY HARA FOODS</div>
+                           <img 
+                            src={product.image} 
+                            alt={product.name}
+                            className="w-32 h-32 object-contain my-auto drop-shadow-xl saturate-[1.1] brightness-105"
+                          />
+                          <div className="mt-auto text-[10px] font-bold tracking-widest uppercase opacity-40">Roasted Makhana</div>
+                        </div>
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-primary mb-2">{product.name}</h3>
+                        <p className="text-sm text-muted-foreground mb-4 min-h-[40px]">{product.description}</p>
+                        <div className="flex gap-4">
+                          <button onClick={() => addToCart(product.name)} className="text-xs font-bold tracking-widest text-primary uppercase border-b border-primary/20 pb-0.5 hover:border-primary transition-colors">
+                            Add to Cart
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </motion.div>
             ) : (
               <motion.div 
@@ -320,7 +393,7 @@ export default function Home() {
                     </div>
                     <h3 className="text-lg font-bold text-primary mb-1">{product.name}</h3>
                     <p className="text-xs text-muted-foreground mb-3">Premium Raw Seeds</p>
-                    <button className="text-[10px] font-bold tracking-widest text-primary uppercase border-b border-primary/20 pb-0.5 hover:border-primary transition-colors">
+                    <button onClick={() => addToCart(product.name)} className="text-[10px] font-bold tracking-widest text-primary uppercase border-b border-primary/20 pb-0.5 hover:border-primary transition-colors">
                       Add to Cart
                     </button>
                   </div>
@@ -330,8 +403,6 @@ export default function Home() {
           </AnimatePresence>
         </div>
       </section>
-
-      {/* Target Audience */}
 
       {/* Target Audience */}
       <section className="py-24 bg-secondary/20 border-y border-border/50">
@@ -378,32 +449,114 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-32 bg-primary text-primary-foreground relative overflow-hidden">
-        <div className="container mx-auto px-6 relative z-10 text-center">
-          <h2 className="text-4xl md:text-6xl font-serif mb-8 max-w-4xl mx-auto leading-tight">
-            Be part of the nutrition revolution.
-          </h2>
-          <p className="text-xl text-primary-foreground/80 mb-12 max-w-2xl mx-auto">
-            We are just getting started. Join our community to get early access to our products and help shape the future of HARA.
-          </p>
-          
-          <form className="max-w-md mx-auto flex gap-2" onSubmit={(e) => e.preventDefault()}>
-            <input 
-              type="email" 
-              placeholder="Enter your email address" 
-              className="flex-1 px-6 py-4 rounded-full bg-primary-foreground text-primary placeholder:text-primary/40 focus:outline-none focus:ring-2 focus:ring-secondary"
-            />
-            <button className="px-8 py-4 rounded-full bg-secondary text-secondary-foreground font-bold hover:bg-white hover:text-primary transition-colors">
-              Join
-            </button>
-          </form>
-          <p className="mt-6 text-sm opacity-60">No spam. Just honest updates.</p>
+      {/* Contact Section */}
+      <section id="contact" className="py-24 bg-background border-t border-border">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col lg:flex-row gap-16">
+            <div className="lg:w-1/2">
+               <h2 className="text-4xl md:text-5xl font-sans font-black italic tracking-tight text-primary mb-8">
+                 CONTACT OUR TEAM.
+               </h2>
+               <p className="text-lg text-muted-foreground mb-12 max-w-md">
+                 For sales enquiries, bulk orders, or product support, reach out to our headquarters.
+               </p>
+               
+               <div className="space-y-8">
+                 <div className="flex items-center gap-4">
+                   <div className="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center text-primary">
+                     <Mail className="w-5 h-5" />
+                   </div>
+                   <div>
+                     <div className="text-xs font-bold tracking-widest text-muted-foreground uppercase mb-1">Email Us</div>
+                     <a href="mailto:rvijayar5996@gmail.com" className="text-lg font-medium text-foreground hover:text-primary transition-colors">rvijayar5996@gmail.com</a>
+                   </div>
+                 </div>
+                 
+                 <div className="flex items-center gap-4">
+                   <div className="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center text-primary">
+                     <Phone className="w-5 h-5" />
+                   </div>
+                   <div>
+                     <div className="text-xs font-bold tracking-widest text-muted-foreground uppercase mb-1">Call Us</div>
+                     <a href="tel:+919743915394" className="text-lg font-medium text-foreground hover:text-primary transition-colors">+91 9743915394</a>
+                   </div>
+                 </div>
+                 
+                 <div className="flex items-center gap-4">
+                   <div className="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center text-primary">
+                     <MapPin className="w-5 h-5" />
+                   </div>
+                   <div>
+                     <div className="text-xs font-bold tracking-widest text-muted-foreground uppercase mb-1">Visit Us</div>
+                     <p className="text-lg font-medium text-foreground">BANGALORE, INDIA</p>
+                   </div>
+                 </div>
+               </div>
+
+               <div className="mt-12">
+                 <div className="text-xs font-bold tracking-widest text-muted-foreground uppercase mb-4">Follow Us</div>
+                 <div className="flex gap-4">
+                   <a href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">
+                     <Instagram className="w-5 h-5" />
+                   </a>
+                   <a href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">
+                     <Linkedin className="w-5 h-5" />
+                   </a>
+                   <a href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">
+                     <Twitter className="w-5 h-5" />
+                   </a>
+                   <a href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">
+                     <Phone className="w-5 h-5" />
+                   </a>
+                 </div>
+               </div>
+            </div>
+            
+            <div className="lg:w-1/2 bg-white p-10 border border-border/40 shadow-sm">
+               <form onSubmit={handleContactSubmit} className="space-y-6">
+                 <div className="grid md:grid-cols-2 gap-6">
+                   <div className="space-y-2">
+                     <label className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Full Name</label>
+                     <input 
+                       type="text" 
+                       required
+                       value={contactForm.name}
+                       onChange={(e) => setContactForm({...contactForm, name: e.target.value})}
+                       className="w-full border-b border-border py-2 focus:outline-none focus:border-primary transition-colors bg-transparent"
+                     />
+                   </div>
+                   <div className="space-y-2">
+                     <label className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Email Address</label>
+                     <input 
+                       type="email" 
+                       required
+                       value={contactForm.email}
+                       onChange={(e) => setContactForm({...contactForm, email: e.target.value})}
+                       className="w-full border-b border-border py-2 focus:outline-none focus:border-primary transition-colors bg-transparent"
+                     />
+                   </div>
+                 </div>
+                 <div className="space-y-2">
+                   <label className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Message</label>
+                   <textarea 
+                     rows={4}
+                     required
+                     value={contactForm.message}
+                     onChange={(e) => setContactForm({...contactForm, message: e.target.value})}
+                     className="w-full border-b border-border py-2 focus:outline-none focus:border-primary transition-colors bg-transparent resize-none"
+                   ></textarea>
+                 </div>
+                 <button 
+                   type="submit" 
+                   disabled={isSubmitting}
+                   className="w-full bg-primary text-primary-foreground py-4 text-sm font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors disabled:opacity-70"
+                 >
+                   {isSubmitting ? "Sending..." : "Send Enquiry"}
+                 </button>
+               </form>
+            </div>
+          </div>
         </div>
-        
-        {/* Decorative background elements */}
-        <div className="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-secondary/10 rounded-full blur-3xl translate-x-1/3 translate-y-1/3"></div>
       </section>
 
       {/* Footer */}
@@ -425,7 +578,7 @@ export default function Home() {
                 <li><a href="#" className="hover:text-primary">About Us</a></li>
                 <li><a href="#" className="hover:text-primary">Our Story</a></li>
                 <li><a href="#" className="hover:text-primary">Careers</a></li>
-                <li><a href="#" className="hover:text-primary">Contact</a></li>
+                <li><a href="#contact" className="hover:text-primary">Contact</a></li>
               </ul>
             </div>
             <div>
