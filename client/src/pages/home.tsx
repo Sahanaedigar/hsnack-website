@@ -18,20 +18,58 @@ const staggerContainer = {
 };
 
 const heroImages = [
-  "/images/hero-ingredients.png", // Keep the original generated one as part of rotation or remove if desired. I'll keep it for variety.
+  "/images/hero-ingredients.png",
   "/images/hero-1.png",
   "/images/hero-2.png",
   "/images/hero-3.png",
   "/images/hero-4.png"
 ];
 
+const makhanaProducts = [
+  {
+    name: "Classic Himalayan Salt",
+    description: "Hand-harvested pink salt for a pure, nutty finish.",
+    image: "/images/makhana-salt.png",
+    bg: "bg-rose-50"
+  },
+  {
+    name: "Zesty Peri Peri",
+    description: "A bold, citrus-spiced blend for active palates.",
+    image: "/images/makhana-peri.png",
+    bg: "bg-orange-50"
+  },
+  {
+    name: "Tangy Tomato",
+    description: "Sun-dried tomato extract with a sweet-sour balance.",
+    image: "/images/makhana-tomato.png",
+    bg: "bg-red-50"
+  },
+  {
+    name: "Minty Pudina",
+    description: "Refreshing dried mint leaves with black salt.",
+    image: "/images/makhana-pudina.png",
+    bg: "bg-emerald-50"
+  }
+];
+
+const seedProducts = [
+  { name: "Flaxseeds", image: "/images/seed-flax.png" },
+  { name: "Chia Seeds", image: "/images/seed-chia.png" },
+  { name: "Hemp Seeds", image: "/images/seed-hemp.png" },
+  { name: "Sesame Seeds", image: "/images/seed-sesame.png" },
+  { name: "Pumpkin Seeds", image: "/images/seed-pumpkin.png" },
+  { name: "Sunflower Seeds", image: "/images/seed-sunflower.png" },
+  { name: "Super 7 Mix", image: "/images/product-seeds.png", isMix: true }
+];
+
 export default function Home() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [activeTab, setActiveTab] = useState<"makhana" | "seeds">("makhana");
 
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
-    }, 5000); // Change image every 5 seconds
+    }, 5000);
 
     return () => clearInterval(interval);
   }, []);
@@ -55,7 +93,7 @@ export default function Home() {
 
           {/* Navigation Links */}
           <div className="hidden md:flex items-center gap-10 text-sm font-bold tracking-widest text-foreground/70 uppercase">
-            <a href="#products" className="hover:text-primary transition-colors">Products</a>
+            <a href="#collection" className="hover:text-primary transition-colors">Products</a>
             <a href="#belief" className="hover:text-primary transition-colors">Why HSnack</a>
             <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
           </div>
@@ -117,7 +155,7 @@ export default function Home() {
             </motion.p>
             
             <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4">
-              <a href="#products" className="h-14 px-8 rounded-sm bg-primary text-primary-foreground font-bold text-sm tracking-widest uppercase hover:bg-primary/90 transition-all flex items-center justify-center gap-2 group">
+              <a href="#collection" className="h-14 px-8 rounded-sm bg-primary text-primary-foreground font-bold text-sm tracking-widest uppercase hover:bg-primary/90 transition-all flex items-center justify-center gap-2 group">
                 Explore Collection
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
@@ -199,74 +237,101 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What We're Building */}
-      <section id="products" className="py-24 bg-background">
+      {/* The Collection */}
+      <section id="collection" className="py-24 bg-background">
         <div className="container mx-auto px-6">
-          <div className="max-w-2xl mb-16">
-            <h2 className="text-4xl font-serif text-primary mb-6">Introducing HSnack</h2>
-            <p className="text-xl text-muted-foreground">
-              Our first step towards better daily habits. A range of simple, wholesome snacks designed for the modern Indian lifestyle.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Product Card 1 */}
-            <div className="group bg-white rounded-2xl overflow-hidden border border-border/50 hover:shadow-lg transition-all duration-300">
-              <div className="aspect-[4/3] bg-secondary/10 relative overflow-hidden">
-                <img 
-                  src="/images/product-makhana.png" 
-                  alt="Roasted Makhana" 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 saturate-[1.2] brightness-105 contrast-[1.05]"
-                />
-              </div>
-              <div className="p-8">
-                <h3 className="text-2xl font-serif text-primary mb-2">Roasted Makhana</h3>
-                <p className="text-muted-foreground mb-6">Fox nuts roasted to perfection with a pinch of Himalayan pink salt. No oil, just crunch.</p>
-                <div className="flex gap-2">
-                   <span className="px-3 py-1 rounded-full bg-secondary/30 text-xs font-semibold text-primary-foreground/80">High Protein</span>
-                   <span className="px-3 py-1 rounded-full bg-secondary/30 text-xs font-semibold text-primary-foreground/80">Gluten Free</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Product Card 2 */}
-            <div className="group bg-white rounded-2xl overflow-hidden border border-border/50 hover:shadow-lg transition-all duration-300">
-              <div className="aspect-[4/3] bg-secondary/10 relative overflow-hidden">
-                <img 
-                  src="/images/product-seeds.png" 
-                  alt="Super Seeds Mix" 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 saturate-[1.2] brightness-105 contrast-[1.05]"
-                />
-              </div>
-              <div className="p-8">
-                <h3 className="text-2xl font-serif text-primary mb-2">Super Seeds Mix</h3>
-                <p className="text-muted-foreground mb-6">A power-packed blend of pumpkin, sunflower, and flax seeds for your daily omega-3 boost.</p>
-                <div className="flex gap-2">
-                   <span className="px-3 py-1 rounded-full bg-secondary/30 text-xs font-semibold text-primary-foreground/80">Omega-3</span>
-                   <span className="px-3 py-1 rounded-full bg-secondary/30 text-xs font-semibold text-primary-foreground/80">Fiber Rich</span>
-                </div>
-              </div>
-            </div>
-
-             {/* Vision Card */}
-             <div className="bg-primary text-primary-foreground rounded-2xl p-10 flex flex-col justify-between">
-               <div>
-                  <h3 className="text-2xl font-serif mb-4">More than just snacks.</h3>
-                  <p className="text-primary-foreground/80 leading-relaxed">
-                    HARA Foods & Nutrition is built to be a platform. We are starting with snacking, but our vision is to solve daily nutrition for every meal of the day.
-                  </p>
-               </div>
-               <div className="mt-8">
-                 <div className="font-serif italic text-lg opacity-90">Coming Soon:</div>
-                 <ul className="mt-4 space-y-2 opacity-80">
-                   <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-secondary"></div> Functional Hydration</li>
-                   <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-secondary"></div> Kids Nutrition</li>
-                 </ul>
-               </div>
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+            <h2 className="text-4xl md:text-6xl font-sans font-black tracking-tight text-primary uppercase italic">
+              The Collection.
+            </h2>
+            
+            <div className="flex bg-secondary/20 p-1 rounded-sm">
+              <button 
+                onClick={() => setActiveTab("makhana")}
+                className={`px-8 py-3 text-sm font-bold tracking-widest uppercase rounded-sm transition-all ${activeTab === "makhana" ? "bg-white shadow-sm text-primary" : "text-muted-foreground hover:text-primary"}`}
+              >
+                Roasted Makhana
+              </button>
+              <button 
+                onClick={() => setActiveTab("seeds")}
+                className={`px-8 py-3 text-sm font-bold tracking-widest uppercase rounded-sm transition-all ${activeTab === "seeds" ? "bg-white shadow-sm text-primary" : "text-muted-foreground hover:text-primary"}`}
+              >
+                Seeds & Mixes
+              </button>
             </div>
           </div>
+
+          <AnimatePresence mode="wait">
+            {activeTab === "makhana" ? (
+              <motion.div 
+                key="makhana"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.4 }}
+                className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+              >
+                {makhanaProducts.map((product, i) => (
+                  <div key={i} className="group">
+                    <div className={`aspect-[4/5] ${product.bg} flex items-center justify-center p-8 mb-6 transition-transform duration-500 group-hover:-translate-y-2`}>
+                      <div className="relative w-full h-full bg-white shadow-sm flex flex-col items-center p-6 text-center">
+                         <div className="text-[10px] font-bold tracking-widest mb-1">HSNACK</div>
+                         <div className="text-[8px] tracking-wider text-muted-foreground mb-4">BY HARA FOODS</div>
+                         <img 
+                          src={product.image} 
+                          alt={product.name}
+                          className="w-32 h-32 object-contain my-auto drop-shadow-xl saturate-[1.1] brightness-105"
+                        />
+                        <div className="mt-auto text-[10px] font-bold tracking-widest uppercase opacity-40">Roasted Makhana</div>
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-primary mb-2">{product.name}</h3>
+                      <p className="text-sm text-muted-foreground mb-4 min-h-[40px]">{product.description}</p>
+                      <button className="text-xs font-bold tracking-widest text-primary uppercase flex items-center gap-2 hover:gap-3 transition-all">
+                        View Nutrition <ArrowRight className="w-3 h-3" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            ) : (
+              <motion.div 
+                key="seeds"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.4 }}
+                className="grid grid-cols-2 md:grid-cols-4 gap-6"
+              >
+                {seedProducts.map((product, i) => (
+                  <div key={i} className={`group ${product.isMix ? 'col-span-2 md:col-span-2' : ''}`}>
+                    <div className="aspect-square bg-secondary/10 mb-4 overflow-hidden relative">
+                      <img 
+                        src={product.image} 
+                        alt={product.name}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 saturate-[1.2]"
+                      />
+                      {product.isMix && (
+                         <div className="absolute top-4 right-4 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                           Bestseller
+                         </div>
+                      )}
+                    </div>
+                    <h3 className="text-lg font-bold text-primary mb-1">{product.name}</h3>
+                    <p className="text-xs text-muted-foreground mb-3">Premium Raw Seeds</p>
+                    <button className="text-[10px] font-bold tracking-widest text-primary uppercase border-b border-primary/20 pb-0.5 hover:border-primary transition-colors">
+                      Add to Cart
+                    </button>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </section>
+
+      {/* Target Audience */}
 
       {/* Target Audience */}
       <section className="py-24 bg-secondary/20 border-y border-border/50">
