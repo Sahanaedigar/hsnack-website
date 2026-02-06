@@ -32,30 +32,122 @@ const makhanaProducts = [
     name: "Zesty Peri Peri",
     description: "A bold, citrus-spiced blend for active palates.",
     image: "/images/makhana-peri.png",
-    bg: "bg-orange-50"
+    bg: "bg-orange-50",
+    nutrition: {
+      calories: "120 kcal",
+      protein: "4g",
+      fat: "5g",
+      carbs: "18g",
+      fiber: "2g"
+    }
   },
   {
     name: "Tangy Tomato",
     description: "Sun-dried tomato extract with a sweet-sour balance.",
     image: "/images/makhana-tomato.png",
-    bg: "bg-red-50"
+    bg: "bg-red-50",
+    nutrition: {
+      calories: "115 kcal",
+      protein: "3.5g",
+      fat: "4.5g",
+      carbs: "19g",
+      fiber: "2g"
+    }
   },
   {
     name: "Minty Pudina",
     description: "Refreshing dried mint leaves with black salt.",
     image: "/images/makhana-pudina.png",
-    bg: "bg-emerald-50"
+    bg: "bg-emerald-50",
+    nutrition: {
+      calories: "110 kcal",
+      protein: "4g",
+      fat: "4g",
+      carbs: "18g",
+      fiber: "2.5g"
+    }
   }
 ];
 
 const seedProducts = [
-  { name: "Flaxseeds", image: "/images/seed-flax.png" },
-  { name: "Chia Seeds", image: "/images/seed-chia.png" },
-  { name: "Hemp Seeds", image: "/images/seed-hemp.png" },
-  { name: "Sesame Seeds", image: "/images/seed-sesame.png" },
-  { name: "Pumpkin Seeds", image: "/images/seed-pumpkin.png" },
-  { name: "Sunflower Seeds", image: "/images/seed-sunflower.png" },
-  { name: "Super 7 Mix", image: "/images/product-seeds.png", isMix: true }
+  { 
+    name: "Flaxseeds", 
+    image: "/images/seed-flax.png",
+    nutrition: {
+      calories: "150 kcal",
+      protein: "5g",
+      fat: "12g",
+      carbs: "8g",
+      fiber: "8g"
+    }
+  },
+  { 
+    name: "Chia Seeds", 
+    image: "/images/seed-chia.png",
+    nutrition: {
+      calories: "140 kcal",
+      protein: "4.5g",
+      fat: "9g",
+      carbs: "12g",
+      fiber: "10g"
+    }
+  },
+  { 
+    name: "Hemp Seeds", 
+    image: "/images/seed-hemp.png",
+    nutrition: {
+      calories: "160 kcal",
+      protein: "10g",
+      fat: "13g",
+      carbs: "2g",
+      fiber: "1g"
+    }
+  },
+  { 
+    name: "Sesame Seeds", 
+    image: "/images/seed-sesame.png",
+    nutrition: {
+      calories: "160 kcal",
+      protein: "5g",
+      fat: "14g",
+      carbs: "6g",
+      fiber: "3g"
+    }
+  },
+  { 
+    name: "Pumpkin Seeds", 
+    image: "/images/seed-pumpkin.png",
+    nutrition: {
+      calories: "170 kcal",
+      protein: "9g",
+      fat: "14g",
+      carbs: "4g",
+      fiber: "2g"
+    }
+  },
+  { 
+    name: "Sunflower Seeds", 
+    image: "/images/seed-sunflower.png",
+    nutrition: {
+      calories: "165 kcal",
+      protein: "6g",
+      fat: "14g",
+      carbs: "6g",
+      fiber: "3g"
+    }
+  },
+  { 
+    name: "Super 7 Mix", 
+    image: "/images/product-seeds.png", 
+    isMix: true,
+    nutrition: {
+      calories: "155 kcal",
+      protein: "7g",
+      fat: "12g",
+      carbs: "7g",
+      fiber: "5g"
+    }
+  }
 ];
 
 export default function Home() {
@@ -63,6 +155,7 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<"makhana" | "seeds">("makhana");
   const [cartItems, setCartItems] = useState<{name: string, quantity: number}[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [selectedNutrition, setSelectedNutrition] = useState<{name: string, nutrition: any} | null>(null);
   const { toast } = useToast();
   const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -116,6 +209,72 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/20">
       
+      {/* Nutrition Modal */}
+      <AnimatePresence>
+        {selectedNutrition && (
+          <>
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedNutrition(null)}
+              className="fixed inset-0 bg-black/60 z-[80] backdrop-blur-sm"
+            />
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="fixed inset-0 m-auto w-full max-w-sm h-fit bg-white z-[90] p-8 shadow-2xl rounded-sm border border-primary/10"
+            >
+              <div className="flex justify-between items-start mb-6">
+                <div>
+                  <h3 className="text-xl font-bold text-primary font-serif">{selectedNutrition.name}</h3>
+                  <p className="text-xs text-muted-foreground tracking-widest uppercase mt-1">Nutrition Facts</p>
+                </div>
+                <button onClick={() => setSelectedNutrition(null)} className="p-1 hover:bg-secondary/20 rounded-full transition-colors">
+                  <X className="w-5 h-5 text-muted-foreground" />
+                </button>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex justify-between items-center py-3 border-b border-border/50">
+                  <span className="font-bold text-foreground">Calories</span>
+                  <span className="font-mono text-primary">{selectedNutrition.nutrition.calories}</span>
+                </div>
+                <div className="flex justify-between items-center py-3 border-b border-border/50">
+                  <span className="text-muted-foreground">Protein</span>
+                  <span className="font-mono text-foreground">{selectedNutrition.nutrition.protein}</span>
+                </div>
+                <div className="flex justify-between items-center py-3 border-b border-border/50">
+                  <span className="text-muted-foreground">Total Fat</span>
+                  <span className="font-mono text-foreground">{selectedNutrition.nutrition.fat}</span>
+                </div>
+                <div className="flex justify-between items-center py-3 border-b border-border/50">
+                  <span className="text-muted-foreground">Carbohydrates</span>
+                  <span className="font-mono text-foreground">{selectedNutrition.nutrition.carbs}</span>
+                </div>
+                <div className="flex justify-between items-center py-3 border-b border-border/50">
+                  <span className="text-muted-foreground">Dietary Fiber</span>
+                  <span className="font-mono text-foreground">{selectedNutrition.nutrition.fiber}</span>
+                </div>
+              </div>
+              
+              <div className="mt-8">
+                <button 
+                  onClick={() => {
+                    addToCart(selectedNutrition.name);
+                    setSelectedNutrition(null);
+                  }}
+                  className="w-full bg-primary text-primary-foreground py-3 text-xs font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
       {/* Cart Sidebar Overlay */}
       <AnimatePresence>
         {isCartOpen && (
@@ -408,8 +567,8 @@ export default function Home() {
                         <h3 className="text-xl font-bold text-primary mb-2">{product.name}</h3>
                         <p className="text-sm text-muted-foreground mb-4 min-h-[40px]">{product.description}</p>
                         <div className="flex gap-4">
-                          <button onClick={() => addToCart(product.name)} className="text-xs font-bold tracking-widest text-primary uppercase border border-primary px-6 py-2 hover:bg-primary hover:text-white transition-all">
-                            Add to Cart
+                          <button onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})} className="text-xs font-bold tracking-widest text-primary uppercase border border-primary px-6 py-2 hover:bg-primary hover:text-white transition-all">
+                            View Nutrition
                           </button>
                         </div>
                       </div>
@@ -442,8 +601,8 @@ export default function Home() {
                     </div>
                     <h3 className="text-lg font-bold text-primary mb-1">{product.name}</h3>
                     <p className="text-xs text-muted-foreground mb-3">Premium Raw Seeds</p>
-                    <button onClick={() => addToCart(product.name)} className="text-[10px] font-bold tracking-widest text-primary uppercase border border-primary px-4 py-1.5 hover:bg-primary hover:text-white transition-colors">
-                      Add to Cart
+                    <button onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})} className="text-[10px] font-bold tracking-widest text-primary uppercase border border-primary px-4 py-1.5 hover:bg-primary hover:text-white transition-colors">
+                      View Nutrition
                     </button>
                   </div>
                 ))}
