@@ -96,26 +96,34 @@ export default function Home() {
             initial="initial"
             animate="animate"
             variants={staggerContainer}
-            className="max-w-3xl"
+            className="max-w-4xl"
           >
-            <motion.span variants={fadeIn} className="inline-block px-4 py-1.5 rounded-full bg-secondary/50 text-secondary-foreground text-sm font-medium mb-6 backdrop-blur-sm border border-secondary">
-              Coming Soon to India
-            </motion.span>
-            <motion.h1 variants={fadeIn} className="text-5xl md:text-7xl font-serif font-medium leading-[1.1] text-primary mb-8 text-balance">
-              Honest nutrition for <br/>
-              <span className="italic text-foreground/80">everyday living.</span>
+            <motion.div variants={fadeIn} className="flex items-center gap-3 mb-8">
+               <div className="h-0.5 w-12 bg-primary"></div>
+               <span className="text-xs font-bold tracking-[0.2em] text-primary uppercase">
+                 Established Excellence
+               </span>
+            </motion.div>
+            
+            <motion.h1 variants={fadeIn} className="text-6xl md:text-8xl font-sans font-black tracking-tight text-primary mb-8 text-balance leading-[0.9]">
+              The Standard <br/>
+              for <br/>
+              <span className="italic text-primary">Honest</span> <br/>
+              Snacking.
             </motion.h1>
-            <motion.p variants={fadeIn} className="text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-2xl mb-12 text-balance">
-              We’re building India’s daily nutrition platform, starting with simple, affordable, and transparent healthy snacking.
+            
+            <motion.p variants={fadeIn} className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-12 text-balance font-medium">
+              HSnack is redefining the Indian snacking category with premium sourcing, roasted integrity, and transparent nutrition. No compromises, just clean power.
             </motion.p>
+            
             <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4">
-              <button className="h-14 px-8 rounded-full bg-primary text-primary-foreground font-medium text-lg hover:bg-primary/90 transition-all flex items-center justify-center gap-2 group">
-                Follow Our Journey
+              <a href="#products" className="h-14 px-8 rounded-sm bg-primary text-primary-foreground font-bold text-sm tracking-widest uppercase hover:bg-primary/90 transition-all flex items-center justify-center gap-2 group">
+                Explore Collection
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button className="h-14 px-8 rounded-full bg-white border border-border text-foreground font-medium text-lg hover:bg-secondary/30 transition-all">
-                Read Our Vision
-              </button>
+              </a>
+              <a href="#roadmap" className="h-14 px-8 rounded-sm bg-transparent border-2 border-primary text-primary font-bold text-sm tracking-widest uppercase hover:bg-primary hover:text-primary-foreground transition-all flex items-center justify-center">
+                Read Roadmap
+              </a>
             </motion.div>
           </motion.div>
         </div>
