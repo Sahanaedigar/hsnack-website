@@ -760,7 +760,7 @@ export default function Home() {
                       className={`group relative overflow-hidden rounded-2xl border border-border/50 shadow-sm hover:shadow-xl transition-all duration-500 bg-white ${product.isMix ? 'md:col-span-2' : ''}`}
                     >
                       {/* Product Image Area */}
-                      <div className={`aspect-[4/5] ${product.bg} bg-opacity-30 relative flex items-center justify-center overflow-hidden`}>
+                      <div className={`${product.isMix ? 'aspect-[2/1.3]' : 'aspect-[4/5]'} ${product.bg} bg-opacity-30 relative flex items-center justify-center overflow-hidden`}>
                         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/0 to-white/20" />
                         
                         {product.isMix && (
@@ -772,7 +772,7 @@ export default function Home() {
                         <img 
                           src={product.image} 
                           alt={product.name}
-                          className="w-3/4 h-auto object-contain drop-shadow-xl transition-transform duration-700 group-hover:scale-110 z-10"
+                          className={`${product.isMix ? 'w-1/3' : 'w-3/4'} h-auto object-contain drop-shadow-xl transition-transform duration-700 group-hover:scale-110 z-10`}
                         />
                       </div>
 
