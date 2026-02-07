@@ -368,18 +368,12 @@ export default function Home() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                <a 
-                  href="#collection" 
+                <button 
+                  onClick={() => setSelectedNutrition({name: makhanaProducts[currentSlide].name, nutrition: makhanaProducts[currentSlide].nutrition})}
                   className={`px-8 py-4 ${heroSlides[currentSlide].bgColor} text-white font-black text-sm tracking-widest uppercase hover:brightness-110 transition-all shadow-lg ${heroSlides[currentSlide].shadowColor} rounded-full`}
                 >
-                  Shop Now
-                </a>
-                <a 
-                  href="#seeds-hero" 
-                  className="px-8 py-4 bg-white/10 backdrop-blur-md text-white border border-white/30 font-bold text-sm tracking-widest uppercase hover:bg-white/20 transition-colors rounded-full"
-                >
-                  Explore Seeds
-                </a>
+                  Discover Flavor
+                </button>
               </div>
             </motion.div>
           </AnimatePresence>
