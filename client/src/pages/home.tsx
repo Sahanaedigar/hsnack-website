@@ -29,6 +29,8 @@ const heroImages = [
   "/images/hero-4.png"
 ];
 
+const POP_SOUND = "https://www.orangefreesounds.com/wp-content/uploads/2014/09/Pop-sound-effect.mp3";
+
 const makhanaProducts = [
   {
     name: "Zesty Peri Peri",
@@ -229,6 +231,12 @@ export default function Home() {
       // Open mail client
       window.location.href = `mailto:rvijayar5996@gmail.com?subject=Enquiry from ${contactForm.name}&body=${encodeURIComponent(contactForm.message + "\n\nFrom: " + contactForm.email)}`;
     }, 1500);
+  };
+
+  const playPop = () => {
+    const audio = new Audio(POP_SOUND);
+    audio.volume = 0.5;
+    audio.play().catch(e => console.log("Audio play failed", e));
   };
 
   return (
@@ -659,9 +667,16 @@ export default function Home() {
                 {/* Grid for other flavors */}
                 <div className="flex flex-wrap justify-center gap-6">
                   {makhanaProducts.map((product, i) => (
-                    <div key={i} className="group w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(25%-1.5rem)] max-w-sm">
-                      <div className="aspect-[4/5] flex items-center justify-center p-8 mb-6 transition-transform duration-500 group-hover:-translate-y-2">
-                        <div className="relative w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                    <motion.div 
+                      key={i} 
+                      initial={{ scale: 0.8, opacity: 0 }}
+                      whileInView={{ scale: 1, opacity: 1 }}
+                      viewport={{ once: true, amount: 0.3 }}
+                      onViewportEnter={() => playPop()}
+                      className="group w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(25%-1.5rem)] max-w-sm"
+                    >
+                      <div className="aspect-[4/5] flex items-center justify-center mb-6 transition-transform duration-500 group-hover:-translate-y-2">
+                        <div className="relative w-full h-full flex flex-col items-center justify-center text-center">
                           <div className="absolute top-6 text-center w-full">
                              <div className="text-[10px] font-bold tracking-widest mb-1">HSNACK</div>
                              <div className="text-[8px] tracking-wider text-muted-foreground">BY HARA FOODS</div>
@@ -669,7 +684,7 @@ export default function Home() {
                            <img 
                             src={product.image} 
                             alt={product.name}
-                            className="w-40 h-40 object-contain my-auto drop-shadow-xl saturate-[1.1] brightness-105 scale-110 relative z-0"
+                            className="w-full h-auto max-h-[320px] object-contain my-auto drop-shadow-2xl saturate-[1.1] brightness-105 scale-110 relative z-0"
                           />
                           <div className="absolute bottom-6 text-center w-full">
                             <div className="text-[10px] font-bold tracking-widest uppercase opacity-40">Roasted Makhana</div>
@@ -685,7 +700,7 @@ export default function Home() {
                           </button>
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </motion.div>
@@ -699,12 +714,19 @@ export default function Home() {
                 className="grid grid-cols-2 md:grid-cols-4 gap-6"
               >
                 {seedProducts.map((product, i) => (
-                  <div key={i} className={`group ${product.isMix ? 'col-span-2 md:col-span-2' : ''}`}>
-                    <div className="aspect-square bg-secondary/10 mb-4 overflow-hidden relative">
+                  <motion.div 
+                    key={i} 
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    onViewportEnter={() => playPop()}
+                    className={`group ${product.isMix ? 'col-span-2 md:col-span-2' : ''}`}
+                  >
+                    <div className="aspect-square mb-4 overflow-hidden relative flex items-center justify-center">
                       <img 
                         src={product.image} 
                         alt={product.name}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 saturate-[1.2]"
+                        className="w-full h-full max-w-[200px] max-h-[200px] object-contain transition-transform duration-700 group-hover:scale-110 saturate-[1.2]"
                       />
                       {product.isMix && (
                          <div className="absolute top-4 right-4 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
@@ -717,7 +739,7 @@ export default function Home() {
                     <button onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})} className="text-[10px] font-bold tracking-widest text-primary uppercase border border-primary px-4 py-1.5 hover:bg-primary hover:text-white transition-colors">
                       View Nutrition
                     </button>
-                  </div>
+                  </motion.div>
                 ))}
               </motion.div>
             )}
