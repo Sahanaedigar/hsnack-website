@@ -766,160 +766,126 @@ export default function Home() {
 
 
 
-      {/* Partner Section */}
-      <section id="partner" className="py-32 bg-primary text-primary-foreground relative overflow-hidden">
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-4xl">
-            <h2 className="text-5xl md:text-7xl font-sans font-black italic tracking-tight mb-8 leading-[0.9]">
+      {/* Combined Partner & Contact Section */}
+      <section id="contact" className="flex flex-col md:flex-row min-h-[800px]">
+        {/* Left Half: Partnerships & Info (Dark) */}
+        <div className="md:w-1/2 bg-primary text-primary-foreground p-12 md:p-24 flex flex-col justify-center relative overflow-hidden">
+          {/* Background Elements */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+          
+          <div className="relative z-10">
+            <h2 className="text-4xl md:text-6xl font-sans font-black italic tracking-tight mb-8 leading-[0.9]">
               PARTNERSHIPS & <br/>BULK ORDERS.
             </h2>
-            <p className="text-xl text-primary-foreground/80 mb-12 max-w-2xl leading-relaxed">
-              Join the HSnack network. We serve corporate pantries, gyms, institutions, and retail partners across India with custom healthy snacking solutions.
+            <p className="text-lg md:text-xl text-primary-foreground/80 mb-12 max-w-xl leading-relaxed">
+              Join the HSnack network. We serve corporate pantries, gyms, institutions, and retail partners across India.
             </p>
-            
-            <div className="grid md:grid-cols-2 gap-8 mb-16">
-              <div className="flex items-center gap-4">
-                <div className="w-8 h-8 rounded-full border border-primary-foreground/30 flex items-center justify-center">
-                  <CheckCircle2 className="w-5 h-5 text-secondary" />
+
+            <div className="grid grid-cols-2 gap-y-8 gap-x-4 mb-16">
+              {[
+                "Corporate Gifting",
+                "Gyms & Cafes", 
+                "Institutional Supply",
+                "Retail Partnerships"
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-4">
+                  <div className="w-8 h-8 rounded-full border border-primary-foreground/30 flex items-center justify-center flex-shrink-0">
+                    <CheckCircle2 className="w-4 h-4 text-secondary" />
+                  </div>
+                  <span className="font-bold tracking-widest text-xs uppercase">{item}</span>
                 </div>
-                <span className="font-bold tracking-widest text-sm uppercase">Corporate Gifting</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-8 h-8 rounded-full border border-primary-foreground/30 flex items-center justify-center">
-                  <CheckCircle2 className="w-5 h-5 text-secondary" />
+              ))}
+            </div>
+
+            <div className="border-t border-primary-foreground/20 pt-12">
+              <h3 className="text-2xl font-sans font-black italic tracking-tight mb-8">CONTACT US.</h3>
+              <div className="space-y-6">
+                <div className="flex items-start gap-4">
+                  <Mail className="w-5 h-5 text-secondary mt-1" />
+                  <div>
+                    <div className="text-xs font-bold tracking-widest text-primary-foreground/60 uppercase mb-1">Email</div>
+                    <a href="mailto:rvijayar5996@gmail.com" className="text-lg font-medium hover:text-secondary transition-colors">rvijayar5996@gmail.com</a>
+                  </div>
                 </div>
-                <span className="font-bold tracking-widest text-sm uppercase">Gyms & Cafes</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-8 h-8 rounded-full border border-primary-foreground/30 flex items-center justify-center">
-                  <CheckCircle2 className="w-5 h-5 text-secondary" />
+                <div className="flex items-start gap-4">
+                  <Phone className="w-5 h-5 text-secondary mt-1" />
+                  <div>
+                    <div className="text-xs font-bold tracking-widest text-primary-foreground/60 uppercase mb-1">Phone</div>
+                    <a href="tel:+919743915394" className="text-lg font-medium hover:text-secondary transition-colors">+91 9743915394</a>
+                  </div>
                 </div>
-                <span className="font-bold tracking-widest text-sm uppercase">Institutional Supply</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-8 h-8 rounded-full border border-primary-foreground/30 flex items-center justify-center">
-                  <CheckCircle2 className="w-5 h-5 text-secondary" />
+                <div className="flex items-start gap-4">
+                  <MapPin className="w-5 h-5 text-secondary mt-1" />
+                  <div>
+                    <div className="text-xs font-bold tracking-widest text-primary-foreground/60 uppercase mb-1">Visit</div>
+                    <p className="text-lg font-medium">BANGALORE, INDIA</p>
+                  </div>
                 </div>
-                <span className="font-bold tracking-widest text-sm uppercase">Retail Partnerships</span>
               </div>
             </div>
-            
-            <a href="#contact" className="bg-white text-primary px-10 py-4 rounded-sm text-sm font-bold tracking-widest uppercase hover:bg-secondary transition-colors inline-block">
-              Partner With Us
-            </a>
           </div>
         </div>
-        
-        {/* Decorative background elements */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3"></div>
-      </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-24 bg-background border-t border-border">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-16">
-            <div className="lg:w-1/2">
-               <h2 className="text-4xl md:text-5xl font-sans font-black italic tracking-tight text-primary mb-8">
-                 CONTACT OUR TEAM.
-               </h2>
-               <p className="text-lg text-muted-foreground mb-12 max-w-md">
-                 For sales enquiries, bulk orders, or product support, reach out to our headquarters.
-               </p>
-               
-               <div className="space-y-8">
-                 <div className="flex items-center gap-4">
-                   <div className="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center text-primary">
-                     <Mail className="w-5 h-5" />
-                   </div>
-                   <div>
-                     <div className="text-xs font-bold tracking-widest text-muted-foreground uppercase mb-1">Email Us</div>
-                     <a href="mailto:rvijayar5996@gmail.com" className="text-lg font-medium text-foreground hover:text-primary transition-colors">rvijayar5996@gmail.com</a>
-                   </div>
-                 </div>
-                 
-                 <div className="flex items-center gap-4">
-                   <div className="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center text-primary">
-                     <Phone className="w-5 h-5" />
-                   </div>
-                   <div>
-                     <div className="text-xs font-bold tracking-widest text-muted-foreground uppercase mb-1">Call Us</div>
-                     <a href="tel:+919743915394" className="text-lg font-medium text-foreground hover:text-primary transition-colors">+91 9743915394</a>
-                   </div>
-                 </div>
-                 
-                 <div className="flex items-center gap-4">
-                   <div className="w-10 h-10 rounded-full bg-secondary/30 flex items-center justify-center text-primary">
-                     <MapPin className="w-5 h-5" />
-                   </div>
-                   <div>
-                     <div className="text-xs font-bold tracking-widest text-muted-foreground uppercase mb-1">Visit Us</div>
-                     <p className="text-lg font-medium text-foreground">BANGALORE, INDIA</p>
-                   </div>
-                 </div>
-               </div>
+        {/* Right Half: Enquiry Form (Light) */}
+        <div className="md:w-1/2 bg-secondary/10 p-12 md:p-24 flex flex-col justify-center">
+          <div className="max-w-md mx-auto w-full">
+            <h2 className="text-3xl md:text-4xl font-sans font-black italic tracking-tight text-primary mb-2">
+              SEND AN ENQUIRY.
+            </h2>
+            <p className="text-muted-foreground mb-10">
+              Fill out the form below and our team will get back to you within 24 hours.
+            </p>
 
-               <div className="mt-12">
-                 <div className="text-xs font-bold tracking-widest text-muted-foreground uppercase mb-4">Follow Us</div>
-                 <div className="flex gap-4">
-                   <a href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">
-                     <Instagram className="w-5 h-5" />
-                   </a>
-                   <a href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">
-                     <Linkedin className="w-5 h-5" />
-                   </a>
-                   <a href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">
-                     <Twitter className="w-5 h-5" />
-                   </a>
-                   <a href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">
-                     <Phone className="w-5 h-5" />
-                   </a>
-                 </div>
-               </div>
-            </div>
-            
-            <div className="lg:w-1/2 bg-white p-10 border border-border/40 shadow-sm">
-               <form onSubmit={handleContactSubmit} className="space-y-6">
-                 <div className="grid md:grid-cols-2 gap-6">
-                   <div className="space-y-2">
-                     <label className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Full Name</label>
-                     <input 
-                       type="text" 
-                       required
-                       value={contactForm.name}
-                       onChange={(e) => setContactForm({...contactForm, name: e.target.value})}
-                       className="w-full border-b border-border py-2 focus:outline-none focus:border-primary transition-colors bg-transparent"
-                     />
-                   </div>
-                   <div className="space-y-2">
-                     <label className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Email Address</label>
-                     <input 
-                       type="email" 
-                       required
-                       value={contactForm.email}
-                       onChange={(e) => setContactForm({...contactForm, email: e.target.value})}
-                       className="w-full border-b border-border py-2 focus:outline-none focus:border-primary transition-colors bg-transparent"
-                     />
-                   </div>
-                 </div>
-                 <div className="space-y-2">
-                   <label className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Message</label>
-                   <textarea 
-                     rows={4}
-                     required
-                     value={contactForm.message}
-                     onChange={(e) => setContactForm({...contactForm, message: e.target.value})}
-                     className="w-full border-b border-border py-2 focus:outline-none focus:border-primary transition-colors bg-transparent resize-none"
-                   ></textarea>
-                 </div>
-                 <button 
-                   type="submit" 
-                   disabled={isSubmitting}
-                   className="w-full bg-primary text-primary-foreground py-4 text-sm font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors disabled:opacity-70"
-                 >
-                   {isSubmitting ? "Sending..." : "Send Enquiry"}
-                 </button>
-               </form>
-            </div>
+            <form onSubmit={handleContactSubmit} className="space-y-8 bg-white p-8 md:p-12 rounded-xl shadow-sm border border-border/40">
+              <div className="space-y-2">
+                <label className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Full Name</label>
+                <input 
+                  type="text" 
+                  required
+                  value={contactForm.name}
+                  onChange={(e) => setContactForm({...contactForm, name: e.target.value})}
+                  className="w-full bg-secondary/10 border-b-2 border-transparent focus:border-primary px-4 py-3 rounded-t-sm outline-none transition-all placeholder:text-muted-foreground/50"
+                  placeholder="John Doe"
+                />
+              </div>
+              
+              <div className="space-y-2">
+                <label className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Email Address</label>
+                <input 
+                  type="email" 
+                  required
+                  value={contactForm.email}
+                  onChange={(e) => setContactForm({...contactForm, email: e.target.value})}
+                  className="w-full bg-secondary/10 border-b-2 border-transparent focus:border-primary px-4 py-3 rounded-t-sm outline-none transition-all placeholder:text-muted-foreground/50"
+                  placeholder="john@company.com"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Message</label>
+                <textarea 
+                  rows={4}
+                  required
+                  value={contactForm.message}
+                  onChange={(e) => setContactForm({...contactForm, message: e.target.value})}
+                  className="w-full bg-secondary/10 border-b-2 border-transparent focus:border-primary px-4 py-3 rounded-t-sm outline-none transition-all placeholder:text-muted-foreground/50 resize-none"
+                  placeholder="Tell us about your requirements..."
+                ></textarea>
+              </div>
+
+              <button 
+                type="submit" 
+                disabled={isSubmitting}
+                className="w-full bg-primary text-primary-foreground py-4 text-sm font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors disabled:opacity-70 shadow-lg shadow-primary/20"
+              >
+                {isSubmitting ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"/>
+                    Sending...
+                  </span>
+                ) : "Send Enquiry"}
+              </button>
+            </form>
           </div>
         </div>
       </section>
