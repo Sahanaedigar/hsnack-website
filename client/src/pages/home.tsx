@@ -33,7 +33,7 @@ const POP_SOUND = "https://www.orangefreesounds.com/wp-content/uploads/2014/09/P
 
 const SWISH_SOUND = "https://www.orangefreesounds.com/wp-content/uploads/2016/12/Swish-sound-effect.mp3";
 
-const makhanaProducts = [
+  const makhanaProducts = [
   {
     name: "Zesty Peri Peri",
     description: "A bold, citrus-spiced blend for active palates.",
@@ -168,7 +168,7 @@ const heroSlides = [
     color: "text-orange-500",
     bgColor: "bg-orange-500",
     shadowColor: "shadow-orange-500/30",
-    image: "/images/hero-packet-peri.png",
+    image: "/images/hsnack-packet-peri.png",
     accent1: "bg-orange-500/20",
     accent2: "bg-yellow-500/20",
     benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
@@ -181,7 +181,7 @@ const heroSlides = [
     color: "text-red-500",
     bgColor: "bg-red-500",
     shadowColor: "shadow-red-500/30",
-    image: "/images/hero-packet-tomato.png",
+    image: "/images/hsnack-packet-tomato.png",
     accent1: "bg-red-500/20",
     accent2: "bg-orange-500/20",
     benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
@@ -194,7 +194,7 @@ const heroSlides = [
     color: "text-emerald-500",
     bgColor: "bg-emerald-500",
     shadowColor: "shadow-emerald-500/30",
-    image: "/images/hero-packet-pudina.png",
+    image: "/images/hsnack-packet-pudina.png",
     accent1: "bg-emerald-500/20",
     accent2: "bg-teal-500/20",
     benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
