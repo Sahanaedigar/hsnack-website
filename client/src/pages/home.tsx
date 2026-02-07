@@ -31,6 +31,8 @@ const heroImages = [
 
 const POP_SOUND = "https://www.orangefreesounds.com/wp-content/uploads/2014/09/Pop-sound-effect.mp3";
 
+const SWISH_SOUND = "https://www.orangefreesounds.com/wp-content/uploads/2016/12/Swish-sound-effect.mp3";
+
 const makhanaProducts = [
   {
     name: "Zesty Peri Peri",
@@ -166,7 +168,7 @@ const heroSlides = [
     color: "text-orange-500",
     bgColor: "bg-orange-500",
     shadowColor: "shadow-orange-500/30",
-    image: "/images/hsnack-packet-peri.png",
+    image: "/images/makhana-peri.png",
     accent1: "bg-orange-500/20",
     accent2: "bg-yellow-500/20",
     benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
@@ -179,7 +181,7 @@ const heroSlides = [
     color: "text-red-500",
     bgColor: "bg-red-500",
     shadowColor: "shadow-red-500/30",
-    image: "/images/hsnack-packet-tomato.png",
+    image: "/images/makhana-tomato.png",
     accent1: "bg-red-500/20",
     accent2: "bg-orange-500/20",
     benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
@@ -192,7 +194,7 @@ const heroSlides = [
     color: "text-emerald-500",
     bgColor: "bg-emerald-500",
     shadowColor: "shadow-emerald-500/30",
-    image: "/images/hsnack-packet-pudina.png",
+    image: "/images/makhana-pudina.png",
     accent1: "bg-emerald-500/20",
     accent2: "bg-teal-500/20",
     benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
@@ -238,6 +240,21 @@ export default function Home() {
     audio.volume = 0.5;
     audio.play().catch(e => console.log("Audio play failed", e));
   };
+
+  const playSwish = () => {
+    const audio = new Audio(SWISH_SOUND);
+    audio.volume = 0.2; // Lower volume for background effect
+    audio.play().catch(e => console.log("Swish audio play failed", e));
+  };
+
+  useEffect(() => {
+    // Play swish sound periodically during the swing animation
+    const interval = setInterval(() => {
+      playSwish();
+    }, 3000); // Plays every 3 seconds (half of the 6s swing cycle)
+    
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/20">
@@ -428,7 +445,7 @@ export default function Home() {
                 <img 
                   src={heroSlides[currentSlide].image} 
                   alt={heroSlides[currentSlide].subtitle} 
-                  className="w-full max-w-md object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-10"
+                  className="w-full max-w-2xl object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-10"
                 />
                 
                 {/* Benefits on Swinging Pack - Simulated Print */}
