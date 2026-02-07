@@ -1,3 +1,4 @@
+import { NavigationMenu } from "@/components/navigation-menu";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Leaf, Heart, ShieldCheck, Sun, Star, MapPin, Flame, Droplets, Mail, Phone, Instagram, Linkedin, Twitter, CheckCircle2, X } from "lucide-react";
 import { Link } from "wouter";
@@ -333,34 +334,7 @@ export default function Home() {
       </AnimatePresence>
 
       {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-md border-b border-border/40 transition-all duration-300">
-        <div className="container mx-auto px-6 h-24 flex items-center justify-between">
-          {/* Brand Logo Area */}
-          <div className="flex flex-col">
-            <div className="text-3xl font-sans font-black italic tracking-tighter text-primary leading-none">
-              HSNACK
-            </div>
-            <div className="h-px bg-primary/20 w-full my-1"></div>
-            <div className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground uppercase">
-              BY HARA FOODS & NUTRITION
-            </div>
-          </div>
-
-          {/* Navigation Links */}
-          <div className="hidden md:flex items-center gap-10 text-sm font-bold tracking-widest text-foreground/70 uppercase">
-            <a href="#collection" className="hover:text-primary transition-colors">Products</a>
-            <Link href="/about" className="hover:text-primary transition-colors cursor-pointer">About Us</Link>
-            <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
-          </div>
-
-          {/* Actions */}
-          <div className="flex items-center gap-6">
-            <a href="#partner" className="hidden sm:block bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-bold tracking-wide uppercase hover:bg-primary/90 transition-colors shadow-sm">
-              Partner With Us
-            </a>
-          </div>
-        </div>
-      </nav>
+      <NavigationMenu />
 
       {/* Hero Section */}
       <section className="relative h-screen flex items-center overflow-hidden">
