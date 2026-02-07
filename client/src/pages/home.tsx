@@ -35,7 +35,7 @@ const makhanaProducts = [
     description: "A bold, citrus-spiced blend for active palates.",
     image: "/images/hsnack-packet-peri.png",
     bg: "bg-orange-50",
-    benefits: ["Low Fat", "No Artificial Color", "120 Kcal"],
+    benefits: ["Low Fat", "No Artificial Color", "Gluten Free"],
     nutrition: {
       calories: "120 kcal",
       protein: "4g",
@@ -49,7 +49,7 @@ const makhanaProducts = [
     description: "Sun-dried tomato extract with a sweet-sour balance.",
     image: "/images/hsnack-packet-tomato.png",
     bg: "bg-red-50",
-    benefits: ["Low Fat", "No Artificial Color", "115 Kcal"],
+    benefits: ["Low Fat", "No Artificial Color", "Gluten Free"],
     nutrition: {
       calories: "115 kcal",
       protein: "3.5g",
@@ -63,7 +63,7 @@ const makhanaProducts = [
     description: "Refreshing dried mint leaves with black salt.",
     image: "/images/hsnack-packet-pudina.png",
     bg: "bg-emerald-50",
-    benefits: ["Low Fat", "No Artificial Color", "110 Kcal"],
+    benefits: ["Low Fat", "No Artificial Color", "Gluten Free"],
     nutrition: {
       calories: "110 kcal",
       protein: "4g",
@@ -167,7 +167,7 @@ const heroSlides = [
     image: "/images/hsnack-packet-peri.png",
     accent1: "bg-orange-500/20",
     accent2: "bg-yellow-500/20",
-    benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
+    benefits: ["Low Fat", "No Artificial Color", "Gluten Free"]
   },
   {
     title: "TANGY",
@@ -180,7 +180,7 @@ const heroSlides = [
     image: "/images/hsnack-packet-tomato.png",
     accent1: "bg-red-500/20",
     accent2: "bg-orange-500/20",
-    benefits: ["Low Fat", "No Artificial Color", "115 Kcal"]
+    benefits: ["Low Fat", "No Artificial Color", "Gluten Free"]
   },
   {
     title: "MINTY",
@@ -193,7 +193,7 @@ const heroSlides = [
     image: "/images/hsnack-packet-pudina.png",
     accent1: "bg-emerald-500/20",
     accent2: "bg-teal-500/20",
-    benefits: ["Low Fat", "No Artificial Color", "110 Kcal"]
+    benefits: ["Low Fat", "No Artificial Color", "Gluten Free"]
   }
 ];
 
@@ -435,16 +435,6 @@ export default function Home() {
                 </div>
                 
                 {/* Floating Elements */}
-                <motion.div 
-                  animate={{ y: [0, -30, 0], opacity: [0, 1, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
-                  className={`absolute -top-10 -right-10 w-16 h-16 ${heroSlides[currentSlide].accent1} backdrop-blur-md rounded-full`}
-                />
-                 <motion.div 
-                  animate={{ y: [0, 40, 0], opacity: [0, 1, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, delay: 1 }}
-                  className={`absolute -bottom-10 -left-10 w-24 h-24 ${heroSlides[currentSlide].accent2} backdrop-blur-md rounded-full`}
-                />
               </motion.div>
             </AnimatePresence>
           </div>
@@ -669,9 +659,9 @@ export default function Home() {
                 <div className="flex flex-wrap justify-center gap-6">
                   {makhanaProducts.map((product, i) => (
                     <div key={i} className="group w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(25%-1.5rem)] max-w-sm">
-                      <div className={`aspect-[4/5] ${product.bg} flex items-center justify-center p-8 mb-6 transition-transform duration-500 group-hover:-translate-y-2`}>
-                        <div className="relative w-full h-full bg-white shadow-sm flex flex-col items-center justify-center p-6 text-center">
-                           <div className="absolute top-6 text-center w-full">
+                      <div className="aspect-[4/5] flex items-center justify-center p-8 mb-6 transition-transform duration-500 group-hover:-translate-y-2">
+                        <div className="relative w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                          <div className="absolute top-6 text-center w-full">
                              <div className="text-[10px] font-bold tracking-widest mb-1">HSNACK</div>
                              <div className="text-[8px] tracking-wider text-muted-foreground">BY HARA FOODS</div>
                            </div>
