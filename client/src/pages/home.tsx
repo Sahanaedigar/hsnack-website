@@ -349,7 +349,7 @@ export default function Home() {
           {/* Navigation Links */}
           <div className="hidden md:flex items-center gap-10 text-sm font-bold tracking-widest text-foreground/70 uppercase">
             <a href="#collection" className="hover:text-primary transition-colors">Products</a>
-            <a href="#belief" className="hover:text-primary transition-colors">Why HSnack</a>
+            <Link href="/about" className="hover:text-primary transition-colors cursor-pointer">About Us</Link>
             <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
           </div>
 
