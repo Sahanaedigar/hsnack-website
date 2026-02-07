@@ -424,10 +424,10 @@ export default function Home() {
                 />
                 
                 {/* Benefits on Swinging Pack - Simulated Print */}
-                <div className="absolute bottom-[15%] w-[50%] left-[25%] z-20 flex flex-col items-center gap-1 mt-4 opacity-80 mix-blend-plus-darker rotate-[-2deg]">
+                <div className="absolute bottom-[5%] w-full z-20 flex flex-row justify-center gap-2 mt-4 opacity-70 mix-blend-plus-darker flex-wrap px-4 rotate-[-2deg]">
                   {heroSlides[currentSlide].benefits?.map((benefit, idx) => (
-                    <span key={idx} className="text-[10px] font-black tracking-[0.05em] uppercase text-[#4a3b2a] leading-tight text-center drop-shadow-[0_1px_1px_rgba(255,255,255,0.2)] whitespace-nowrap">
-                      {benefit}
+                    <span key={idx} className="text-[9px] font-black tracking-[0.1em] uppercase text-[#3a2819] leading-tight text-center drop-shadow-[0_1px_1px_rgba(255,255,255,0.2)] whitespace-nowrap">
+                      {benefit} {idx < (heroSlides[currentSlide].benefits?.length || 0) - 1 ? "•" : ""}
                     </span>
                   ))}
                 </div>
@@ -678,10 +678,10 @@ export default function Home() {
                             alt={product.name}
                             className="w-40 h-40 object-contain my-auto drop-shadow-xl saturate-[1.1] brightness-105 scale-110 relative z-0"
                           />
-                          <div className="absolute bottom-[18%] w-[60%] left-[20%] text-center flex flex-col items-center gap-0.5 z-10 opacity-80 mix-blend-plus-darker rotate-[-1deg]">
+                          <div className="absolute bottom-[5%] w-full text-center flex flex-row justify-center gap-1 z-10 opacity-70 mix-blend-plus-darker flex-wrap rotate-[-1deg] px-2">
                             {product.benefits?.map((benefit, j) => (
-                              <span key={j} className="text-[8px] font-black tracking-[0.05em] uppercase text-[#4a3b2a] leading-tight text-center drop-shadow-[0_1px_0_rgba(255,255,255,0.3)] whitespace-nowrap">
-                                {benefit}
+                              <span key={j} className="text-[7px] font-black tracking-[0.1em] uppercase text-[#3a2819] leading-tight text-center drop-shadow-[0_1px_0_rgba(255,255,255,0.3)] whitespace-nowrap">
+                                {benefit} {j < (product.benefits?.length || 0) - 1 ? "•" : ""}
                               </span>
                             ))}
                           </div>
