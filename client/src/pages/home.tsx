@@ -179,7 +179,7 @@ const heroSlides = [
     color: "text-orange-500",
     bgColor: "bg-orange-500",
     shadowColor: "shadow-orange-500/30",
-    image: "/images/hsnack-packet-peri-new.jpeg",
+    image: "/images/hsnack-packet-peri.png",
     accent1: "bg-orange-500/20",
     accent2: "bg-yellow-500/20",
     benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
