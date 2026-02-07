@@ -192,6 +192,20 @@ export default function Products() {
     window.scrollTo(0, 0);
   }, []);
 
+  const styles = `
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-scroll {
+      animation: scroll 40s linear infinite;
+      animation-delay: 2s;
+    }
+    .animate-scroll:hover {
+      animation-play-state: paused;
+    }
+  `;
+
   const ProductCard = ({ product, index, section }: { product: any, index: number, section: string }) => {
     const uniqueId = `${section}-${index}`;
     
@@ -281,6 +295,7 @@ export default function Products() {
 
   return (
     <div className="min-h-screen bg-background font-sans selection:bg-primary selection:text-primary-foreground">
+      <style>{styles}</style>
       <NavigationMenu />
 
       {/* Nutrition Modal */}
@@ -369,20 +384,11 @@ export default function Products() {
                </h2>
              </div>
              <div className="w-full overflow-hidden pb-8">
-                <motion.div 
-                  className="flex px-6 md:px-12 gap-6 min-w-max"
-                  animate={{ x: [0, -100 * makhanaProducts.length] }}
-                  transition={{ 
-                    repeat: Infinity, 
-                    duration: 30, 
-                    ease: "linear",
-                    repeatType: "loop" 
-                  }}
-                >
-                  {[...makhanaProducts, ...makhanaProducts, ...makhanaProducts].map((product, index) => (
+                <div className="flex px-6 md:px-12 gap-6 min-w-max animate-scroll">
+                  {[...makhanaProducts, ...makhanaProducts].map((product, index) => (
                     <ProductCard key={`${index}-${product.name}`} product={product} index={index} section="makhana" />
                   ))}
-                </motion.div>
+                </div>
              </div>
           </div>
 
@@ -394,20 +400,11 @@ export default function Products() {
                </h2>
              </div>
              <div className="w-full overflow-hidden pb-8">
-                <motion.div 
-                  className="flex px-6 md:px-12 gap-6 min-w-max"
-                  animate={{ x: [0, -100 * seedProducts.length] }}
-                  transition={{ 
-                    repeat: Infinity, 
-                    duration: 40, 
-                    ease: "linear",
-                    repeatType: "loop"
-                  }}
-                >
-                  {[...seedProducts, ...seedProducts, ...seedProducts].map((product, index) => (
+                <div className="flex px-6 md:px-12 gap-6 min-w-max animate-scroll">
+                  {[...seedProducts, ...seedProducts].map((product, index) => (
                     <ProductCard key={`${index}-${product.name}`} product={product} index={index} section="seeds" />
                   ))}
-                </motion.div>
+                </div>
              </div>
           </div>
 
