@@ -195,14 +195,15 @@ export default function Products() {
   const ProductCard = ({ product, index, section }: { product: any, index: number, section: string }) => {
     const uniqueId = `${section}-${index}`;
     
+    const [clickedIndex, setClickedIndex] = useState<string | null>(null);
+
     return (
        <motion.div
          initial={{ opacity: 0, x: 50 }}
          animate={{ opacity: 1, x: 0 }}
          transition={{ delay: index * 0.1 }}
-         onMouseEnter={() => setHoveredIndex(uniqueId)}
-         onMouseLeave={() => setHoveredIndex(null)}
-         className={`relative min-w-[300px] w-[300px] md:w-[350px] h-[450px] rounded-3xl overflow-hidden flex flex-col transition-all duration-500 ${product.bg} group`}
+         onClick={() => setClickedIndex(clickedIndex === uniqueId ? null : uniqueId)}
+         className={`relative min-w-[300px] w-[300px] md:w-[350px] h-[450px] rounded-3xl overflow-hidden flex flex-col transition-all duration-500 ${product.bg} group cursor-pointer`}
        >
          {/* Background Elements */}
          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20 mix-blend-multiply"></div>
@@ -243,17 +244,37 @@ export default function Products() {
            </div>
          </div>
          
-         {/* Quick View Overlay */}
-         <div className={`absolute inset-0 bg-black/80 backdrop-blur-md flex flex-col items-center justify-center p-8 text-center transition-all duration-300 ${hoveredIndex === uniqueId ? 'opacity-100 visible' : 'opacity-0 invisible'} z-30`}>
-            <h4 className="text-xl font-bold text-white mb-2">{product.name}</h4>
-            <p className="text-white/80 text-sm mb-6 leading-relaxed line-clamp-3">{product.description}</p>
-            <button 
-              onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})}
-              className="bg-white text-black px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest hover:scale-105 transition-transform"
-            >
-              View Nutrition
-            </button>
-         </div>
+         {/* Quick View Overlay - Shows on Click */}
+         <AnimatePresence>
+           {clickedIndex === uniqueId && (
+             <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-8 text-center z-30"
+                onClick={(e) => e.stopPropagation()} 
+             >
+                <div className="absolute top-4 right-4">
+                  <button onClick={(e) => { e.stopPropagation(); setClickedIndex(null); }} className="text-white/50 hover:text-white">
+                    <X className="w-6 h-6" />
+                  </button>
+                </div>
+                
+                <h4 className="text-2xl font-black italic text-white mb-2">{product.name}</h4>
+                <p className="text-white/80 text-sm mb-8 leading-relaxed line-clamp-4">{product.longDescription || product.description}</p>
+                
+                <button 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedNutrition({name: product.name, nutrition: product.nutrition});
+                  }}
+                  className="bg-white text-black px-8 py-3 rounded-full text-xs font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-lg"
+                >
+                  View Nutrition
+                </button>
+             </motion.div>
+           )}
+         </AnimatePresence>
        </motion.div>
     );
   };
