@@ -32,8 +32,9 @@ const makhanaProducts = [
   {
     name: "Zesty Peri Peri",
     description: "A bold, citrus-spiced blend for active palates.",
-    image: "/images/makhana-peri.png",
+    image: "/images/hsnack-packet-peri.png",
     bg: "bg-orange-50",
+    benefits: ["Low Fat", "No Artificial Color", "120 Kcal"],
     nutrition: {
       calories: "120 kcal",
       protein: "4g",
@@ -45,8 +46,9 @@ const makhanaProducts = [
   {
     name: "Tangy Tomato",
     description: "Sun-dried tomato extract with a sweet-sour balance.",
-    image: "/images/makhana-tomato.png",
+    image: "/images/hsnack-packet-tomato.png",
     bg: "bg-red-50",
+    benefits: ["Low Fat", "No Artificial Color", "115 Kcal"],
     nutrition: {
       calories: "115 kcal",
       protein: "3.5g",
@@ -58,8 +60,9 @@ const makhanaProducts = [
   {
     name: "Minty Pudina",
     description: "Refreshing dried mint leaves with black salt.",
-    image: "/images/makhana-pudina.png",
+    image: "/images/hsnack-packet-pudina.png",
     bg: "bg-emerald-50",
+    benefits: ["Low Fat", "No Artificial Color", "110 Kcal"],
     nutrition: {
       calories: "110 kcal",
       protein: "4g",
@@ -647,6 +650,13 @@ export default function Home() {
                             alt={product.name}
                             className="w-40 h-40 object-contain my-auto drop-shadow-xl saturate-[1.1] brightness-105 scale-110"
                           />
+                          <div className="absolute bottom-16 text-center w-full flex justify-center gap-2 flex-wrap px-2">
+                            {product.benefits?.map((benefit, j) => (
+                              <span key={j} className="text-[8px] font-bold tracking-wide uppercase bg-secondary/30 px-2 py-0.5 rounded-full text-foreground/70 border border-secondary/50">
+                                {benefit}
+                              </span>
+                            ))}
+                          </div>
                           <div className="absolute bottom-6 text-center w-full">
                             <div className="text-[10px] font-bold tracking-widest uppercase opacity-40">Roasted Makhana</div>
                           </div>
