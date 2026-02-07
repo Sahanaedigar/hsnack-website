@@ -766,126 +766,136 @@ export default function Home() {
 
 
 
-      {/* Combined Partner & Contact Section */}
-      <section id="contact" className="flex flex-col md:flex-row min-h-[800px]">
-        {/* Left Half: Partnerships & Info (Dark) */}
-        <div className="md:w-1/2 bg-primary text-primary-foreground p-12 md:p-24 flex flex-col justify-center relative overflow-hidden">
-          {/* Background Elements */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
-          
-          <div className="relative z-10">
-            <h2 className="text-4xl md:text-6xl font-sans font-black italic tracking-tight mb-8 leading-[0.9]">
-              PARTNERSHIPS & <br/>BULK ORDERS.
+      {/* Unified Connect Section */}
+      <section id="contact" className="py-20 bg-background border-t border-border relative">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-6xl font-sans font-black italic tracking-tight text-primary uppercase">
+              Let's Work Together.
             </h2>
-            <p className="text-lg md:text-xl text-primary-foreground/80 mb-12 max-w-xl leading-relaxed">
-              Join the HSnack network. We serve corporate pantries, gyms, institutions, and retail partners across India.
+            <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
+              Whether you're looking for a partnership or just want to say hello, we're here.
             </p>
-
-            <div className="grid grid-cols-2 gap-y-8 gap-x-4 mb-16">
-              {[
-                "Corporate Gifting",
-                "Gyms & Cafes", 
-                "Institutional Supply",
-                "Retail Partnerships"
-              ].map((item, i) => (
-                <div key={i} className="flex items-center gap-4">
-                  <div className="w-8 h-8 rounded-full border border-primary-foreground/30 flex items-center justify-center flex-shrink-0">
-                    <CheckCircle2 className="w-4 h-4 text-secondary" />
-                  </div>
-                  <span className="font-bold tracking-widest text-xs uppercase">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="border-t border-primary-foreground/20 pt-12">
-              <h3 className="text-2xl font-sans font-black italic tracking-tight mb-8">CONTACT US.</h3>
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <Mail className="w-5 h-5 text-secondary mt-1" />
-                  <div>
-                    <div className="text-xs font-bold tracking-widest text-primary-foreground/60 uppercase mb-1">Email</div>
-                    <a href="mailto:rvijayar5996@gmail.com" className="text-lg font-medium hover:text-secondary transition-colors">rvijayar5996@gmail.com</a>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <Phone className="w-5 h-5 text-secondary mt-1" />
-                  <div>
-                    <div className="text-xs font-bold tracking-widest text-primary-foreground/60 uppercase mb-1">Phone</div>
-                    <a href="tel:+919743915394" className="text-lg font-medium hover:text-secondary transition-colors">+91 9743915394</a>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <MapPin className="w-5 h-5 text-secondary mt-1" />
-                  <div>
-                    <div className="text-xs font-bold tracking-widest text-primary-foreground/60 uppercase mb-1">Visit</div>
-                    <p className="text-lg font-medium">BANGALORE, INDIA</p>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
-        </div>
 
-        {/* Right Half: Enquiry Form (Light) */}
-        <div className="md:w-1/2 bg-secondary/10 p-12 md:p-24 flex flex-col justify-center">
-          <div className="max-w-md mx-auto w-full">
-            <h2 className="text-3xl md:text-4xl font-sans font-black italic tracking-tight text-primary mb-2">
-              SEND AN ENQUIRY.
-            </h2>
-            <p className="text-muted-foreground mb-10">
-              Fill out the form below and our team will get back to you within 24 hours.
-            </p>
-
-            <form onSubmit={handleContactSubmit} className="space-y-8 bg-white p-8 md:p-12 rounded-xl shadow-sm border border-border/40">
-              <div className="space-y-2">
-                <label className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Full Name</label>
-                <input 
-                  type="text" 
-                  required
-                  value={contactForm.name}
-                  onChange={(e) => setContactForm({...contactForm, name: e.target.value})}
-                  className="w-full bg-secondary/10 border-b-2 border-transparent focus:border-primary px-4 py-3 rounded-t-sm outline-none transition-all placeholder:text-muted-foreground/50"
-                  placeholder="John Doe"
-                />
-              </div>
+          <div className="rounded-3xl overflow-hidden shadow-2xl border border-border/50 flex flex-col lg:flex-row">
+            
+            {/* Left: Partnerships (Green Panel) */}
+            <div className="lg:w-5/12 bg-primary text-primary-foreground p-10 md:p-14 relative overflow-hidden flex flex-col justify-between">
+              {/* Decorative BG */}
+              <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3 pointer-events-none"></div>
               
-              <div className="space-y-2">
-                <label className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Email Address</label>
-                <input 
-                  type="email" 
-                  required
-                  value={contactForm.email}
-                  onChange={(e) => setContactForm({...contactForm, email: e.target.value})}
-                  className="w-full bg-secondary/10 border-b-2 border-transparent focus:border-primary px-4 py-3 rounded-t-sm outline-none transition-all placeholder:text-muted-foreground/50"
-                  placeholder="john@company.com"
-                />
+              <div className="relative z-10">
+                <div className="mb-10">
+                  <h3 className="text-2xl font-bold tracking-tight mb-2 text-secondary">Partnerships</h3>
+                  <h4 className="text-3xl font-sans font-black italic tracking-tight leading-none mb-6">
+                    BULK ORDERS &<br/>COLLABORATIONS
+                  </h4>
+                  <p className="text-primary-foreground/80 leading-relaxed text-sm">
+                    We serve corporate pantries, gyms, and retail partners across India with custom snacking solutions.
+                  </p>
+                </div>
+
+                <div className="space-y-6 mb-12">
+                  {[
+                    "Corporate Gifting",
+                    "Gyms & Cafes", 
+                    "Institutional Supply",
+                    "Retail Partnerships"
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-center gap-4 group">
+                      <div className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-secondary group-hover:text-primary transition-colors flex items-center justify-center flex-shrink-0">
+                        <CheckCircle2 className="w-4 h-4" />
+                      </div>
+                      <span className="font-bold tracking-widest text-xs uppercase">{item}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <div className="space-y-2">
-                <label className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Message</label>
-                <textarea 
-                  rows={4}
-                  required
-                  value={contactForm.message}
-                  onChange={(e) => setContactForm({...contactForm, message: e.target.value})}
-                  className="w-full bg-secondary/10 border-b-2 border-transparent focus:border-primary px-4 py-3 rounded-t-sm outline-none transition-all placeholder:text-muted-foreground/50 resize-none"
-                  placeholder="Tell us about your requirements..."
-                ></textarea>
+              <div className="relative z-10 pt-8 border-t border-white/10">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4">
+                    <Mail className="w-5 h-5 text-secondary" />
+                    <span className="text-sm font-medium tracking-wide">rvijayar5996@gmail.com</span>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <Phone className="w-5 h-5 text-secondary" />
+                    <span className="text-sm font-medium tracking-wide">+91 9743915394</span>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <MapPin className="w-5 h-5 text-secondary" />
+                    <span className="text-sm font-medium tracking-wide">Bangalore, India</span>
+                  </div>
+                </div>
               </div>
+            </div>
 
-              <button 
-                type="submit" 
-                disabled={isSubmitting}
-                className="w-full bg-primary text-primary-foreground py-4 text-sm font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors disabled:opacity-70 shadow-lg shadow-primary/20"
-              >
-                {isSubmitting ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"/>
-                    Sending...
-                  </span>
-                ) : "Send Enquiry"}
-              </button>
-            </form>
+            {/* Right: Contact Form (White Panel) */}
+            <div className="lg:w-7/12 bg-secondary/10 p-10 md:p-14 relative">
+              <div className="max-w-xl mx-auto lg:mx-0">
+                <h3 className="text-2xl font-sans font-black italic tracking-tight text-primary mb-8">SEND AN ENQUIRY</h3>
+                
+                <form onSubmit={handleContactSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">Full Name</label>
+                      <input 
+                        type="text" 
+                        required
+                        value={contactForm.name}
+                        onChange={(e) => setContactForm({...contactForm, name: e.target.value})}
+                        className="w-full bg-white border border-border focus:border-primary px-4 py-3 rounded-sm outline-none transition-all placeholder:text-muted-foreground/30 text-sm"
+                        placeholder="John Doe"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">Email Address</label>
+                      <input 
+                        type="email" 
+                        required
+                        value={contactForm.email}
+                        onChange={(e) => setContactForm({...contactForm, email: e.target.value})}
+                        className="w-full bg-white border border-border focus:border-primary px-4 py-3 rounded-sm outline-none transition-all placeholder:text-muted-foreground/30 text-sm"
+                        placeholder="john@company.com"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">Message</label>
+                    <textarea 
+                      rows={5}
+                      required
+                      value={contactForm.message}
+                      onChange={(e) => setContactForm({...contactForm, message: e.target.value})}
+                      className="w-full bg-white border border-border focus:border-primary px-4 py-3 rounded-sm outline-none transition-all placeholder:text-muted-foreground/30 resize-none text-sm"
+                      placeholder="Tell us about your requirements..."
+                    ></textarea>
+                  </div>
+
+                  <div className="pt-2">
+                    <button 
+                      type="submit" 
+                      disabled={isSubmitting}
+                      className="bg-primary text-primary-foreground px-10 py-4 rounded-sm text-xs font-bold tracking-widest uppercase hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 flex items-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"/>
+                          Sending...
+                        </>
+                      ) : (
+                        <>
+                          Send Enquiry
+                          <ArrowRight className="w-4 h-4" />
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
           </div>
         </div>
       </section>
