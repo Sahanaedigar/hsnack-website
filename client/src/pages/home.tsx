@@ -715,19 +715,8 @@ export default function Home() {
                       {/* Content Area */}
                       <div className="p-8 relative">
                         <h3 className="text-2xl font-bold font-serif text-primary mb-3 group-hover:text-foreground transition-colors">{product.name}</h3>
-                        <p className="text-muted-foreground text-sm leading-relaxed mb-6 border-l-2 border-primary/20 pl-4 italic">
-                          "{product.longDescription}"
-                        </p>
                         
-                        <div className="flex flex-wrap gap-2 mb-8">
-                          {product.benefits.map((benefit, idx) => (
-                            <span key={idx} className="bg-secondary/20 text-primary text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wide">
-                              {benefit}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="flex items-center justify-between border-t border-border pt-6">
+                        <div className="flex items-center justify-between border-t border-border pt-6 mt-auto">
                            <div className="flex flex-col">
                              <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Pack Size</span>
                              <span className="text-sm font-bold text-foreground">100g / 250g</span>
