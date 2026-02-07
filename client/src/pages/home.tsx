@@ -81,10 +81,11 @@ const SWISH_SOUND = "https://www.orangefreesounds.com/wp-content/uploads/2016/12
   }
 ];
 
-const seedProducts = [
+  const seedProducts = [
   { 
     name: "Flaxseeds", 
-    image: "/images/seed-flax.png",
+    image: "/images/hsnack-packet-flax.png",
+    bg: "bg-amber-50",
     nutrition: {
       calories: "150 kcal",
       protein: "5g",
@@ -95,7 +96,8 @@ const seedProducts = [
   },
   { 
     name: "Chia Seeds", 
-    image: "/images/seed-chia.png",
+    image: "/images/hsnack-packet-chia.png",
+    bg: "bg-slate-50",
     nutrition: {
       calories: "140 kcal",
       protein: "4.5g",
@@ -106,7 +108,8 @@ const seedProducts = [
   },
   { 
     name: "Hemp Seeds", 
-    image: "/images/seed-hemp.png",
+    image: "/images/hsnack-packet-hemp.png",
+    bg: "bg-green-50",
     nutrition: {
       calories: "160 kcal",
       protein: "10g",
@@ -117,7 +120,8 @@ const seedProducts = [
   },
   { 
     name: "Sesame Seeds", 
-    image: "/images/seed-sesame.png",
+    image: "/images/hsnack-packet-sesame.png",
+    bg: "bg-yellow-50",
     nutrition: {
       calories: "160 kcal",
       protein: "5g",
@@ -128,7 +132,8 @@ const seedProducts = [
   },
   { 
     name: "Pumpkin Seeds", 
-    image: "/images/seed-pumpkin.png",
+    image: "/images/hsnack-packet-pumpkin.png",
+    bg: "bg-emerald-50",
     nutrition: {
       calories: "170 kcal",
       protein: "9g",
@@ -139,7 +144,8 @@ const seedProducts = [
   },
   { 
     name: "Sunflower Seeds", 
-    image: "/images/seed-sunflower.png",
+    image: "/images/hsnack-packet-sunflower.png",
+    bg: "bg-yellow-50",
     nutrition: {
       calories: "165 kcal",
       protein: "6g",
@@ -150,7 +156,8 @@ const seedProducts = [
   },
   { 
     name: "Super 7 Mix", 
-    image: "/images/product-seeds.png", 
+    image: "/images/hsnack-packet-mix.png", 
+    bg: "bg-blue-50",
     isMix: true,
     nutrition: {
       calories: "155 kcal",
@@ -740,36 +747,55 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.4 }}
-                className="grid grid-cols-2 md:grid-cols-4 gap-6"
               >
-                {seedProducts.map((product, i) => (
-                  <motion.div 
-                    key={i} 
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    onViewportEnter={() => playPop()}
-                    className={`group ${product.isMix ? 'col-span-2 md:col-span-2' : ''}`}
-                  >
-                    <div className="aspect-square mb-4 overflow-hidden relative flex items-center justify-center">
-                      <img 
-                        src={product.image} 
-                        alt={product.name}
-                        className="w-full h-full max-w-[200px] max-h-[200px] object-contain transition-transform duration-700 group-hover:scale-110 saturate-[1.2]"
-                      />
-                      {product.isMix && (
-                         <div className="absolute top-4 right-4 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                           Bestseller
-                         </div>
-                      )}
-                    </div>
-                    <h3 className="text-lg font-bold text-primary mb-1">{product.name}</h3>
-                    <p className="text-xs text-muted-foreground mb-3">Premium Raw Seeds</p>
-                    <button onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})} className="text-[10px] font-bold tracking-widest text-primary uppercase border border-primary px-4 py-1.5 hover:bg-primary hover:text-white transition-colors">
-                      View Nutrition
-                    </button>
-                  </motion.div>
-                ))}
+                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                  {seedProducts.map((product, i) => (
+                    <motion.div 
+                      key={i} 
+                      initial={{ scale: 0.9, opacity: 0 }}
+                      whileInView={{ scale: 1, opacity: 1 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      whileHover={{ y: -8 }}
+                      onViewportEnter={() => playPop()}
+                      className={`group relative overflow-hidden rounded-2xl border border-border/50 shadow-sm hover:shadow-xl transition-all duration-500 bg-white ${product.isMix ? 'md:col-span-2' : ''}`}
+                    >
+                      {/* Product Image Area */}
+                      <div className={`aspect-[4/5] ${product.bg} bg-opacity-30 relative flex items-center justify-center overflow-hidden`}>
+                        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/0 to-white/20" />
+                        
+                        {product.isMix && (
+                           <div className="absolute top-4 right-4 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-20">
+                             Bestseller
+                           </div>
+                        )}
+
+                        <img 
+                          src={product.image} 
+                          alt={product.name}
+                          className="w-3/4 h-auto object-contain drop-shadow-xl transition-transform duration-700 group-hover:scale-110 z-10"
+                        />
+                      </div>
+
+                      {/* Content Area */}
+                      <div className="p-6 relative">
+                        <h3 className="text-xl font-bold font-serif text-primary mb-2 group-hover:text-foreground transition-colors">{product.name}</h3>
+                        
+                        <div className="flex items-center justify-between border-t border-border pt-4 mt-4">
+                           <div className="flex flex-col">
+                             <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Pack Size</span>
+                             <span className="text-xs font-bold text-foreground">200g</span>
+                           </div>
+                           <button 
+                            onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})}
+                            className="bg-secondary/10 text-primary border border-primary/20 px-4 py-2 rounded-sm text-[10px] font-bold tracking-widest uppercase hover:bg-primary hover:text-primary-foreground transition-all group-hover:scale-105"
+                           >
+                            View Nutrition
+                          </button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
