@@ -198,18 +198,55 @@ export default function Products() {
       100% { transform: translateX(-50%); }
     }
     .animate-scroll {
-      animation: scroll 40s linear infinite;
-      animation-delay: 2s;
+      animation: scroll 60s linear infinite;
+      animation-delay: 0s;
     }
     .animate-scroll:hover {
       animation-play-state: paused;
     }
   `;
 
+  // "More Coming Soon" placeholder
+  const comingSoonCard = {
+    name: "More Coming Soon",
+    category: "New Flavors",
+    description: "Our chefs are crafting new exciting flavors for you.",
+    longDescription: "Stay tuned! We are constantly experimenting with new spices and ingredients to bring you the best guilt-free snacking experience.",
+    image: "/images/hsnack-packet-peri.png", // Placeholder reuse or use a generic one
+    bg: "bg-secondary/5",
+    accent: "bg-gray-400",
+    textAccent: "text-gray-500",
+    price: "",
+    nutrition: {
+      calories: "-",
+      protein: "-",
+      fat: "-",
+      carbs: "-",
+      fiber: "-"
+    },
+    isPlaceholder: true
+  };
+  
+  // Create extended lists with placeholder to buffer repetition
+  const extendedMakhana = [...makhanaProducts, comingSoonCard];
+  const extendedSeeds = [...seedProducts, comingSoonCard];
+
   const ProductCard = ({ product, index, section }: { product: any, index: number, section: string }) => {
     const uniqueId = `${section}-${index}`;
     
     const [clickedIndex, setClickedIndex] = useState<string | null>(null);
+
+    // Render logic for placeholder
+    if (product.isPlaceholder) {
+      return (
+        <div className="min-w-[300px] w-[300px] md:w-[350px] h-[550px] rounded-3xl border-4 border-dashed border-border flex items-center justify-center bg-secondary/5 mx-4">
+          <div className="text-center p-8">
+            <h3 className="text-4xl font-black italic text-muted-foreground uppercase mb-4">More <br/>Flavors</h3>
+            <p className="text-muted-foreground font-bold tracking-widest uppercase text-sm">Coming Soon</p>
+          </div>
+        </div>
+      );
+    }
 
     return (
        <motion.div
@@ -384,7 +421,7 @@ export default function Products() {
              </div>
              <div className="w-full overflow-hidden pb-8">
                 <div className="flex px-6 md:px-12 gap-12 min-w-max animate-scroll">
-                  {[...makhanaProducts, ...makhanaProducts].map((product, index) => (
+                  {[...extendedMakhana, ...extendedMakhana].map((product, index) => (
                     <ProductCard key={`${index}-${product.name}`} product={product} index={index} section="makhana" />
                   ))}
                 </div>
@@ -400,7 +437,7 @@ export default function Products() {
              </div>
              <div className="w-full overflow-hidden pb-8">
                 <div className="flex px-6 md:px-12 gap-12 min-w-max animate-scroll">
-                  {[...seedProducts, ...seedProducts].map((product, index) => (
+                  {[...extendedSeeds, ...extendedSeeds].map((product, index) => (
                     <ProductCard key={`${index}-${product.name}`} product={product} index={index} section="seeds" />
                   ))}
                 </div>
