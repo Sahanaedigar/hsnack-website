@@ -210,7 +210,7 @@ export default function Products() {
          <div className={`absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl opacity-40 translate-x-1/3 -translate-y-1/3 ${product.accent}`}></div>
          
          {/* Product Image - Floating Effect */}
-         <div className="relative flex-1 flex items-center justify-center p-8 z-10">
+         <div className="relative flex-1 flex items-center justify-center p-2 z-10">
            <motion.img 
              src={product.image} 
              alt={product.name}
@@ -220,7 +220,7 @@ export default function Products() {
                rotate: hoveredIndex === uniqueId ? 5 : 0
              }}
              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-             className={`w-3/4 h-auto object-contain drop-shadow-2xl ${product.name === "Super 7 Mix" ? 'w-2/3' : ''}`}
+             className={`w-full h-auto object-contain drop-shadow-2xl ${product.name === "Super 7 Mix" ? 'w-[90%]' : ''}`}
            />
          </div>
 
