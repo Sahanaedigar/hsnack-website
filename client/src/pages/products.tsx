@@ -250,11 +250,10 @@ export default function Products() {
              {product.name}
            </h3>
            
-           <div className="flex items-end justify-between mt-4">
+           <div className="flex items-end justify-center mt-4">
               <button className={`w-10 h-10 rounded-full flex items-center justify-center ${product.accent} text-white shadow-lg group-hover:scale-110 transition-transform`}>
                 <ArrowRight className="w-4 h-4" />
               </button>
-              <span className="text-xl font-bold text-foreground">{product.price}</span>
            </div>
          </div>
          
@@ -384,7 +383,7 @@ export default function Products() {
                </h2>
              </div>
              <div className="w-full overflow-hidden pb-8">
-                <div className="flex px-6 md:px-12 gap-6 min-w-max animate-scroll">
+                <div className="flex px-6 md:px-12 gap-12 min-w-max animate-scroll">
                   {[...makhanaProducts, ...makhanaProducts].map((product, index) => (
                     <ProductCard key={`${index}-${product.name}`} product={product} index={index} section="makhana" />
                   ))}
@@ -400,7 +399,7 @@ export default function Products() {
                </h2>
              </div>
              <div className="w-full overflow-hidden pb-8">
-                <div className="flex px-6 md:px-12 gap-6 min-w-max animate-scroll">
+                <div className="flex px-6 md:px-12 gap-12 min-w-max animate-scroll">
                   {[...seedProducts, ...seedProducts].map((product, index) => (
                     <ProductCard key={`${index}-${product.name}`} product={product} index={index} section="seeds" />
                   ))}
