@@ -420,19 +420,59 @@ export default function Home() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Product Video */}
+          {/* Swinging Product */}
           <div className="flex-1 relative flex items-center justify-center h-full max-h-[80vh]">
-            <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/20">
-              <video 
-                autoPlay 
-                loop 
-                muted 
-                playsInline
-                className="w-full h-full object-cover"
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentSlide}
+                initial={{ opacity: 0, rotate: 0, scale: 0.8 }}
+                animate={{ 
+                  opacity: 1, 
+                  rotate: [5, -5, 5],
+                  scale: 1,
+                  y: [0, -20, 0]
+                }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ 
+                  opacity: { duration: 0.5 },
+                  scale: { duration: 0.5 },
+                  rotate: {
+                    repeat: Infinity,
+                    duration: 6,
+                    ease: "easeInOut",
+                    delay: 0.5
+                  },
+                  y: {
+                    repeat: Infinity,
+                    duration: 4,
+                    ease: "easeInOut",
+                    delay: 0.5
+                  }
+                }}
+                className="relative z-20 origin-top"
+                style={{ transformOrigin: "top center" }}
               >
-                <source src={brandVideo} type="video/mp4" />
-              </video>
-            </div>
+                <img 
+                  src={heroSlides[currentSlide].image} 
+                  alt={heroSlides[currentSlide].subtitle} 
+                  className="w-full max-w-3xl object-contain drop-shadow-2xl relative z-10 mix-blend-screen"
+                />
+                
+                {/* Benefits on Swinging Pack - Simulated Print */}
+                
+                {/* Floating Elements */}
+                <motion.div 
+                  animate={{ y: [0, -30, 0], opacity: [0, 1, 0] }}
+                  transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
+                  className={`absolute -top-10 -right-10 w-16 h-16 ${heroSlides[currentSlide].accent1} backdrop-blur-md rounded-full`}
+                />
+                 <motion.div 
+                  animate={{ y: [0, 40, 0], opacity: [0, 1, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, delay: 1 }}
+                  className={`absolute -bottom-10 -left-10 w-24 h-24 ${heroSlides[currentSlide].accent2} backdrop-blur-md rounded-full`}
+                />
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
         
@@ -462,6 +502,21 @@ export default function Home() {
           <p className="text-lg text-muted-foreground leading-relaxed mb-16">
             As India faces a growing challenge with lifestyle diseases and processed-food dependence, the shift toward preventive healthcare has never been more urgent. HSnack responds with clean, nutrient-dense staples that replace empty calories with high-satiety fuel.
           </p>
+
+          {/* Brand Video Section */}
+          <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-primary/10 group cursor-pointer">
+            <video 
+              autoPlay 
+              loop 
+              muted 
+              playsInline
+              controls
+              className="w-full h-full object-cover"
+            >
+              <source src={brandVideo} type="video/mp4" />
+            </video>
+            <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors pointer-events-none" />
+          </div>
         </div>
       </section>
 
