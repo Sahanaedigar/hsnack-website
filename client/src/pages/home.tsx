@@ -432,18 +432,6 @@ export default function Home() {
                       </span>
                     ))}
                   </div>
-                  {/* Nutritional Values Simulated Print */}
-                  <div className="flex flex-row justify-center gap-2 flex-wrap mt-0.5 border-t border-[#3a2819]/20 pt-0.5 w-[60%]">
-                     <span className="text-[7px] font-bold tracking-[0.05em] uppercase text-[#3a2819] leading-tight whitespace-nowrap">
-                       Protein {makhanaProducts[currentSlide].nutrition.protein}
-                     </span>
-                     <span className="text-[7px] font-bold tracking-[0.05em] uppercase text-[#3a2819] leading-tight whitespace-nowrap">
-                       •
-                     </span>
-                     <span className="text-[7px] font-bold tracking-[0.05em] uppercase text-[#3a2819] leading-tight whitespace-nowrap">
-                       Fat {makhanaProducts[currentSlide].nutrition.fat}
-                     </span>
-                  </div>
                 </div>
                 
                 {/* Floating Elements */}
@@ -699,15 +687,6 @@ export default function Home() {
                                   {benefit} {j < (product.benefits?.length || 0) - 1 ? "•" : ""}
                                 </span>
                               ))}
-                            </div>
-                            <div className="flex flex-row justify-center gap-1 flex-wrap border-t border-[#3a2819]/20 pt-0.5 w-[70%]">
-                              <span className="text-[6px] font-bold tracking-[0.05em] uppercase text-[#3a2819] leading-tight whitespace-nowrap">
-                                Prot {product.nutrition.protein}
-                              </span>
-                              <span className="text-[6px] font-bold tracking-[0.05em] uppercase text-[#3a2819] leading-tight whitespace-nowrap">•</span>
-                              <span className="text-[6px] font-bold tracking-[0.05em] uppercase text-[#3a2819] leading-tight whitespace-nowrap">
-                                Fat {product.nutrition.fat}
-                              </span>
                             </div>
                           </div>
                           <div className="absolute bottom-6 text-center w-full">
