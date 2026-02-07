@@ -168,7 +168,7 @@ const heroSlides = [
     color: "text-orange-500",
     bgColor: "bg-orange-500",
     shadowColor: "shadow-orange-500/30",
-    image: "/images/makhana-peri.png",
+    image: "/images/hero-packet-peri.png",
     accent1: "bg-orange-500/20",
     accent2: "bg-yellow-500/20",
     benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
@@ -181,7 +181,7 @@ const heroSlides = [
     color: "text-red-500",
     bgColor: "bg-red-500",
     shadowColor: "shadow-red-500/30",
-    image: "/images/makhana-tomato.png",
+    image: "/images/hero-packet-tomato.png",
     accent1: "bg-red-500/20",
     accent2: "bg-orange-500/20",
     benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
@@ -194,7 +194,7 @@ const heroSlides = [
     color: "text-emerald-500",
     bgColor: "bg-emerald-500",
     shadowColor: "shadow-emerald-500/30",
-    image: "/images/makhana-pudina.png",
+    image: "/images/hero-packet-pudina.png",
     accent1: "bg-emerald-500/20",
     accent2: "bg-teal-500/20",
     benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
@@ -445,7 +445,7 @@ export default function Home() {
                 <img 
                   src={heroSlides[currentSlide].image} 
                   alt={heroSlides[currentSlide].subtitle} 
-                  className="w-full max-w-2xl object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-10"
+                  className="w-full max-w-3xl object-contain drop-shadow-2xl relative z-10 mix-blend-screen"
                 />
                 
                 {/* Benefits on Swinging Pack - Simulated Print */}
