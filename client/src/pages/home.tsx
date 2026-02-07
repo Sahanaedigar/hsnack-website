@@ -165,7 +165,8 @@ const heroSlides = [
     shadowColor: "shadow-orange-500/30",
     image: "/images/hsnack-packet-peri.png",
     accent1: "bg-orange-500/20",
-    accent2: "bg-yellow-500/20"
+    accent2: "bg-yellow-500/20",
+    benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
   },
   {
     title: "TANGY",
@@ -177,7 +178,8 @@ const heroSlides = [
     shadowColor: "shadow-red-500/30",
     image: "/images/hsnack-packet-tomato.png",
     accent1: "bg-red-500/20",
-    accent2: "bg-orange-500/20"
+    accent2: "bg-orange-500/20",
+    benefits: ["Low Fat", "No Artificial Color", "115 Kcal"]
   },
   {
     title: "MINTY",
@@ -189,7 +191,8 @@ const heroSlides = [
     shadowColor: "shadow-emerald-500/30",
     image: "/images/hsnack-packet-pudina.png",
     accent1: "bg-emerald-500/20",
-    accent2: "bg-teal-500/20"
+    accent2: "bg-teal-500/20",
+    benefits: ["Low Fat", "No Artificial Color", "110 Kcal"]
   }
 ];
 
@@ -416,8 +419,17 @@ export default function Home() {
                 <img 
                   src={heroSlides[currentSlide].image} 
                   alt={heroSlides[currentSlide].subtitle} 
-                  className="w-full max-w-md object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+                  className="w-full max-w-md object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-10"
                 />
+                
+                {/* Benefits on Swinging Pack */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[200px] z-20 flex flex-col items-center gap-2 mt-20 opacity-90">
+                  {heroSlides[currentSlide].benefits?.map((benefit, idx) => (
+                    <div key={idx} className="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full border border-black/5 shadow-sm">
+                      <span className="text-[10px] font-black tracking-wider uppercase text-black/80 whitespace-nowrap">{benefit}</span>
+                    </div>
+                  ))}
+                </div>
                 
                 {/* Floating Elements */}
                 <motion.div 
@@ -648,11 +660,11 @@ export default function Home() {
                            <img 
                             src={product.image} 
                             alt={product.name}
-                            className="w-40 h-40 object-contain my-auto drop-shadow-xl saturate-[1.1] brightness-105 scale-110"
+                            className="w-40 h-40 object-contain my-auto drop-shadow-xl saturate-[1.1] brightness-105 scale-110 relative z-0"
                           />
-                          <div className="absolute bottom-16 text-center w-full flex justify-center gap-2 flex-wrap px-2">
+                          <div className="absolute bottom-20 text-center w-full flex flex-col items-center gap-1 z-10">
                             {product.benefits?.map((benefit, j) => (
-                              <span key={j} className="text-[8px] font-bold tracking-wide uppercase bg-secondary/30 px-2 py-0.5 rounded-full text-foreground/70 border border-secondary/50">
+                              <span key={j} className="text-[8px] font-black tracking-wide uppercase bg-white/80 backdrop-blur-[2px] px-2 py-0.5 rounded-full text-black/70 shadow-sm border border-black/5">
                                 {benefit}
                               </span>
                             ))}
