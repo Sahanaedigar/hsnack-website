@@ -37,6 +37,7 @@ const SWISH_SOUND = "https://www.orangefreesounds.com/wp-content/uploads/2016/12
   {
     name: "Zesty Peri Peri",
     description: "A bold, citrus-spiced blend for active palates.",
+    longDescription: "A fiery dance of African Bird's Eye Chili and zesty lemon. Perfectly balanced for those who crave a spicy kick without the burn. The ultimate guilt-free party starter.",
     image: "/images/hsnack-packet-peri.png",
     bg: "bg-orange-50",
     benefits: ["Low Fat", "No Artificial Color", "120 Kcal"],
@@ -51,6 +52,7 @@ const SWISH_SOUND = "https://www.orangefreesounds.com/wp-content/uploads/2016/12
   {
     name: "Tangy Tomato",
     description: "Sun-dried tomato extract with a sweet-sour balance.",
+    longDescription: "Nostalgia in every bite. Sun-ripened tomatoes blended with a secret mix of aromatic spices. Sweet, savory, and impossibly tangy – a timeless classic reinvented.",
     image: "/images/hsnack-packet-tomato.png",
     bg: "bg-red-50",
     benefits: ["Low Fat", "No Artificial Color", "115 Kcal"],
@@ -65,6 +67,7 @@ const SWISH_SOUND = "https://www.orangefreesounds.com/wp-content/uploads/2016/12
   {
     name: "Minty Pudina",
     description: "Refreshing dried mint leaves with black salt.",
+    longDescription: "Cooling Himalayas mint meets zestful black salt. A refreshing palate cleanser that transforms snacking into a rejuvenating experience. Crisp, light, and aromatically soothing.",
     image: "/images/hsnack-packet-pudina.png",
     bg: "bg-emerald-50",
     benefits: ["Low Fat", "No Artificial Color", "110 Kcal"],
@@ -681,38 +684,58 @@ export default function Home() {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.4 }}
               >
-                {/* Grid for other flavors */}
-                <div className="flex flex-wrap justify-center gap-6">
+                {/* Feature Card Layout for Makhana */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   {makhanaProducts.map((product, i) => (
                     <motion.div 
                       key={i} 
-                      initial={{ scale: 0.8, opacity: 0 }}
+                      initial={{ scale: 0.9, opacity: 0 }}
                       whileInView={{ scale: 1, opacity: 1 }}
-                      viewport={{ once: true, amount: 0.3 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      whileHover={{ y: -12 }}
                       onViewportEnter={() => playPop()}
-                      className="group w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(25%-1.5rem)] max-w-sm"
+                      className={`group relative overflow-hidden rounded-2xl border border-border/50 shadow-sm hover:shadow-2xl transition-all duration-500 bg-white`}
                     >
-                      <div className="aspect-[4/5] flex items-center justify-center mb-6 transition-transform duration-500 group-hover:-translate-y-2">
-                        <div className="relative w-full h-full flex flex-col items-center justify-center text-center">
-                          <div className="absolute top-6 text-center w-full">
-                             <div className="text-[10px] font-bold tracking-widest mb-1">HSNACK</div>
-                             <div className="text-[8px] tracking-wider text-muted-foreground">BY HARA FOODS</div>
-                           </div>
-                           <img 
-                            src={product.image} 
-                            alt={product.name}
-                            className="w-full h-auto max-h-[320px] object-contain my-auto drop-shadow-2xl saturate-[1.1] brightness-105 scale-110 relative z-0"
-                          />
-                          <div className="absolute bottom-6 text-center w-full">
-                            <div className="text-[10px] font-bold tracking-widest uppercase opacity-40">Roasted Makhana</div>
-                          </div>
+                      {/* Product Image Area */}
+                      <div className={`aspect-[4/5] ${product.bg} bg-opacity-30 relative flex items-center justify-center overflow-hidden`}>
+                        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/0 to-white/20" />
+                        
+                        {/* Branding Badge */}
+                        <div className="absolute top-6 left-0 w-full flex justify-center z-10 opacity-60 group-hover:opacity-100 transition-opacity">
+                           <div className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">HSnack Collection</div>
                         </div>
+
+                        <img 
+                          src={product.image} 
+                          alt={product.name}
+                          className="w-3/4 h-auto object-contain drop-shadow-2xl transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3 z-10"
+                        />
                       </div>
-                      <div>
-                        <h3 className="text-xl font-bold text-primary mb-2">{product.name}</h3>
-                        <p className="text-sm text-muted-foreground mb-4 min-h-[40px]">{product.description}</p>
-                        <div className="flex gap-4">
-                          <button onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})} className="text-xs font-bold tracking-widest text-primary uppercase border border-primary px-6 py-2 hover:bg-primary hover:text-white transition-all">
+
+                      {/* Content Area */}
+                      <div className="p-8 relative">
+                        <h3 className="text-2xl font-bold font-serif text-primary mb-3 group-hover:text-foreground transition-colors">{product.name}</h3>
+                        <p className="text-muted-foreground text-sm leading-relaxed mb-6 border-l-2 border-primary/20 pl-4 italic">
+                          "{product.longDescription}"
+                        </p>
+                        
+                        <div className="flex flex-wrap gap-2 mb-8">
+                          {product.benefits.map((benefit, idx) => (
+                            <span key={idx} className="bg-secondary/20 text-primary text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wide">
+                              {benefit}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="flex items-center justify-between border-t border-border pt-6">
+                           <div className="flex flex-col">
+                             <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Pack Size</span>
+                             <span className="text-sm font-bold text-foreground">100g / 250g</span>
+                           </div>
+                           <button 
+                            onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})}
+                            className="bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-xs font-bold tracking-widest uppercase hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 group-hover:scale-105"
+                           >
                             View Nutrition
                           </button>
                         </div>
