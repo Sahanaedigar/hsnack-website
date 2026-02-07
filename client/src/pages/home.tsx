@@ -772,7 +772,7 @@ export default function Home() {
                         <img 
                           src={product.image} 
                           alt={product.name}
-                          className={`${product.isMix ? 'w-1/3' : 'w-3/4'} h-auto object-contain drop-shadow-xl transition-transform duration-700 group-hover:scale-110 z-10`}
+                          className={`${product.isMix ? 'w-1/2' : 'w-3/4'} h-auto object-contain drop-shadow-xl transition-transform duration-700 group-hover:scale-110 z-10`}
                         />
                       </div>
 
