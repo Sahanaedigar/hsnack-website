@@ -130,46 +130,6 @@ export default function About() {
           </div>
         </section>
 
-        {/* Story Section */}
-        <section className="py-24">
-          <div className="container mx-auto px-6">
-             <div className="flex flex-col md:flex-row gap-16 items-center">
-               <div className="md:w-1/2">
-                 <div className="aspect-square relative rounded-2xl overflow-hidden shadow-2xl">
-                   <img src="/images/about-story.png" alt="Our Process" className="w-full h-full object-cover" />
-                   <div className="absolute inset-0 bg-primary/0"></div>
-                 </div>
-               </div>
-               <div className="md:w-1/2">
-                 <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
-                   <p>
-                     It started with a simple observation: modern snacking was broken. Shelves were filled with fried, processed options that offered empty calories and guilt.
-                   </p>
-                   <p>
-                     HARA Foods & Nutrition was born to bridge this gap. We returned to our roots, rediscovering the ancient superfood Makhana (Fox Nuts) – a staple of Indian wellness for centuries.
-                   </p>
-                   <p>
-                     Today, HSnack represents the perfect fusion of tradition and modern lifestyle needs. We aren't just selling snacks; we're building a movement towards conscious consumption without compromising on flavor.
-                   </p>
-                 </div>
-                 
-                 <div className="mt-10 pt-10 border-t border-border">
-                   <div className="flex items-center gap-4">
-                     <div className="text-4xl font-serif font-bold text-primary">100%</div>
-                     <div className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
-                       Clean Label <br/>Ingredients
-                     </div>
-                     <div className="h-10 w-px bg-border mx-4"></div>
-                     <div className="text-4xl font-serif font-bold text-primary">0%</div>
-                     <div className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
-                       Artificial <br/>Additives
-                     </div>
-                   </div>
-                 </div>
-               </div>
-             </div>
-          </div>
-        </section>
 
         {/* Footer CTA */}
         <section className="py-24 bg-primary text-primary-foreground text-center">
