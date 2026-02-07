@@ -69,47 +69,29 @@ export function NavigationMenu() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-xl flex items-center justify-center"
+            className="fixed inset-0 z-[100] bg-primary flex items-center justify-center"
           >
             <button 
               onClick={() => setIsOpen(false)}
-              className="absolute top-8 right-8 w-12 h-12 bg-white text-primary rounded-full flex items-center justify-center hover:rotate-90 transition-all shadow-lg border border-border"
+              className="absolute top-8 right-8 w-12 h-12 bg-white/20 text-white rounded-full flex items-center justify-center hover:bg-white hover:text-primary hover:rotate-90 transition-all shadow-lg backdrop-blur-sm"
             >
               <X className="w-6 h-6" />
             </button>
 
-            <div className="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center h-full max-h-[80vh]">
-              <div className="space-y-4 hidden md:block">
-                <h3 className="text-sm font-bold tracking-[0.2em] uppercase text-muted-foreground mb-8">Featured Collection</h3>
-                <div className="grid grid-cols-2 gap-4">
-                  <Link href="/products">
-                    <div className="group relative aspect-square bg-orange-50 rounded-2xl overflow-hidden cursor-pointer hover:shadow-xl transition-all">
-                      <img src="/images/hsnack-packet-peri.png" alt="Peri Peri" className="w-full h-full object-contain p-8 group-hover:scale-110 transition-transform duration-500" />
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors" />
-                      <div className="absolute bottom-4 left-4 font-bold text-orange-600 opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0">Peri Peri</div>
-                    </div>
-                  </Link>
-                  <Link href="/products">
-                    <div className="group relative aspect-square bg-emerald-50 rounded-2xl overflow-hidden cursor-pointer hover:shadow-xl transition-all">
-                      <img src="/images/hsnack-packet-pudina.png" alt="Minty Pudina" className="w-full h-full object-contain p-8 group-hover:scale-110 transition-transform duration-500" />
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors" />
-                      <div className="absolute bottom-4 left-4 font-bold text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0">Minty Pudina</div>
-                    </div>
-                  </Link>
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-center space-y-2">
+            <div className="container mx-auto px-6 flex flex-col items-center justify-center h-full max-h-[80vh] text-center">
+              
+              <div className="flex flex-col justify-center items-center space-y-4 w-full max-w-lg">
                 {menuItems.map((item, index) => (
                   <motion.div
                     key={item.label}
-                    initial={{ opacity: 0, x: 50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 50 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 20 }}
                     transition={{ delay: index * 0.1 }}
+                    className="w-full"
                   >
                     <Link href={item.href}>
-                      <span className={`block text-6xl md:text-8xl font-black italic tracking-tighter cursor-pointer transition-colors ${item.color} ${location === item.href ? 'text-primary' : 'text-foreground/20 hover:text-foreground'}`}>
+                      <span className={`block text-5xl md:text-7xl font-black italic tracking-tighter cursor-pointer transition-colors text-white/90 hover:text-white hover:scale-105 transform duration-300`}>
                         {item.label}
                       </span>
                     </Link>
@@ -119,17 +101,17 @@ export function NavigationMenu() {
                 <motion.div 
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 0.5 }}
-                  className="mt-12 flex gap-6 pt-12 border-t border-border/20"
+                  transition={{ delay: 0.4 }}
+                  className="mt-12 flex gap-4 pt-12"
                 >
-                  <a href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-all">
-                    <Instagram className="w-5 h-5" />
+                  <a href="#" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-primary transition-all">
+                    <Instagram className="w-6 h-6" />
                   </a>
-                  <a href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-all">
-                    <Linkedin className="w-5 h-5" />
+                  <a href="#" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-primary transition-all">
+                    <Linkedin className="w-6 h-6" />
                   </a>
-                  <a href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-all">
-                    <Twitter className="w-5 h-5" />
+                  <a href="#" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-primary transition-all">
+                    <Twitter className="w-6 h-6" />
                   </a>
                 </motion.div>
               </div>
