@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import heroVideo from "../assets/videos/hero-bg.mp4";
+import brandVideo from "../assets/videos/hsnack-ad.mp4";
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -465,14 +466,29 @@ export default function Home() {
 
 
       {/* Bridging the Nutrition Gap */}
-      <section id="belief" className="py-32 bg-background">
+      <section id="belief" className="py-24 bg-background">
         <div className="container mx-auto px-6 text-center max-w-4xl">
           <h2 className="text-4xl md:text-5xl font-sans font-black tracking-tight text-primary mb-8">
             Bridging the Nutrition Gap.
           </h2>
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          <p className="text-lg text-muted-foreground leading-relaxed mb-16">
             As India faces a growing challenge with lifestyle diseases and processed-food dependence, the shift toward preventive healthcare has never been more urgent. HSnack responds with clean, nutrient-dense staples that replace empty calories with high-satiety fuel.
           </p>
+
+          {/* Brand Video Section */}
+          <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-primary/10 group cursor-pointer">
+            <video 
+              autoPlay 
+              loop 
+              muted 
+              playsInline
+              controls
+              className="w-full h-full object-cover"
+            >
+              <source src={brandVideo} type="video/mp4" />
+            </video>
+            <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors pointer-events-none" />
+          </div>
         </div>
       </section>
 
