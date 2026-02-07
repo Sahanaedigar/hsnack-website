@@ -422,12 +422,12 @@ export default function Home() {
                   className="w-full max-w-md object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-10"
                 />
                 
-                {/* Benefits on Swinging Pack */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[200px] z-20 flex flex-col items-center gap-2 mt-20 opacity-90">
+                {/* Benefits on Swinging Pack - Simulated Print */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[180px] z-20 flex flex-col items-center gap-0.5 mt-24 opacity-80 mix-blend-multiply">
                   {heroSlides[currentSlide].benefits?.map((benefit, idx) => (
-                    <div key={idx} className="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full border border-black/5 shadow-sm">
-                      <span className="text-[10px] font-black tracking-wider uppercase text-black/80 whitespace-nowrap">{benefit}</span>
-                    </div>
+                    <span key={idx} className="text-[9px] font-black tracking-[0.2em] uppercase text-[#3a2819] whitespace-nowrap leading-tight">
+                      {benefit}
+                    </span>
                   ))}
                 </div>
                 
@@ -662,9 +662,9 @@ export default function Home() {
                             alt={product.name}
                             className="w-40 h-40 object-contain my-auto drop-shadow-xl saturate-[1.1] brightness-105 scale-110 relative z-0"
                           />
-                          <div className="absolute bottom-20 text-center w-full flex flex-col items-center gap-1 z-10">
+                          <div className="absolute bottom-[4.5rem] text-center w-full flex flex-col items-center gap-0.5 z-10 opacity-70 mix-blend-multiply">
                             {product.benefits?.map((benefit, j) => (
-                              <span key={j} className="text-[8px] font-black tracking-wide uppercase bg-white/80 backdrop-blur-[2px] px-2 py-0.5 rounded-full text-black/70 shadow-sm border border-black/5">
+                              <span key={j} className="text-[7px] font-black tracking-[0.15em] uppercase text-[#3a2819] leading-tight">
                                 {benefit}
                               </span>
                             ))}
