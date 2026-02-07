@@ -136,14 +136,11 @@ export default function About() {
              <div className="flex flex-col md:flex-row gap-16 items-center">
                <div className="md:w-1/2">
                  <div className="aspect-square relative rounded-2xl overflow-hidden shadow-2xl">
-                   <img src="/images/about-hero.png" alt="Our Process" className="w-full h-full object-cover" />
-                   <div className="absolute inset-0 bg-primary/10 mix-blend-multiply"></div>
+                   <img src="/images/about-story.png" alt="Our Process" className="w-full h-full object-cover" />
+                   <div className="absolute inset-0 bg-primary/0"></div>
                  </div>
                </div>
                <div className="md:w-1/2">
-                 <h2 className="text-4xl font-sans font-black italic tracking-tight text-primary mb-6">
-                   FROM BIHAR TO THE WORLD.
-                 </h2>
                  <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
                    <p>
                      It started with a simple observation: modern snacking was broken. Shelves were filled with fried, processed options that offered empty calories and guilt.
