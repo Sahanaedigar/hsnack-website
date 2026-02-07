@@ -423,9 +423,9 @@ export default function Home() {
                 />
                 
                 {/* Benefits on Swinging Pack - Simulated Print */}
-                <div className="absolute bottom-[4.5rem] w-full z-20 flex flex-row justify-center gap-2 mt-4 opacity-80 mix-blend-multiply flex-wrap px-4">
+                <div className="absolute bottom-[20%] w-[60%] left-[20%] z-20 flex flex-row justify-center gap-1.5 mt-4 opacity-75 mix-blend-plus-darker flex-wrap px-2 rotate-[-2deg]">
                   {heroSlides[currentSlide].benefits?.map((benefit, idx) => (
-                    <span key={idx} className="text-[10px] font-black tracking-[0.15em] uppercase text-[#3a2819] leading-tight text-center">
+                    <span key={idx} className="text-[10px] font-black tracking-[0.05em] uppercase text-[#4a3b2a] leading-tight text-center drop-shadow-[0_1px_1px_rgba(255,255,255,0.2)]">
                       {benefit} {idx < (heroSlides[currentSlide].benefits?.length || 0) - 1 ? "•" : ""}
                     </span>
                   ))}
@@ -662,9 +662,9 @@ export default function Home() {
                             alt={product.name}
                             className="w-40 h-40 object-contain my-auto drop-shadow-xl saturate-[1.1] brightness-105 scale-110 relative z-0"
                           />
-                          <div className="absolute bottom-[4.5rem] text-center w-full flex flex-row justify-center gap-1 z-10 opacity-70 mix-blend-multiply flex-wrap px-2">
+                          <div className="absolute bottom-[28%] w-[70%] left-[15%] text-center flex flex-row justify-center gap-1 z-10 opacity-75 mix-blend-plus-darker flex-wrap rotate-[-1deg]">
                             {product.benefits?.map((benefit, j) => (
-                              <span key={j} className="text-[7px] font-black tracking-[0.1em] uppercase text-[#3a2819] leading-tight text-center">
+                              <span key={j} className="text-[7px] font-black tracking-[0.05em] uppercase text-[#4a3b2a] leading-tight text-center drop-shadow-[0_1px_0_rgba(255,255,255,0.3)]">
                                 {benefit} {j < (product.benefits?.length || 0) - 1 ? "•" : ""}
                               </span>
                             ))}
