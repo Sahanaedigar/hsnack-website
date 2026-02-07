@@ -203,7 +203,7 @@ export default function Products() {
          animate={{ opacity: 1, x: 0 }}
          transition={{ delay: index * 0.1 }}
          onClick={() => setClickedIndex(clickedIndex === uniqueId ? null : uniqueId)}
-         className={`relative min-w-[300px] w-[300px] md:w-[350px] h-[450px] rounded-3xl overflow-hidden flex flex-col transition-all duration-500 ${product.bg} group cursor-pointer`}
+         className={`relative min-w-[300px] w-[300px] md:w-[350px] h-[550px] rounded-3xl overflow-hidden flex flex-col transition-all duration-500 ${product.bg} group cursor-pointer`}
        >
          {/* Background Elements */}
          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20 mix-blend-multiply"></div>
@@ -368,12 +368,21 @@ export default function Products() {
                  Roasted Makhana
                </h2>
              </div>
-             <div className="w-full overflow-x-auto pb-8 hide-scrollbar">
-                <div className="flex px-6 md:px-12 gap-6 min-w-max">
-                  {makhanaProducts.map((product, index) => (
-                    <ProductCard key={index} product={product} index={index} section="makhana" />
+             <div className="w-full overflow-hidden pb-8">
+                <motion.div 
+                  className="flex px-6 md:px-12 gap-6 min-w-max"
+                  animate={{ x: [0, -100 * makhanaProducts.length] }}
+                  transition={{ 
+                    repeat: Infinity, 
+                    duration: 30, 
+                    ease: "linear",
+                    repeatType: "loop" 
+                  }}
+                >
+                  {[...makhanaProducts, ...makhanaProducts, ...makhanaProducts].map((product, index) => (
+                    <ProductCard key={`${index}-${product.name}`} product={product} index={index} section="makhana" />
                   ))}
-                </div>
+                </motion.div>
              </div>
           </div>
 
@@ -384,12 +393,21 @@ export default function Products() {
                  Super Seeds
                </h2>
              </div>
-             <div className="w-full overflow-x-auto pb-8 hide-scrollbar">
-                <div className="flex px-6 md:px-12 gap-6 min-w-max">
-                  {seedProducts.map((product, index) => (
-                    <ProductCard key={index} product={product} index={index} section="seeds" />
+             <div className="w-full overflow-hidden pb-8">
+                <motion.div 
+                  className="flex px-6 md:px-12 gap-6 min-w-max"
+                  animate={{ x: [0, -100 * seedProducts.length] }}
+                  transition={{ 
+                    repeat: Infinity, 
+                    duration: 40, 
+                    ease: "linear",
+                    repeatType: "loop"
+                  }}
+                >
+                  {[...seedProducts, ...seedProducts, ...seedProducts].map((product, index) => (
+                    <ProductCard key={`${index}-${product.name}`} product={product} index={index} section="seeds" />
                   ))}
-                </div>
+                </motion.div>
              </div>
           </div>
 
