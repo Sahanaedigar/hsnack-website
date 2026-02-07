@@ -748,36 +748,6 @@ export default function Home() {
       </section>
 
 
-      {/* Roadmap */}
-      <section id="roadmap" className="py-24 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row gap-16">
-            <div className="md:w-1/3">
-              <h2 className="text-4xl font-serif text-primary mb-6">Our Roadmap</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                We are building for the long term. This isn't a quick-flip startup; it's a generational company in the making. Here is how we see the next few years.
-              </p>
-            </div>
-            <div className="md:w-2/3 space-y-12">
-              <div className="relative pl-8 border-l-2 border-secondary">
-                <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary border-4 border-white"></div>
-                <h4 className="text-xl font-bold text-primary mb-2">Phase 1: Healthy Snacking</h4>
-                <p className="text-muted-foreground">Replacing the "junk" in your pantry with clean, honest alternatives like makhana and seed mixes. Building the trust foundation.</p>
-              </div>
-              <div className="relative pl-8 border-l-2 border-secondary/30">
-                <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-secondary border-4 border-white"></div>
-                <h4 className="text-xl font-bold text-foreground/60 mb-2">Phase 2: Functional Nutrition</h4>
-                <p className="text-muted-foreground">Targeted nutrition solutions for specific health needs—energy, gut health, and immunity.</p>
-              </div>
-              <div className="relative pl-8 border-l-2 border-secondary/30">
-                <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-secondary border-4 border-white"></div>
-                <h4 className="text-xl font-bold text-foreground/60 mb-2">Phase 3: The Daily Platform</h4>
-                <p className="text-muted-foreground">A comprehensive ecosystem of products and services that power your family's entire nutritional life.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Partner Section */}
       <section id="partner" className="py-32 bg-primary text-primary-foreground relative overflow-hidden">
