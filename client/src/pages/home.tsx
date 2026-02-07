@@ -424,12 +424,26 @@ export default function Home() {
                 />
                 
                 {/* Benefits on Swinging Pack - Simulated Print */}
-                <div className="absolute bottom-[5%] w-full z-20 flex flex-row justify-center gap-2 mt-4 opacity-70 mix-blend-plus-darker flex-wrap px-4 rotate-[-2deg]">
-                  {heroSlides[currentSlide].benefits?.map((benefit, idx) => (
-                    <span key={idx} className="text-[9px] font-black tracking-[0.1em] uppercase text-[#3a2819] leading-tight text-center drop-shadow-[0_1px_1px_rgba(255,255,255,0.2)] whitespace-nowrap">
-                      {benefit} {idx < (heroSlides[currentSlide].benefits?.length || 0) - 1 ? "•" : ""}
-                    </span>
-                  ))}
+                <div className="absolute bottom-[8%] w-full z-20 flex flex-col items-center gap-0.5 mt-4 opacity-75 mix-blend-plus-darker rotate-[-2deg] px-4">
+                  <div className="flex flex-row justify-center gap-2 flex-wrap">
+                    {heroSlides[currentSlide].benefits?.map((benefit, idx) => (
+                      <span key={idx} className="text-[9px] font-black tracking-[0.1em] uppercase text-[#3a2819] leading-tight text-center drop-shadow-[0_1px_1px_rgba(255,255,255,0.2)] whitespace-nowrap">
+                        {benefit} {idx < (heroSlides[currentSlide].benefits?.length || 0) - 1 ? "•" : ""}
+                      </span>
+                    ))}
+                  </div>
+                  {/* Nutritional Values Simulated Print */}
+                  <div className="flex flex-row justify-center gap-2 flex-wrap mt-0.5 border-t border-[#3a2819]/20 pt-0.5 w-[60%]">
+                     <span className="text-[7px] font-bold tracking-[0.05em] uppercase text-[#3a2819] leading-tight whitespace-nowrap">
+                       Protein {makhanaProducts[currentSlide].nutrition.protein}
+                     </span>
+                     <span className="text-[7px] font-bold tracking-[0.05em] uppercase text-[#3a2819] leading-tight whitespace-nowrap">
+                       •
+                     </span>
+                     <span className="text-[7px] font-bold tracking-[0.05em] uppercase text-[#3a2819] leading-tight whitespace-nowrap">
+                       Fat {makhanaProducts[currentSlide].nutrition.fat}
+                     </span>
+                  </div>
                 </div>
                 
                 {/* Floating Elements */}
@@ -678,12 +692,23 @@ export default function Home() {
                             alt={product.name}
                             className="w-40 h-40 object-contain my-auto drop-shadow-xl saturate-[1.1] brightness-105 scale-110 relative z-0"
                           />
-                          <div className="absolute bottom-[5%] w-full text-center flex flex-row justify-center gap-1 z-10 opacity-70 mix-blend-plus-darker flex-wrap rotate-[-1deg] px-2">
-                            {product.benefits?.map((benefit, j) => (
-                              <span key={j} className="text-[7px] font-black tracking-[0.1em] uppercase text-[#3a2819] leading-tight text-center drop-shadow-[0_1px_0_rgba(255,255,255,0.3)] whitespace-nowrap">
-                                {benefit} {j < (product.benefits?.length || 0) - 1 ? "•" : ""}
+                          <div className="absolute bottom-[6%] w-full text-center flex flex-col items-center gap-0.5 z-10 opacity-75 mix-blend-plus-darker rotate-[-1deg] px-2">
+                            <div className="flex flex-row justify-center gap-1 flex-wrap">
+                              {product.benefits?.map((benefit, j) => (
+                                <span key={j} className="text-[7px] font-black tracking-[0.1em] uppercase text-[#3a2819] leading-tight text-center drop-shadow-[0_1px_0_rgba(255,255,255,0.3)] whitespace-nowrap">
+                                  {benefit} {j < (product.benefits?.length || 0) - 1 ? "•" : ""}
+                                </span>
+                              ))}
+                            </div>
+                            <div className="flex flex-row justify-center gap-1 flex-wrap border-t border-[#3a2819]/20 pt-0.5 w-[70%]">
+                              <span className="text-[6px] font-bold tracking-[0.05em] uppercase text-[#3a2819] leading-tight whitespace-nowrap">
+                                Prot {product.nutrition.protein}
                               </span>
-                            ))}
+                              <span className="text-[6px] font-bold tracking-[0.05em] uppercase text-[#3a2819] leading-tight whitespace-nowrap">•</span>
+                              <span className="text-[6px] font-bold tracking-[0.05em] uppercase text-[#3a2819] leading-tight whitespace-nowrap">
+                                Fat {product.nutrition.fat}
+                              </span>
+                            </div>
                           </div>
                           <div className="absolute bottom-6 text-center w-full">
                             <div className="text-[10px] font-bold tracking-widest uppercase opacity-40">Roasted Makhana</div>
