@@ -11,7 +11,7 @@ const makhanaProducts = [
     category: "Makhana",
     description: "A fiery dance of African Bird's Eye Chili and zesty lemon.",
     longDescription: "A fiery dance of African Bird's Eye Chili and zesty lemon. Perfectly balanced for those who crave a spicy kick without the burn. The ultimate guilt-free party starter.",
-    image: "/images/hsnack-packet-peri.png",
+    image: "/images/hsnack-packet-peri-new.jpeg",
     bg: "bg-[#FFEBEE]", 
     accent: "bg-orange-500",
     textAccent: "text-orange-600",
