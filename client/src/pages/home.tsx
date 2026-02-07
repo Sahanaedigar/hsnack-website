@@ -194,7 +194,7 @@ const heroSlides = [
     color: "text-emerald-500",
     bgColor: "bg-emerald-500",
     shadowColor: "shadow-emerald-500/30",
-    image: "/images/hsnack-packet-pudina.png",
+    image: "/images/hsnack-packet-pudina-transparent.png",
     accent1: "bg-emerald-500/20",
     accent2: "bg-teal-500/20",
     benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
