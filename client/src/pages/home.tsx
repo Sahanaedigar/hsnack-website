@@ -35,7 +35,7 @@ const makhanaProducts = [
     description: "A bold, citrus-spiced blend for active palates.",
     image: "/images/hsnack-packet-peri.png",
     bg: "bg-orange-50",
-    benefits: ["Low Fat", "No Artificial Color", "Gluten Free"],
+    benefits: ["Low Fat", "No Artificial Color", "120 Kcal"],
     nutrition: {
       calories: "120 kcal",
       protein: "4g",
@@ -49,7 +49,7 @@ const makhanaProducts = [
     description: "Sun-dried tomato extract with a sweet-sour balance.",
     image: "/images/hsnack-packet-tomato.png",
     bg: "bg-red-50",
-    benefits: ["Low Fat", "No Artificial Color", "Gluten Free"],
+    benefits: ["Low Fat", "No Artificial Color", "115 Kcal"],
     nutrition: {
       calories: "115 kcal",
       protein: "3.5g",
@@ -63,7 +63,7 @@ const makhanaProducts = [
     description: "Refreshing dried mint leaves with black salt.",
     image: "/images/hsnack-packet-pudina.png",
     bg: "bg-emerald-50",
-    benefits: ["Low Fat", "No Artificial Color", "Gluten Free"],
+    benefits: ["Low Fat", "No Artificial Color", "110 Kcal"],
     nutrition: {
       calories: "110 kcal",
       protein: "4g",
@@ -167,7 +167,7 @@ const heroSlides = [
     image: "/images/hsnack-packet-peri.png",
     accent1: "bg-orange-500/20",
     accent2: "bg-yellow-500/20",
-    benefits: ["Low Fat", "No Artificial Color", "Gluten Free"]
+    benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
   },
   {
     title: "TANGY",
@@ -180,7 +180,7 @@ const heroSlides = [
     image: "/images/hsnack-packet-tomato.png",
     accent1: "bg-red-500/20",
     accent2: "bg-orange-500/20",
-    benefits: ["Low Fat", "No Artificial Color", "Gluten Free"]
+    benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
   },
   {
     title: "MINTY",
@@ -193,7 +193,7 @@ const heroSlides = [
     image: "/images/hsnack-packet-pudina.png",
     accent1: "bg-emerald-500/20",
     accent2: "bg-teal-500/20",
-    benefits: ["Low Fat", "No Artificial Color", "Gluten Free"]
+    benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
   }
 ];
 
@@ -435,6 +435,16 @@ export default function Home() {
                 </div>
                 
                 {/* Floating Elements */}
+                <motion.div 
+                  animate={{ y: [0, -30, 0], opacity: [0, 1, 0] }}
+                  transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
+                  className={`absolute -top-10 -right-10 w-16 h-16 ${heroSlides[currentSlide].accent1} backdrop-blur-md rounded-full`}
+                />
+                 <motion.div 
+                  animate={{ y: [0, 40, 0], opacity: [0, 1, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, delay: 1 }}
+                  className={`absolute -bottom-10 -left-10 w-24 h-24 ${heroSlides[currentSlide].accent2} backdrop-blur-md rounded-full`}
+                />
               </motion.div>
             </AnimatePresence>
           </div>
