@@ -448,49 +448,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Seeds Hero Section */}
-      <section id="seeds-hero" className="relative h-screen flex items-center overflow-hidden bg-[#F5F5F0]">
-         <div className="container mx-auto px-6 relative z-20 h-full flex flex-col-reverse md:flex-row items-center justify-center gap-12">
-            
-            <div className="flex-1 relative flex items-center justify-center h-full max-h-[80vh]">
-              <motion.img
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                src="/images/hero-seeds-mix.png"
-                alt="Premium Seeds"
-                className="w-full max-w-xl object-contain drop-shadow-2xl"
-              />
-            </div>
-
-            <div className="flex-1 text-center md:text-left">
-               <motion.div
-                 initial={{ opacity: 0, x: 50 }}
-                 whileInView={{ opacity: 1, x: 0 }}
-                 viewport={{ once: true }}
-                 transition={{ duration: 0.8 }}
-               >
-                 <span className="text-sm font-bold tracking-[0.3em] text-primary uppercase block mb-4">Pure & Raw</span>
-                 <h2 className="text-5xl md:text-7xl font-serif font-black text-primary mb-6 leading-tight">
-                   The Power of <br/>
-                   <span className="italic text-emerald-600">Living Seeds.</span>
-                 </h2>
-                 <p className="text-lg text-muted-foreground mb-8 max-w-xl leading-relaxed">
-                   Packed with omega-3s, protein, and vital minerals. Our seeds are raw, unsalted, and uncompromised. The ultimate fuel for your daily rhythm.
-                 </p>
-                 <a 
-                   href="#collection" 
-                   onClick={() => setActiveTab("seeds")}
-                   className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-bold text-sm tracking-widest uppercase hover:bg-primary/90 transition-all rounded-sm"
-                 >
-                   Shop Seeds Collection
-                   <ArrowRight className="w-5 h-5" />
-                 </a>
-               </motion.div>
-            </div>
-         </div>
-      </section>
 
       {/* Bridging the Nutrition Gap */}
       <section id="belief" className="py-32 bg-background">
@@ -744,38 +701,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Target Audience - Redesigned */}
-      <section className="py-32 bg-secondary/10 border-y border-border/50">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-             <h2 className="text-4xl font-serif text-primary mb-6">Who We Are For</h2>
-             <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-               Designed for those who refuse to compromise between health and taste.
-             </p>
-          </div>
-          
-          <div className="grid md:grid-cols-4 gap-8">
-            {[
-              { icon: Heart, label: 'Health-Conscious Adults', desc: "For those prioritizing longevity and vitality." },
-              { icon: Sun, label: 'Growing Families', desc: "Safe, nutritious snacking for kids and parents." },
-              { icon: Star, label: 'Busy Professionals', desc: "High-performance fuel for your workday." },
-              { icon: Leaf, label: 'Mindful Eaters', desc: "Clean ingredients you can trust completely." }
-            ].map((item, i) => (
-              <motion.div 
-                key={i} 
-                whileHover={{ y: -5 }}
-                className="bg-white p-8 rounded-xl shadow-sm border border-border/40 text-center group hover:border-primary/30 transition-all"
-              >
-                <div className="w-16 h-16 mx-auto bg-secondary/30 rounded-full flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-                  <item.icon className="w-8 h-8" />
-                </div>
-                <h3 className="font-bold text-lg mb-3 text-foreground">{item.label}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Roadmap */}
       <section id="roadmap" className="py-24 bg-white">
