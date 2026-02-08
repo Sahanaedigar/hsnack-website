@@ -337,19 +337,10 @@ export default function Home() {
       <NavigationMenu />
 
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center overflow-hidden">
-        {/* Video Background */}
+      <section className="relative h-screen flex items-center overflow-hidden bg-neutral-900">
+        {/* Dark Background */}
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-black/40 z-10" />
-          <video 
-            autoPlay 
-            loop 
-            muted 
-            playsInline
-            className="w-full h-full object-cover"
-          >
-            <source src={heroVideo} type="video/mp4" />
-          </video>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-neutral-800/40 via-neutral-900 to-neutral-950" />
         </div>
         
         <div className="container mx-auto px-6 relative z-20 h-full flex flex-col md:flex-row items-center justify-center gap-12 pt-20">
