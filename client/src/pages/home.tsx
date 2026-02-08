@@ -464,18 +464,18 @@ export default function Home() {
 
 
       {/* The Collection */}
-      <section id="collection" className="py-24 bg-background overflow-hidden">
+      <section id="collection" className="py-24 bg-stone-900 overflow-hidden">
         <div className="container mx-auto px-6 mb-16">
           <div className="flex flex-col md:flex-row justify-between items-end gap-8">
-            <h2 className="text-4xl md:text-6xl font-sans font-black tracking-tight text-primary uppercase italic">
+            <h2 className="text-4xl md:text-6xl font-sans font-black tracking-tight text-white uppercase italic">
               The Collection.
             </h2>
           </div>
         </div>
 
         <div className="relative w-full space-y-8">
-          {/* Marquee Row 1 */}
-          <div className="flex gap-8 w-max animate-marquee hover:[animation-play-state:paused] pl-6 py-4">
+          {/* Marquee Row */}
+          <div className="flex gap-8 w-max animate-marquee pl-6 py-4">
             {[...makhanaProducts, ...seedProducts, ...makhanaProducts, ...seedProducts].map((product, i) => (
               <motion.div 
                 key={i} 
@@ -484,15 +484,15 @@ export default function Home() {
                 viewport={{ once: true }}
                 whileHover={{ y: -12 }}
                 onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})}
-                className={`group relative overflow-hidden rounded-2xl border border-border/50 shadow-sm hover:shadow-2xl transition-all duration-500 bg-white min-w-[300px] max-w-[300px] flex-shrink-0 cursor-pointer`}
+                className={`group relative overflow-hidden rounded-2xl border border-white/10 shadow-xl transition-all duration-500 bg-stone-800 min-w-[380px] max-w-[380px] flex-shrink-0 cursor-pointer`}
               >
                 {/* Product Image Area */}
-                <div className={`aspect-[4/5] ${product.bg} bg-opacity-30 relative flex items-center justify-center overflow-hidden p-0`}>
-                  <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/0 to-white/20" />
+                <div className={`aspect-[4/5] ${product.bg} bg-opacity-20 relative flex items-center justify-center overflow-hidden p-0`}>
+                  <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-black/0 to-black/20" />
                   
                   {/* Branding Badge */}
                   <div className="absolute top-6 left-0 w-full flex justify-center z-10 opacity-60 group-hover:opacity-100 transition-opacity">
-                      <div className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">HSnack Collection</div>
+                      <div className="text-[10px] font-bold tracking-[0.2em] text-foreground/50 uppercase">HSnack Collection</div>
                   </div>
 
                   <img 
@@ -504,43 +504,7 @@ export default function Home() {
 
                 {/* Content Area */}
                 <div className="p-8 relative text-center">
-                  <h3 className="text-2xl font-bold font-serif text-primary mb-3 group-hover:text-foreground transition-colors">{product.name}</h3>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Marquee Row 2 (Reverse) */}
-          <div className="flex gap-8 w-max animate-marquee-reverse hover:[animation-play-state:paused] pl-6 py-4">
-            {[...seedProducts, ...makhanaProducts, ...seedProducts, ...makhanaProducts].reverse().map((product, i) => (
-              <motion.div 
-                key={i} 
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -12 }}
-                onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})}
-                className={`group relative overflow-hidden rounded-2xl border border-border/50 shadow-sm hover:shadow-2xl transition-all duration-500 bg-white min-w-[300px] max-w-[300px] flex-shrink-0 cursor-pointer`}
-              >
-                {/* Product Image Area */}
-                <div className={`aspect-[4/5] ${product.bg} bg-opacity-30 relative flex items-center justify-center overflow-hidden p-0`}>
-                  <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/0 to-white/20" />
-                  
-                  {/* Branding Badge */}
-                  <div className="absolute top-6 left-0 w-full flex justify-center z-10 opacity-60 group-hover:opacity-100 transition-opacity">
-                      <div className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">HSnack Collection</div>
-                  </div>
-
-                  <img 
-                    src={product.image} 
-                    alt={product.name}
-                    className="w-full h-auto object-contain drop-shadow-2xl transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3 z-10"
-                  />
-                </div>
-
-                {/* Content Area */}
-                <div className="p-8 relative text-center">
-                  <h3 className="text-2xl font-bold font-serif text-primary mb-3 group-hover:text-foreground transition-colors">{product.name}</h3>
+                  <h3 className="text-3xl font-bold font-serif text-white mb-3 group-hover:text-primary transition-colors">{product.name}</h3>
                 </div>
               </motion.div>
             ))}
