@@ -357,20 +357,20 @@ export default function Home() {
           </video>
         </div>
         
-        <div className="container mx-auto px-6 relative z-20 h-full flex flex-col md:flex-row items-center justify-center gap-12 pt-24">
+        <div className="container mx-auto px-6 relative z-20 h-full flex flex-col items-center justify-center pt-24 text-center">
           {/* Text Content */}
           <AnimatePresence mode="wait">
             <motion.div 
               key={currentSlide}
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -30 }}
               transition={{ duration: 0.5 }}
-              className="flex-1 text-center md:text-left"
+              className="max-w-4xl mx-auto"
             >
               <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2 }}
                 className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 mb-8 hover:bg-white/20 transition-colors cursor-default"
               >
@@ -384,11 +384,11 @@ export default function Home() {
                 {heroSlides[currentSlide].suffix}
               </h1>
               
-              <p className="text-xl md:text-2xl text-neutral-200 font-medium mb-10 max-w-xl leading-relaxed drop-shadow-lg text-balance">
+              <p className="text-xl md:text-2xl text-neutral-200 font-medium mb-10 max-w-2xl mx-auto leading-relaxed drop-shadow-lg text-balance">
                 {heroSlides[currentSlide].description}
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-6 justify-center md:justify-start">
+              <div className="flex flex-col sm:flex-row gap-6 justify-center">
                 <button 
                   onClick={() => setSelectedNutrition({name: makhanaProducts[currentSlide].name, nutrition: makhanaProducts[currentSlide].nutrition})}
                   className="px-10 py-5 bg-orange-600 text-white font-black text-base tracking-widest uppercase hover:bg-orange-500 hover:scale-105 transition-all shadow-xl shadow-orange-500/30 rounded-full"
@@ -403,58 +403,6 @@ export default function Home() {
               </div>
             </motion.div>
           </AnimatePresence>
-
-          {/* Swinging Product */}
-          <div className="flex-1 relative flex items-center justify-center h-full">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentSlide}
-                initial={{ opacity: 0, rotate: 0, scale: 0.8 }}
-                animate={{ 
-                  opacity: 1, 
-                  rotate: [5, -5, 5],
-                  scale: 1,
-                  y: [0, -20, 0]
-                }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={{ 
-                  opacity: { duration: 0.5 },
-                  scale: { duration: 0.5 },
-                  rotate: {
-                    repeat: Infinity,
-                    duration: 6,
-                    ease: "easeInOut",
-                    delay: 0.5
-                  },
-                  y: {
-                    repeat: Infinity,
-                    duration: 4,
-                    ease: "easeInOut",
-                    delay: 0.5
-                  }
-                }}
-                className="w-full max-w-2xl object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] relative z-10"
-              >
-                <img 
-                  src={heroSlides[currentSlide].image} 
-                  alt={heroSlides[currentSlide].subtitle} 
-                  className="w-full h-auto object-contain max-h-[70vh]"
-                />
-                
-                {/* Floating Elements - Improved visibility */}
-                <motion.div 
-                  animate={{ y: [0, -30, 0], opacity: [0, 0.6, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
-                  className={`absolute -top-10 -right-10 w-40 h-40 ${heroSlides[currentSlide].accent1} blur-[80px] rounded-full mix-blend-screen`}
-                />
-                 <motion.div 
-                  animate={{ y: [0, 40, 0], opacity: [0, 0.6, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, delay: 1 }}
-                  className={`absolute -bottom-10 -left-10 w-48 h-48 ${heroSlides[currentSlide].accent2} blur-[80px] rounded-full mix-blend-screen`}
-                />
-              </motion.div>
-            </AnimatePresence>
-          </div>
         </div>
         
         {/* Slide Indicators */}
