@@ -267,7 +267,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/20">
+    <div className="min-h-screen bg-stone-950 text-white overflow-x-hidden selection:bg-primary/20">
       
       {/* Nutrition Modal */}
       <AnimatePresence>
@@ -284,38 +284,38 @@ export default function Home() {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="fixed inset-0 m-auto w-full max-w-sm h-fit bg-white z-[90] p-8 shadow-2xl rounded-sm border border-primary/10"
+              className="fixed inset-0 m-auto w-full max-w-sm h-fit bg-stone-900 z-[90] p-8 shadow-2xl rounded-sm border border-white/10"
             >
               <div className="flex justify-between items-start mb-6">
                 <div>
-                  <h3 className="text-xl font-bold text-primary font-serif">{selectedNutrition.name}</h3>
-                  <p className="text-xs text-muted-foreground tracking-widest uppercase mt-1">Nutrition Facts</p>
+                  <h3 className="text-xl font-bold text-white font-serif">{selectedNutrition.name}</h3>
+                  <p className="text-xs text-stone-400 tracking-widest uppercase mt-1">Nutrition Facts</p>
                 </div>
-                <button onClick={() => setSelectedNutrition(null)} className="p-1 hover:bg-secondary/20 rounded-full transition-colors">
-                  <X className="w-5 h-5 text-muted-foreground" />
+                <button onClick={() => setSelectedNutrition(null)} className="p-1 hover:bg-white/10 rounded-full transition-colors">
+                  <X className="w-5 h-5 text-stone-400" />
                 </button>
               </div>
               
               <div className="space-y-4">
-                <div className="flex justify-between items-center py-3 border-b border-border/50">
-                  <span className="font-bold text-foreground">Calories</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/10">
+                  <span className="font-bold text-white">Calories</span>
                   <span className="font-mono text-primary">{selectedNutrition.nutrition.calories}</span>
                 </div>
-                <div className="flex justify-between items-center py-3 border-b border-border/50">
-                  <span className="text-muted-foreground">Protein</span>
-                  <span className="font-mono text-foreground">{selectedNutrition.nutrition.protein}</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/10">
+                  <span className="text-stone-400">Protein</span>
+                  <span className="font-mono text-white">{selectedNutrition.nutrition.protein}</span>
                 </div>
-                <div className="flex justify-between items-center py-3 border-b border-border/50">
-                  <span className="text-muted-foreground">Total Fat</span>
-                  <span className="font-mono text-foreground">{selectedNutrition.nutrition.fat}</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/10">
+                  <span className="text-stone-400">Total Fat</span>
+                  <span className="font-mono text-white">{selectedNutrition.nutrition.fat}</span>
                 </div>
-                <div className="flex justify-between items-center py-3 border-b border-border/50">
-                  <span className="text-muted-foreground">Carbohydrates</span>
-                  <span className="font-mono text-foreground">{selectedNutrition.nutrition.carbs}</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/10">
+                  <span className="text-stone-400">Carbohydrates</span>
+                  <span className="font-mono text-white">{selectedNutrition.nutrition.carbs}</span>
                 </div>
-                <div className="flex justify-between items-center py-3 border-b border-border/50">
-                  <span className="text-muted-foreground">Dietary Fiber</span>
-                  <span className="font-mono text-foreground">{selectedNutrition.nutrition.fiber}</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/10">
+                  <span className="text-stone-400">Dietary Fiber</span>
+                  <span className="font-mono text-white">{selectedNutrition.nutrition.fiber}</span>
                 </div>
               </div>
               
@@ -515,21 +515,21 @@ export default function Home() {
 
 
       {/* Footer */}
-      <footer className="bg-background py-16 border-t border-border">
+      <footer className="bg-stone-950 py-16 border-t border-white/10">
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-4 gap-12">
             <div className="col-span-1 md:col-span-2">
-              <div className="text-2xl font-serif font-bold tracking-tight text-primary mb-6">
-                HARA<span className="text-foreground/80 font-normal">FOODS</span>
+              <div className="text-2xl font-serif font-bold tracking-tight text-white mb-6">
+                HARA<span className="text-white/80 font-normal">FOODS</span>
               </div>
-              <p className="text-muted-foreground max-w-xs">
+              <p className="text-stone-400 max-w-xs">
                 HARA Foods & Nutrition Pvt. Ltd.<br/>
                 Building a healthier India, one bite at a time.
               </p>
             </div>
             <div>
-              <h4 className="font-bold text-foreground mb-6">Company</h4>
-              <ul className="space-y-3 text-muted-foreground">
+              <h4 className="font-bold text-white mb-6">Company</h4>
+              <ul className="space-y-3 text-stone-400">
                 <li><a href="#" className="hover:text-primary">About Us</a></li>
                 <li><a href="#" className="hover:text-primary">Our Story</a></li>
                 <li><a href="#" className="hover:text-primary">Careers</a></li>
@@ -537,19 +537,19 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h4 className="font-bold text-foreground mb-6">Connect</h4>
-              <ul className="space-y-3 text-muted-foreground">
+              <h4 className="font-bold text-white mb-6">Connect</h4>
+              <ul className="space-y-3 text-stone-400">
                 <li><a href="#" className="hover:text-primary">Instagram</a></li>
                 <li><a href="#" className="hover:text-primary">LinkedIn</a></li>
                 <li><a href="#" className="hover:text-primary">Twitter</a></li>
               </ul>
             </div>
           </div>
-          <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
+          <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-stone-500">
             <p>&copy; 2026 HARA Foods & Nutrition Pvt. Ltd. All rights reserved.</p>
             <div className="flex gap-6">
-              <a href="#" className="hover:text-foreground">Privacy Policy</a>
-              <a href="#" className="hover:text-foreground">Terms of Service</a>
+              <a href="#" className="hover:text-white">Privacy Policy</a>
+              <a href="#" className="hover:text-white">Terms of Service</a>
             </div>
           </div>
         </div>

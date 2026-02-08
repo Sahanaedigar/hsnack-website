@@ -34,15 +34,15 @@ export function NavigationMenu() {
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-border/40 transition-all duration-300">
+      <nav className="fixed top-0 w-full z-50 bg-stone-950/90 backdrop-blur-md border-b border-white/10 transition-all duration-300">
         <div className="container mx-auto px-6 h-24 flex items-center justify-between">
           <Link href="/">
             <div className="flex flex-col cursor-pointer group">
-              <div className="text-3xl font-sans font-black italic tracking-tighter text-primary leading-none group-hover:opacity-80 transition-opacity">
+              <div className="text-3xl font-sans font-black italic tracking-tighter text-white leading-none group-hover:opacity-80 transition-opacity">
                 HSNACK
               </div>
               <div className="h-px bg-primary/20 w-full my-1"></div>
-              <div className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground uppercase">
+              <div className="text-[10px] font-bold tracking-[0.2em] text-stone-400 uppercase">
                 BY HARA FOODS & NUTRITION
               </div>
             </div>
@@ -72,11 +72,11 @@ export function NavigationMenu() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] bg-primary flex items-center justify-center"
+            className="fixed inset-0 z-[100] bg-stone-950 flex items-center justify-center"
           >
             <button 
               onClick={() => setIsOpen(false)}
-              className="absolute top-8 right-8 w-12 h-12 bg-white/20 text-white rounded-full flex items-center justify-center hover:bg-white hover:text-primary hover:rotate-90 transition-all shadow-lg backdrop-blur-sm"
+              className="absolute top-8 right-8 w-12 h-12 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-white hover:text-stone-950 hover:rotate-90 transition-all shadow-lg backdrop-blur-sm"
             >
               <X className="w-6 h-6" />
             </button>

@@ -12,7 +12,7 @@ export default function About() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-primary-foreground">
+    <div className="min-h-screen bg-stone-950 text-white font-sans selection:bg-primary selection:text-primary-foreground">
       {/* Navigation */}
       <NavigationMenu />
 
@@ -31,12 +31,12 @@ export default function About() {
                   <span className="text-xs font-bold tracking-[0.2em] text-primary uppercase">Established Excellence</span>
                 </div>
                 
-                <h1 className="text-5xl md:text-7xl font-sans font-black tracking-tight text-foreground mb-8 leading-[0.9]">
+                <h1 className="text-5xl md:text-7xl font-sans font-black tracking-tight text-white mb-8 leading-[0.9]">
                   The Standard for <br/>
                   <span className="text-primary italic">Honest Snacking.</span>
                 </h1>
                 
-                <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-2xl font-medium">
+                <p className="text-xl md:text-2xl text-stone-400 leading-relaxed max-w-2xl font-medium">
                   HSnack is redefining the Indian snacking category with premium sourcing, roasted integrity, and transparent nutrition. No compromises, just clean power.
                 </p>
               </motion.div>
@@ -45,13 +45,13 @@ export default function About() {
           
           {/* Background visuals */}
           <div className="absolute top-0 right-0 w-1/2 h-full hidden md:block z-0 opacity-20 pointer-events-none">
-             <div className="absolute inset-0 bg-gradient-to-l from-transparent to-background"></div>
+             <div className="absolute inset-0 bg-gradient-to-l from-transparent to-stone-950"></div>
              <img src="/images/about-hero.png" alt="Premium Sourcing" className="w-full h-full object-cover" />
           </div>
         </section>
 
         {/* Core Values Grid */}
-        <section className="py-24 bg-secondary/5 border-y border-border/50">
+        <section className="py-24 bg-stone-900 border-y border-white/10">
           <div className="container mx-auto px-6">
             <div className="grid md:grid-cols-3 gap-12">
               <motion.div 
@@ -61,11 +61,11 @@ export default function About() {
                 transition={{ delay: 0.1 }}
                 className="space-y-4"
               >
-                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center border border-border shadow-sm mb-6">
-                  <Leaf className="w-8 h-8 text-primary" />
+                <div className="w-16 h-16 bg-stone-800 rounded-full flex items-center justify-center border border-white/10 shadow-sm mb-6">
+                  <Leaf className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-xl font-bold font-serif text-primary">Premium Sourcing</h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <h3 className="text-xl font-bold font-serif text-white">Premium Sourcing</h3>
+                <p className="text-stone-400 leading-relaxed">
                   We work directly with farmers in Bihar to source the highest grade Phool Makhana. Only the largest, most perfectly popped seeds make the cut.
                 </p>
               </motion.div>
@@ -77,11 +77,11 @@ export default function About() {
                  transition={{ delay: 0.2 }}
                  className="space-y-4"
               >
-                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center border border-border shadow-sm mb-6">
-                  <ShieldCheck className="w-8 h-8 text-primary" />
+                <div className="w-16 h-16 bg-stone-800 rounded-full flex items-center justify-center border border-white/10 shadow-sm mb-6">
+                  <ShieldCheck className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-xl font-bold font-serif text-primary">Roasted Integrity</h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <h3 className="text-xl font-bold font-serif text-white">Roasted Integrity</h3>
+                <p className="text-stone-400 leading-relaxed">
                   Zero frying. We use slow-roasting techniques that preserve nutrients and deliver a superior crunch without the excess oil found in traditional snacks.
                 </p>
               </motion.div>
@@ -93,11 +93,11 @@ export default function About() {
                  transition={{ delay: 0.3 }}
                  className="space-y-4"
               >
-                <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center border border-border shadow-sm mb-6">
-                  <Award className="w-8 h-8 text-primary" />
+                <div className="w-16 h-16 bg-stone-800 rounded-full flex items-center justify-center border border-white/10 shadow-sm mb-6">
+                  <Award className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-xl font-bold font-serif text-primary">Transparent Nutrition</h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <h3 className="text-xl font-bold font-serif text-white">Transparent Nutrition</h3>
+                <p className="text-stone-400 leading-relaxed">
                   What you see is what you get. No hidden sugars, no complex chemical preservatives. Just honest ingredients you can read and understand.
                 </p>
               </motion.div>
@@ -121,8 +121,8 @@ export default function About() {
         </section>
 
         {/* Footer (Simplified) */}
-        <footer className="bg-background py-12 border-t border-border">
-          <div className="container mx-auto px-6 text-center text-muted-foreground text-sm">
+        <footer className="bg-stone-950 py-12 border-t border-white/10">
+          <div className="container mx-auto px-6 text-center text-stone-500 text-sm">
              <p>&copy; 2026 HARA Foods & Nutrition Pvt. Ltd. All rights reserved.</p>
           </div>
         </footer>
