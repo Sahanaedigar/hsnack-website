@@ -49,8 +49,10 @@ export function NavigationMenu() {
           </Link>
 
           <div className="flex items-center gap-6">
-            <Link href="/#partner" className="hidden sm:block bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-bold tracking-wide uppercase hover:bg-primary/90 transition-colors shadow-sm">
-              Partner With Us
+            <Link href="/partnerships">
+              <span className="hidden sm:block bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-bold tracking-wide uppercase hover:bg-primary/90 transition-colors shadow-sm cursor-pointer">
+                Partner With Us
+              </span>
             </Link>
             
             <button 

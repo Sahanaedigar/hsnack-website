@@ -7,6 +7,7 @@ import Home from "@/pages/home";
 import About from "@/pages/about";
 import Products from "@/pages/products";
 import WhyHsnack from "@/pages/why-hsnack";
+import Partnerships from "@/pages/partnerships";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/products" component={Products} />
       <Route path="/why-hsnack" component={WhyHsnack} />
+      <Route path="/partnerships" component={Partnerships} />
       <Route component={NotFound} />
     </Switch>
   );
