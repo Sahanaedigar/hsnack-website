@@ -330,7 +330,7 @@ export default function Products() {
   };
 
   return (
-    <div className="min-h-screen bg-background font-sans selection:bg-primary selection:text-primary-foreground">
+    <div className="min-h-screen bg-[#FDFBF7] font-sans selection:bg-primary selection:text-primary-foreground">
       <style>{styles}</style>
       <NavigationMenu />
 
