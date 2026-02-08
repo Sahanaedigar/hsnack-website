@@ -12,14 +12,14 @@ export default function WhyHsnack() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="min-h-screen bg-[#FDFBF7] font-sans">
       <NavigationMenu />
       
       {/* Spacer for fixed nav */}
       <div className="h-24" />
 
       {/* Bridging the Nutrition Gap */}
-      <section className="py-24 bg-stone-100">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-6 text-center max-w-4xl">
           <h2 className="text-4xl md:text-5xl font-sans font-black tracking-tight text-primary mb-8">
             Bridging the Nutrition Gap.
@@ -31,7 +31,7 @@ export default function WhyHsnack() {
       </section>
 
       {/* Engineered for Trust */}
-      <section className="py-32 bg-stone-200 relative overflow-hidden">
+      <section className="py-32 bg-[#F5F3EF] relative overflow-hidden">
         {/* Background Elements */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
@@ -95,7 +95,7 @@ export default function WhyHsnack() {
       </section>
 
       {/* Comparison Section */}
-      <section className="py-32 bg-white">
+      <section className="py-32 bg-transparent">
         <div className="container mx-auto px-6">
            <div className="flex flex-col md:flex-row gap-16 items-center">
              <div className="flex-1">
