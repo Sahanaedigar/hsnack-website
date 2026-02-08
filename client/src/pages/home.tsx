@@ -337,10 +337,19 @@ export default function Home() {
       <NavigationMenu />
 
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center overflow-hidden bg-neutral-900">
-        {/* Dark Background */}
+      <section className="relative h-screen flex items-center overflow-hidden">
+        {/* Video Background */}
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-neutral-800/40 via-neutral-900 to-neutral-950" />
+          <div className="absolute inset-0 bg-black/40 z-10" />
+          <video 
+            autoPlay 
+            loop 
+            muted 
+            playsInline
+            className="w-full h-full object-cover"
+          >
+            <source src={heroVideo} type="video/mp4" />
+          </video>
         </div>
         
         <div className="container mx-auto px-6 relative z-20 h-full flex flex-col md:flex-row items-center justify-center gap-12 pt-20">
@@ -466,17 +475,8 @@ export default function Home() {
           </p>
 
           {/* Brand Video Section */}
-          <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-primary/10 group cursor-pointer">
-            <video 
-              autoPlay 
-              loop 
-              muted 
-              playsInline
-              controls
-              className="w-full h-full object-cover"
-            >
-              <source src={brandVideo} type="video/mp4" />
-            </video>
+          <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-primary/10 group cursor-pointer bg-neutral-900 flex items-center justify-center">
+             <img src="/images/hsnack-packet-pudina-hero.png" alt="HSnack Brand" className="w-1/3 object-contain opacity-80" />
             <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors pointer-events-none" />
           </div>
         </div>
