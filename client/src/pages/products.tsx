@@ -330,7 +330,7 @@ export default function Products() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] font-sans selection:bg-primary selection:text-primary-foreground">
+    <div className="min-h-screen bg-stone-950 font-sans selection:bg-primary selection:text-primary-foreground">
       <style>{styles}</style>
       <NavigationMenu />
 
@@ -349,38 +349,38 @@ export default function Products() {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="fixed inset-0 m-auto w-full max-w-sm h-fit bg-white z-[90] p-8 shadow-2xl rounded-sm border border-primary/10"
+              className="fixed inset-0 m-auto w-full max-w-sm h-fit bg-stone-900 z-[90] p-8 shadow-2xl rounded-sm border border-white/10"
             >
               <div className="flex justify-between items-start mb-6">
                 <div>
-                  <h3 className="text-xl font-bold text-primary font-serif">{selectedNutrition.name}</h3>
-                  <p className="text-xs text-muted-foreground tracking-widest uppercase mt-1">Nutrition Facts</p>
+                  <h3 className="text-xl font-bold text-white font-serif">{selectedNutrition.name}</h3>
+                  <p className="text-xs text-stone-400 tracking-widest uppercase mt-1">Nutrition Facts</p>
                 </div>
-                <button onClick={() => setSelectedNutrition(null)} className="p-1 hover:bg-secondary/20 rounded-full transition-colors">
-                  <X className="w-5 h-5 text-muted-foreground" />
+                <button onClick={() => setSelectedNutrition(null)} className="p-1 hover:bg-white/10 rounded-full transition-colors">
+                  <X className="w-5 h-5 text-stone-400" />
                 </button>
               </div>
               
               <div className="space-y-4">
-                <div className="flex justify-between items-center py-3 border-b border-border/50">
-                  <span className="text-sm font-medium text-muted-foreground">Calories</span>
-                  <span className="text-lg font-bold text-foreground">{selectedNutrition.nutrition.calories}</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/10">
+                  <span className="text-sm font-medium text-stone-400">Calories</span>
+                  <span className="text-lg font-bold text-white">{selectedNutrition.nutrition.calories}</span>
                 </div>
-                <div className="flex justify-between items-center py-3 border-b border-border/50">
-                  <span className="text-sm font-medium text-muted-foreground">Protein</span>
-                  <span className="text-lg font-bold text-foreground">{selectedNutrition.nutrition.protein}</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/10">
+                  <span className="text-sm font-medium text-stone-400">Protein</span>
+                  <span className="text-lg font-bold text-white">{selectedNutrition.nutrition.protein}</span>
                 </div>
-                <div className="flex justify-between items-center py-3 border-b border-border/50">
-                  <span className="text-sm font-medium text-muted-foreground">Total Fat</span>
-                  <span className="text-lg font-bold text-foreground">{selectedNutrition.nutrition.fat}</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/10">
+                  <span className="text-sm font-medium text-stone-400">Total Fat</span>
+                  <span className="text-lg font-bold text-white">{selectedNutrition.nutrition.fat}</span>
                 </div>
-                <div className="flex justify-between items-center py-3 border-b border-border/50">
-                  <span className="text-sm font-medium text-muted-foreground">Carbohydrates</span>
-                  <span className="text-lg font-bold text-foreground">{selectedNutrition.nutrition.carbs}</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/10">
+                  <span className="text-sm font-medium text-stone-400">Carbohydrates</span>
+                  <span className="text-lg font-bold text-white">{selectedNutrition.nutrition.carbs}</span>
                 </div>
                 <div className="flex justify-between items-center py-3">
-                  <span className="text-sm font-medium text-muted-foreground">Dietary Fiber</span>
-                  <span className="text-lg font-bold text-foreground">{selectedNutrition.nutrition.fiber}</span>
+                  <span className="text-sm font-medium text-stone-400">Dietary Fiber</span>
+                  <span className="text-lg font-bold text-white">{selectedNutrition.nutrition.fiber}</span>
                 </div>
               </div>
               
@@ -403,11 +403,11 @@ export default function Products() {
              <motion.h1 
                initial={{ opacity: 0, y: 20 }}
                animate={{ opacity: 1, y: 0 }}
-               className="text-5xl md:text-8xl font-black italic tracking-tighter text-foreground mb-4 uppercase"
+               className="text-5xl md:text-8xl font-black italic tracking-tighter text-white mb-4 uppercase"
              >
                Our <span className="text-primary">Products</span>
              </motion.h1>
-             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+             <p className="text-lg text-stone-400 max-w-2xl mx-auto">
                Guilt-free snacking, engineered for taste and health.
              </p>
           </div>
@@ -415,7 +415,7 @@ export default function Products() {
           {/* Makhana Section */}
           <div className="mb-20">
              <div className="container mx-auto px-6 mb-8">
-               <h2 className="text-3xl font-black italic tracking-tight text-primary border-l-4 border-orange-500 pl-4 uppercase">
+               <h2 className="text-3xl font-black italic tracking-tight text-white border-l-4 border-orange-500 pl-4 uppercase">
                  Roasted Makhana
                </h2>
              </div>
@@ -431,7 +431,7 @@ export default function Products() {
           {/* Seeds Section */}
           <div>
              <div className="container mx-auto px-6 mb-8">
-               <h2 className="text-3xl font-black italic tracking-tight text-primary border-l-4 border-green-500 pl-4 uppercase">
+               <h2 className="text-3xl font-black italic tracking-tight text-white border-l-4 border-green-500 pl-4 uppercase">
                  Super Seeds
                </h2>
              </div>
