@@ -470,15 +470,9 @@ export default function Home() {
           <h2 className="text-4xl md:text-5xl font-sans font-black tracking-tight text-primary mb-8">
             Bridging the Nutrition Gap.
           </h2>
-          <p className="text-lg text-muted-foreground leading-relaxed mb-16">
+          <p className="text-lg text-muted-foreground leading-relaxed">
             As India faces a growing challenge with lifestyle diseases and processed-food dependence, the shift toward preventive healthcare has never been more urgent. HSnack responds with clean, nutrient-dense staples that replace empty calories with high-satiety fuel.
           </p>
-
-          {/* Brand Video Section */}
-          <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-primary/10 group cursor-pointer bg-neutral-900 flex items-center justify-center">
-             <img src="/images/hsnack-packet-pudina-hero.png" alt="HSnack Brand" className="w-1/3 object-contain opacity-80" />
-            <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors pointer-events-none" />
-          </div>
         </div>
       </section>
 
