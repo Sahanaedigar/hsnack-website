@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 
 export function NavigationMenu() {
   const [isOpen, setIsOpen] = useState(false);
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
 
   // Close menu when route changes
   useEffect(() => {
@@ -27,7 +27,7 @@ export function NavigationMenu() {
   const menuItems = [
     { label: "Home", href: "/", color: "hover:text-primary" },
     { label: "Products", href: "/products", color: "hover:text-orange-500" },
-    { label: "Why HSNACK", href: "#why-hsnack", color: "hover:text-primary" },
+    { label: "Why HSNACK", href: "/#why-hsnack", color: "hover:text-primary" },
     { label: "About Us", href: "/about", color: "hover:text-emerald-600" },
     { label: "Contact", href: "/#contact", color: "hover:text-blue-500" },
   ];
@@ -91,11 +91,40 @@ export function NavigationMenu() {
                     transition={{ delay: index * 0.1 }}
                     className="w-full"
                   >
-                    <Link href={item.href}>
-                      <span className={`block text-5xl md:text-7xl font-black italic tracking-tighter cursor-pointer transition-colors text-white/90 hover:text-white hover:scale-105 transform duration-300`}>
+                    <a 
+                      href={item.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setIsOpen(false);
+                        
+                        if (item.href.includes('#')) {
+                          const [path, hash] = item.href.split('#');
+                          // If we're on the same path, just scroll
+                          if (location === path || (path === "/" && location === "/")) {
+                            const element = document.getElementById(hash);
+                            if (element) {
+                              element.scrollIntoView({ behavior: 'smooth' });
+                            }
+                          } else {
+                            // If different path, navigate then hash
+                            setLocation(path || '/');
+                            setTimeout(() => {
+                              const element = document.getElementById(hash);
+                              if (element) {
+                                element.scrollIntoView({ behavior: 'smooth' });
+                              }
+                            }, 100);
+                          }
+                        } else {
+                          setLocation(item.href);
+                        }
+                      }}
+                      className="cursor-pointer"
+                    >
+                      <span className={`block text-5xl md:text-7xl font-black italic tracking-tighter transition-colors text-white/90 hover:text-white hover:scale-105 transform duration-300`}>
                         {item.label}
                       </span>
-                    </Link>
+                    </a>
                   </motion.div>
                 ))}
                 
