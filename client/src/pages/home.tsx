@@ -423,13 +423,13 @@ export default function Home() {
                     delay: 0.5
                   }
                 }}
-                className="relative z-20 origin-top"
-                style={{ transformOrigin: "top center" }}
+                className="w-[80%] max-w-2xl object-contain drop-shadow-2xl relative z-10 mix-blend-screen"
+                style={{ maxHeight: "70vh" }}
               >
                 <img 
                   src={heroSlides[currentSlide].image} 
                   alt={heroSlides[currentSlide].subtitle} 
-                  className="w-full max-w-3xl object-contain drop-shadow-2xl relative z-10 mix-blend-screen"
+                  className="w-full h-full object-contain"
                 />
                 
                 {/* Benefits on Swinging Pack - Simulated Print */}
