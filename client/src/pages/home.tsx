@@ -423,12 +423,12 @@ export default function Home() {
                     delay: 0.5
                   }
                 }}
-                className="w-full max-w-xl object-contain drop-shadow-2xl relative z-10"
+                className="w-full max-w-2xl object-contain drop-shadow-2xl relative z-10"
               >
                 <img 
                   src={heroSlides[currentSlide].image} 
                   alt={heroSlides[currentSlide].subtitle} 
-                  className="w-full h-auto object-contain max-h-[60vh]"
+                  className="w-full h-auto object-contain max-h-[75vh]"
                 />
                 
                 {/* Floating Elements */}
