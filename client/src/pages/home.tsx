@@ -195,7 +195,7 @@ const heroSlides = [
     image: "/images/hsnack-packet-tomato-hero.png",
     accent1: "bg-red-500/20",
     accent2: "bg-orange-500/20",
-    benefits: ["Low Fat", "No Artificial Color", "120 Kcal"]
+    benefits: ["Low Fat", "No Artificial Color", "115 Kcal"]
   },
   {
     title: "MINTY",
@@ -214,7 +214,6 @@ const heroSlides = [
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [activeTab, setActiveTab] = useState<"makhana" | "seeds">("makhana");
   const [selectedNutrition, setSelectedNutrition] = useState<{name: string, nutrition: any} | null>(null);
   const { toast } = useToast();
   const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
@@ -465,146 +464,63 @@ export default function Home() {
 
 
       {/* The Collection */}
-      <section id="collection" className="py-24 bg-background">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+      <section id="collection" className="py-24 bg-background overflow-hidden">
+        <div className="container mx-auto px-6 mb-16">
+          <div className="flex flex-col md:flex-row justify-between items-end gap-8">
             <h2 className="text-4xl md:text-6xl font-sans font-black tracking-tight text-primary uppercase italic">
               The Collection.
             </h2>
-            
-            <div className="flex bg-secondary/20 p-1 rounded-sm">
-              <button 
-                onClick={() => setActiveTab("makhana")}
-                className={`px-8 py-3 text-sm font-bold tracking-widest uppercase rounded-sm transition-all ${activeTab === "makhana" ? "bg-white shadow-sm text-primary" : "text-muted-foreground hover:text-primary"}`}
-              >
-                Roasted Makhana
-              </button>
-              <button 
-                onClick={() => setActiveTab("seeds")}
-                className={`px-8 py-3 text-sm font-bold tracking-widest uppercase rounded-sm transition-all ${activeTab === "seeds" ? "bg-white shadow-sm text-primary" : "text-muted-foreground hover:text-primary"}`}
-              >
-                Seeds & Mixes
-              </button>
-            </div>
           </div>
+        </div>
 
-          <AnimatePresence mode="wait">
-            {activeTab === "makhana" ? (
+        <div className="relative w-full">
+          {/* Marquee Container */}
+          <div className="flex gap-8 w-max animate-marquee hover:[animation-play-state:paused] pl-6 py-4">
+            {[...makhanaProducts, ...seedProducts, ...makhanaProducts, ...seedProducts].map((product, i) => (
               <motion.div 
-                key="makhana"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4 }}
+                key={i} 
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -12 }}
+                className={`group relative overflow-hidden rounded-2xl border border-border/50 shadow-sm hover:shadow-2xl transition-all duration-500 bg-white min-w-[300px] max-w-[300px] flex-shrink-0`}
               >
-                {/* Feature Card Layout for Makhana */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  {makhanaProducts.map((product, i) => (
-                    <motion.div 
-                      key={i} 
-                      initial={{ scale: 0.9, opacity: 0 }}
-                      whileInView={{ scale: 1, opacity: 1 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      whileHover={{ y: -12 }}
-                      onViewportEnter={() => playPop()}
-                      className={`group relative overflow-hidden rounded-2xl border border-border/50 shadow-sm hover:shadow-2xl transition-all duration-500 bg-white`}
-                    >
-                      {/* Product Image Area */}
-                      <div className={`aspect-[4/5] ${product.bg} bg-opacity-30 relative flex items-center justify-center overflow-hidden`}>
-                        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/0 to-white/20" />
-                        
-                        {/* Branding Badge */}
-                        <div className="absolute top-6 left-0 w-full flex justify-center z-10 opacity-60 group-hover:opacity-100 transition-opacity">
-                           <div className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">HSnack Collection</div>
-                        </div>
+                {/* Product Image Area */}
+                <div className={`aspect-[4/5] ${product.bg} bg-opacity-30 relative flex items-center justify-center overflow-hidden`}>
+                  <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/0 to-white/20" />
+                  
+                  {/* Branding Badge */}
+                  <div className="absolute top-6 left-0 w-full flex justify-center z-10 opacity-60 group-hover:opacity-100 transition-opacity">
+                      <div className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">HSnack Collection</div>
+                  </div>
 
-                        <img 
-                          src={product.image} 
-                          alt={product.name}
-                          className="w-3/4 h-auto object-contain drop-shadow-2xl transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3 z-10"
-                        />
-                      </div>
+                  <img 
+                    src={product.image} 
+                    alt={product.name}
+                    className="w-3/4 h-auto object-contain drop-shadow-2xl transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3 z-10"
+                  />
+                </div>
 
-                      {/* Content Area */}
-                      <div className="p-8 relative">
-                        <h3 className="text-2xl font-bold font-serif text-primary mb-3 group-hover:text-foreground transition-colors">{product.name}</h3>
-                        
-                        <div className="flex items-center justify-between border-t border-border pt-6 mt-auto">
-                           <div className="flex flex-col">
-                             <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Pack Size</span>
-                             <span className="text-sm font-bold text-foreground">100g / 250g</span>
-                           </div>
-                           <button 
-                            onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})}
-                            className="bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-xs font-bold tracking-widest uppercase hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 group-hover:scale-105"
-                           >
-                            View Nutrition
-                          </button>
-                        </div>
+                {/* Content Area */}
+                <div className="p-8 relative">
+                  <h3 className="text-2xl font-bold font-serif text-primary mb-3 group-hover:text-foreground transition-colors">{product.name}</h3>
+                  
+                  <div className="flex items-center justify-between border-t border-border pt-6 mt-auto">
+                      <div className="flex flex-col">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Pack Size</span>
+                        <span className="text-sm font-bold text-foreground">100g / 250g</span>
                       </div>
-                    </motion.div>
-                  ))}
+                      <button 
+                      onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})}
+                      className="bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-xs font-bold tracking-widest uppercase hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 group-hover:scale-105"
+                      >
+                      View Nutrition
+                    </button>
+                  </div>
                 </div>
               </motion.div>
-            ) : (
-              <motion.div 
-                key="seeds"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4 }}
-              >
-                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                  {seedProducts.map((product, i) => (
-                    <motion.div 
-                      key={i} 
-                      initial={{ scale: 0.9, opacity: 0 }}
-                      whileInView={{ scale: 1, opacity: 1 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      whileHover={{ y: -8 }}
-                      onViewportEnter={() => playPop()}
-                      className={`group relative overflow-hidden rounded-2xl border border-border/50 shadow-sm hover:shadow-xl transition-all duration-500 bg-white ${product.isMix ? 'md:col-span-2' : ''}`}
-                    >
-                      {/* Product Image Area */}
-                      <div className={`${product.isMix ? 'aspect-[2/1.3]' : 'aspect-[4/5]'} ${product.bg} bg-opacity-30 relative flex items-center justify-center overflow-hidden`}>
-                        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/0 to-white/20" />
-                        
-                        {product.isMix && (
-                           <div className="absolute top-4 right-4 bg-primary text-primary-foreground text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-20">
-                             Bestseller
-                           </div>
-                        )}
-
-                        <img 
-                          src={product.image} 
-                          alt={product.name}
-                          className={`${product.isMix ? 'w-1/2' : 'w-3/4'} h-auto object-contain drop-shadow-xl transition-transform duration-700 group-hover:scale-110 z-10`}
-                        />
-                      </div>
-
-                      {/* Content Area */}
-                      <div className="p-6 relative">
-                        <h3 className="text-xl font-bold font-serif text-primary mb-2 group-hover:text-foreground transition-colors">{product.name}</h3>
-                        
-                        <div className="flex items-center justify-between border-t border-border pt-4 mt-4">
-                           <div className="flex flex-col">
-                             <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Pack Size</span>
-                             <span className="text-xs font-bold text-foreground">200g</span>
-                           </div>
-                           <button 
-                            onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})}
-                            className="bg-secondary/10 text-primary border border-primary/20 px-4 py-2 rounded-sm text-[10px] font-bold tracking-widest uppercase hover:bg-primary hover:text-primary-foreground transition-all group-hover:scale-105"
-                           >
-                            View Nutrition
-                          </button>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+            ))}
+          </div>
         </div>
       </section>
 
