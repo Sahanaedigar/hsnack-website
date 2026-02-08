@@ -250,9 +250,9 @@ export default function Products() {
 
     return (
        <motion.div
-         initial={{ opacity: 0, x: 50 }}
+         initial={{ opacity: 0, x: 20 }}
          animate={{ opacity: 1, x: 0 }}
-         transition={{ delay: index * 0.1 }}
+         transition={{ delay: index * 0.05, duration: 0.4 }}
          onClick={() => setClickedIndex(clickedIndex === uniqueId ? null : uniqueId)}
          className={`relative min-w-[300px] w-[300px] md:w-[350px] h-[550px] rounded-3xl overflow-hidden flex flex-col transition-all duration-500 ${product.bg} group cursor-pointer`}
        >
@@ -283,7 +283,7 @@ export default function Products() {
              </span>
            </div>
            
-           <h3 className={`text-3xl font-black italic tracking-tighter uppercase mb-2 text-foreground group-hover:${product.textAccent} transition-colors`}>
+           <h3 className={`text-3xl font-black italic tracking-tighter uppercase mb-2 text-stone-900 group-hover:${product.textAccent} transition-colors`}>
              {product.name}
            </h3>
            
