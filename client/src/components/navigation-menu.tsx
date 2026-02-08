@@ -34,15 +34,15 @@ export function NavigationMenu() {
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border/40 transition-all duration-300">
+      <nav className="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-md border-b border-white/5 transition-all duration-300">
         <div className="container mx-auto px-6 h-24 flex items-center justify-between">
           <Link href="/">
             <div className="flex flex-col cursor-pointer group">
-              <div className="text-3xl font-sans font-black italic tracking-tighter text-foreground leading-none group-hover:opacity-80 transition-opacity">
+              <div className="text-3xl font-sans font-black italic tracking-tighter text-white leading-none group-hover:text-orange-500 transition-colors">
                 HSNACK
               </div>
-              <div className="h-px bg-primary/20 w-full my-1"></div>
-              <div className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground uppercase">
+              <div className="h-px bg-white/20 w-full my-1 group-hover:bg-orange-500/50 transition-colors"></div>
+              <div className="text-[10px] font-bold tracking-[0.2em] text-neutral-400 uppercase group-hover:text-white transition-colors">
                 BY HARA FOODS & NUTRITION
               </div>
             </div>
@@ -50,14 +50,14 @@ export function NavigationMenu() {
 
           <div className="flex items-center gap-6">
             <Link href="/partnerships">
-              <span className="hidden sm:block bg-primary text-primary-foreground px-6 py-2.5 rounded-sm text-sm font-bold tracking-wide uppercase hover:bg-primary/90 transition-colors shadow-sm cursor-pointer">
+              <span className="hidden sm:block bg-white/10 text-white px-6 py-2.5 rounded-full border border-white/10 text-xs font-bold tracking-widest uppercase hover:bg-white/20 hover:scale-105 transition-all shadow-sm cursor-pointer">
                 Partner With Us
               </span>
             </Link>
             
             <button 
               onClick={() => setIsOpen(true)}
-              className="w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-lg z-50"
+              className="w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center hover:bg-orange-500 hover:scale-110 transition-all shadow-lg shadow-orange-500/20 z-50"
             >
               <Menu className="w-6 h-6" />
             </button>
@@ -72,11 +72,11 @@ export function NavigationMenu() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-xl flex items-center justify-center"
+            className="fixed inset-0 z-[100] bg-neutral-950/95 backdrop-blur-xl flex items-center justify-center"
           >
             <button 
               onClick={() => setIsOpen(false)}
-              className="absolute top-8 right-8 w-12 h-12 bg-muted text-foreground rounded-full flex items-center justify-center hover:bg-foreground hover:text-background hover:rotate-90 transition-all shadow-lg"
+              className="absolute top-8 right-8 w-12 h-12 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-white hover:text-black hover:rotate-90 transition-all shadow-lg"
             >
               <X className="w-6 h-6" />
             </button>
@@ -123,7 +123,7 @@ export function NavigationMenu() {
                       }}
                       className="cursor-pointer"
                     >
-                      <span className={`block text-5xl md:text-7xl font-black italic tracking-tighter transition-colors text-muted-foreground hover:text-foreground hover:scale-105 transform duration-300`}>
+                      <span className={`block text-5xl md:text-7xl font-black italic tracking-tighter transition-colors text-neutral-600 hover:text-white hover:scale-105 transform duration-300`}>
                         {item.label}
                       </span>
                     </a>
@@ -136,13 +136,13 @@ export function NavigationMenu() {
                   transition={{ delay: 0.4 }}
                   className="mt-12 flex gap-4 pt-12"
                 >
-                  <a href="#" className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-foreground hover:text-background transition-all">
+                  <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all">
                     <Instagram className="w-6 h-6" />
                   </a>
-                  <a href="#" className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-foreground hover:text-background transition-all">
+                  <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all">
                     <Linkedin className="w-6 h-6" />
                   </a>
-                  <a href="#" className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-foreground hover:text-background transition-all">
+                  <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all">
                     <Twitter className="w-6 h-6" />
                   </a>
                 </motion.div>
