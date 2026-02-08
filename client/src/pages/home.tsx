@@ -22,14 +22,6 @@ const staggerContainer = {
   }
 };
 
-const heroImages = [
-  "/images/hero-ingredients.png",
-  "/images/hero-1.png",
-  "/images/hero-2.png",
-  "/images/hero-3.png",
-  "/images/hero-4.png"
-];
-
 const POP_SOUND = "https://www.orangefreesounds.com/wp-content/uploads/2014/09/Pop-sound-effect.mp3";
 
 const SWISH_SOUND = "https://www.orangefreesounds.com/wp-content/uploads/2016/12/Swish-sound-effect.mp3";
@@ -267,7 +259,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-stone-950 text-white overflow-x-hidden selection:bg-primary/20">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/20 font-sans">
       
       {/* Nutrition Modal */}
       <AnimatePresence>
@@ -278,51 +270,51 @@ export default function Home() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedNutrition(null)}
-              className="fixed inset-0 bg-black/60 z-[80] backdrop-blur-sm"
+              className="fixed inset-0 bg-black/80 z-[80] backdrop-blur-md"
             />
             <motion.div 
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="fixed inset-0 m-auto w-full max-w-sm h-fit bg-stone-900 z-[90] p-8 shadow-2xl rounded-sm border border-white/10"
+              className="fixed inset-0 m-auto w-full max-w-sm h-fit bg-card z-[90] p-8 shadow-2xl rounded-xl border border-white/10"
             >
               <div className="flex justify-between items-start mb-6">
                 <div>
-                  <h3 className="text-xl font-bold text-white font-serif">{selectedNutrition.name}</h3>
-                  <p className="text-xs text-stone-400 tracking-widest uppercase mt-1">Nutrition Facts</p>
+                  <h3 className="text-2xl font-bold text-foreground font-serif">{selectedNutrition.name}</h3>
+                  <p className="text-xs text-muted-foreground tracking-widest uppercase mt-1">Nutrition Facts</p>
                 </div>
-                <button onClick={() => setSelectedNutrition(null)} className="p-1 hover:bg-white/10 rounded-full transition-colors">
-                  <X className="w-5 h-5 text-stone-400" />
+                <button onClick={() => setSelectedNutrition(null)} className="p-2 hover:bg-white/5 rounded-full transition-colors">
+                  <X className="w-5 h-5 text-muted-foreground" />
                 </button>
               </div>
               
               <div className="space-y-4">
-                <div className="flex justify-between items-center py-3 border-b border-white/10">
-                  <span className="font-bold text-white">Calories</span>
-                  <span className="font-mono text-primary">{selectedNutrition.nutrition.calories}</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/5">
+                  <span className="font-bold text-foreground">Calories</span>
+                  <span className="font-mono text-primary font-bold">{selectedNutrition.nutrition.calories}</span>
                 </div>
-                <div className="flex justify-between items-center py-3 border-b border-white/10">
-                  <span className="text-stone-400">Protein</span>
-                  <span className="font-mono text-white">{selectedNutrition.nutrition.protein}</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/5">
+                  <span className="text-muted-foreground">Protein</span>
+                  <span className="font-mono text-foreground">{selectedNutrition.nutrition.protein}</span>
                 </div>
-                <div className="flex justify-between items-center py-3 border-b border-white/10">
-                  <span className="text-stone-400">Total Fat</span>
-                  <span className="font-mono text-white">{selectedNutrition.nutrition.fat}</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/5">
+                  <span className="text-muted-foreground">Total Fat</span>
+                  <span className="font-mono text-foreground">{selectedNutrition.nutrition.fat}</span>
                 </div>
-                <div className="flex justify-between items-center py-3 border-b border-white/10">
-                  <span className="text-stone-400">Carbohydrates</span>
-                  <span className="font-mono text-white">{selectedNutrition.nutrition.carbs}</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/5">
+                  <span className="text-muted-foreground">Carbohydrates</span>
+                  <span className="font-mono text-foreground">{selectedNutrition.nutrition.carbs}</span>
                 </div>
-                <div className="flex justify-between items-center py-3 border-b border-white/10">
-                  <span className="text-stone-400">Dietary Fiber</span>
-                  <span className="font-mono text-white">{selectedNutrition.nutrition.fiber}</span>
+                <div className="flex justify-between items-center py-3 border-b border-white/5">
+                  <span className="text-muted-foreground">Dietary Fiber</span>
+                  <span className="font-mono text-foreground">{selectedNutrition.nutrition.fiber}</span>
                 </div>
               </div>
               
               <div className="mt-8">
                 <button 
                   onClick={() => setSelectedNutrition(null)}
-                  className="w-full bg-primary text-primary-foreground py-3 text-xs font-bold tracking-widest uppercase hover:bg-primary/90 transition-colors"
+                  className="w-full bg-primary text-primary-foreground py-4 text-xs font-black tracking-widest uppercase hover:bg-primary/90 transition-all rounded-lg"
                 >
                   Close
                 </button>
@@ -339,13 +331,13 @@ export default function Home() {
       <section className="relative h-screen flex items-center overflow-hidden">
         {/* Video Background */}
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-black/40 z-10" />
+          <div className="absolute inset-0 bg-black/50 z-10" />
           <video 
             autoPlay 
             loop 
             muted 
             playsInline
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover opacity-80"
           >
             <source src={heroVideo} type="video/mp4" />
           </video>
@@ -366,26 +358,26 @@ export default function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-6"
+                className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/5 backdrop-blur-xl border border-white/10 mb-8 hover:bg-white/10 transition-colors cursor-default"
               >
                 <span className={`w-2 h-2 rounded-full animate-pulse ${heroSlides[currentSlide].bgColor}`} />
-                <span className="text-xs font-bold tracking-widest uppercase">New Flavors</span>
+                <span className="text-xs font-bold tracking-widest uppercase text-white/90">New Flavors</span>
               </motion.div>
               
-              <h1 className="text-6xl md:text-8xl font-black italic tracking-tighter mb-6 leading-[0.9] drop-shadow-2xl uppercase">
+              <h1 className="text-6xl md:text-8xl lg:text-9xl font-black italic tracking-tighter mb-8 leading-[0.85] drop-shadow-2xl uppercase">
                 {heroSlides[currentSlide].title} <br/>
                 <span className={heroSlides[currentSlide].color}>{heroSlides[currentSlide].subtitle}</span> <br/>
                 {heroSlides[currentSlide].suffix}
               </h1>
               
-              <p className="text-lg md:text-xl text-white/80 font-medium mb-8 max-w-xl leading-relaxed drop-shadow-md">
+              <p className="text-lg md:text-xl text-white/80 font-medium mb-10 max-w-xl leading-relaxed drop-shadow-lg text-balance">
                 {heroSlides[currentSlide].description}
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <button 
                   onClick={() => setSelectedNutrition({name: makhanaProducts[currentSlide].name, nutrition: makhanaProducts[currentSlide].nutrition})}
-                  className={`px-8 py-4 ${heroSlides[currentSlide].bgColor} text-white font-black text-sm tracking-widest uppercase hover:brightness-110 transition-all shadow-lg ${heroSlides[currentSlide].shadowColor} rounded-full`}
+                  className={`px-10 py-5 ${heroSlides[currentSlide].bgColor} text-white font-black text-sm tracking-widest uppercase hover:brightness-110 hover:scale-105 transition-all shadow-xl ${heroSlides[currentSlide].shadowColor} rounded-full`}
                 >
                   Discover Flavor
                 </button>
@@ -422,7 +414,7 @@ export default function Home() {
                     delay: 0.5
                   }
                 }}
-                className="w-full max-w-2xl object-contain drop-shadow-2xl relative z-10"
+                className="w-full max-w-2xl object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-10"
               >
                 <img 
                   src={heroSlides[currentSlide].image} 
@@ -434,12 +426,12 @@ export default function Home() {
                 <motion.div 
                   animate={{ y: [0, -30, 0], opacity: [0, 1, 0] }}
                   transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
-                  className={`absolute -top-10 -right-10 w-16 h-16 ${heroSlides[currentSlide].accent1} backdrop-blur-md rounded-full`}
+                  className={`absolute -top-10 -right-10 w-24 h-24 ${heroSlides[currentSlide].accent1} blur-3xl rounded-full`}
                 />
                  <motion.div 
                   animate={{ y: [0, 40, 0], opacity: [0, 1, 0] }}
                   transition={{ duration: 4, repeat: Infinity, delay: 1 }}
-                  className={`absolute -bottom-10 -left-10 w-24 h-24 ${heroSlides[currentSlide].accent2} backdrop-blur-md rounded-full`}
+                  className={`absolute -bottom-10 -left-10 w-32 h-32 ${heroSlides[currentSlide].accent2} blur-3xl rounded-full`}
                 />
               </motion.div>
             </AnimatePresence>
@@ -447,16 +439,16 @@ export default function Home() {
         </div>
         
         {/* Slide Indicators */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-30">
+        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-4 z-30">
           {heroSlides.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrentSlide(index)}
-              className={`w-3 h-3 rounded-full transition-all ${
+              className={`transition-all duration-300 ${
                 index === currentSlide 
-                  ? "bg-white scale-125" 
-                  : "bg-white/30 hover:bg-white/50"
-              }`}
+                  ? "w-12 bg-white scale-100" 
+                  : "w-3 bg-white/30 hover:bg-white/50"
+              } h-3 rounded-full`}
             />
           ))}
         </div>
@@ -464,47 +456,60 @@ export default function Home() {
 
 
       {/* The Collection */}
-      <section id="collection" className="py-24 bg-stone-900 overflow-hidden">
-        <div className="container mx-auto px-6 mb-16">
-          <div className="flex flex-col md:flex-row justify-between items-end gap-8">
-            <h2 className="text-4xl md:text-6xl font-sans font-black tracking-tight text-white uppercase italic">
-              The Collection.
-            </h2>
+      <section id="collection" className="py-32 bg-background overflow-hidden relative">
+        {/* Background Gradients */}
+        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-black/20 to-transparent pointer-events-none" />
+        
+        <div className="container mx-auto px-6 mb-20 relative z-10">
+          <div className="flex flex-col md:flex-row justify-between items-end gap-8 border-b border-white/5 pb-8">
+            <div>
+              <h2 className="text-5xl md:text-7xl font-serif font-bold tracking-tight text-foreground mb-2">
+                The Collection
+              </h2>
+              <p className="text-muted-foreground text-lg">Curated flavors for every palate.</p>
+            </div>
+            <Link href="/products">
+              <span className="flex items-center gap-2 text-primary hover:text-white transition-colors cursor-pointer group">
+                <span className="text-sm font-bold tracking-widest uppercase">View All Products</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Link>
           </div>
         </div>
 
-        <div className="relative w-full space-y-8">
+        <div className="relative w-full space-y-12">
           {/* Marquee Row */}
           <div className="flex gap-8 w-max animate-marquee pl-6 py-4">
             {[...makhanaProducts, ...seedProducts, ...makhanaProducts, ...seedProducts].map((product, i) => (
               <motion.div 
                 key={i} 
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -12 }}
+                viewport={{ once: true, margin: "-100px" }}
+                whileHover={{ y: -16, scale: 1.02 }}
                 onClick={() => setSelectedNutrition({name: product.name, nutrition: product.nutrition})}
-                className={`group relative overflow-hidden rounded-2xl border border-white/10 shadow-xl transition-all duration-500 bg-stone-800 min-w-[380px] max-w-[380px] flex-shrink-0 cursor-pointer`}
+                className={`group relative overflow-hidden rounded-3xl border border-white/5 shadow-2xl transition-all duration-500 bg-card min-w-[400px] max-w-[400px] flex-shrink-0 cursor-pointer`}
               >
                 {/* Product Image Area */}
-                <div className={`aspect-[4/5] ${product.bg} bg-opacity-20 relative flex items-center justify-center overflow-hidden p-0`}>
-                  <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-black/0 to-black/20" />
+                <div className={`aspect-[4/5] ${product.bg} bg-opacity-10 relative flex items-center justify-center overflow-hidden p-0 transition-colors duration-500 group-hover:bg-opacity-20`}>
+                  <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent to-black/40" />
                   
                   {/* Branding Badge */}
-                  <div className="absolute top-6 left-0 w-full flex justify-center z-10 opacity-60 group-hover:opacity-100 transition-opacity">
-                      <div className="text-[10px] font-bold tracking-[0.2em] text-foreground/50 uppercase">HSnack Collection</div>
+                  <div className="absolute top-6 left-0 w-full flex justify-center z-10 opacity-40 group-hover:opacity-100 transition-opacity duration-500">
+                      <div className="text-[10px] font-black tracking-[0.3em] text-foreground uppercase px-3 py-1 rounded-full border border-foreground/10 bg-background/50 backdrop-blur-sm">HSnack Collection</div>
                   </div>
 
                   <img 
                     src={product.image} 
                     alt={product.name}
-                    className="w-full h-auto object-contain drop-shadow-2xl transition-transform duration-700 group-hover:scale-110 group-hover:rotate-3 z-10"
+                    className="w-full h-auto object-contain drop-shadow-2xl transition-all duration-700 group-hover:scale-110 group-hover:rotate-6 z-10"
                   />
                 </div>
 
                 {/* Content Area */}
                 <div className="p-8 relative text-center">
-                  <h3 className="text-3xl font-bold font-serif text-white mb-3 group-hover:text-primary transition-colors">{product.name}</h3>
+                  <h3 className="text-3xl font-bold font-serif text-foreground mb-3 group-hover:text-primary transition-colors">{product.name}</h3>
+                  <p className="text-muted-foreground text-sm line-clamp-2 px-4">{product.description}</p>
                 </div>
               </motion.div>
             ))}
@@ -512,44 +517,63 @@ export default function Home() {
         </div>
       </section>
 
-
-
       {/* Footer */}
-      <footer className="bg-stone-950 py-16 border-t border-white/10">
-        <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-4 gap-12">
-            <div className="col-span-1 md:col-span-2">
-              <div className="text-2xl font-serif font-bold tracking-tight text-white mb-6">
-                HARA<span className="text-white/80 font-normal">FOODS</span>
+      <footer className="bg-background py-24 border-t border-white/5 relative">
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="grid md:grid-cols-12 gap-12 lg:gap-24">
+            <div className="md:col-span-5">
+              <div className="text-3xl font-serif font-bold tracking-tight text-white mb-8">
+                HARA<span className="text-white/60 font-normal">FOODS</span>
               </div>
-              <p className="text-stone-400 max-w-xs">
-                HARA Foods & Nutrition Pvt. Ltd.<br/>
-                Building a healthier India, one bite at a time.
+              <p className="text-muted-foreground text-lg leading-relaxed max-w-sm mb-8">
+                Building a healthier India, one bite at a time. We believe in the power of real food, honest ingredients, and sustainable sourcing.
               </p>
+              <div className="flex gap-4">
+                <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-primary transition-all">
+                  <Instagram className="w-5 h-5" />
+                </a>
+                <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-primary transition-all">
+                  <Linkedin className="w-5 h-5" />
+                </a>
+                <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-primary transition-all">
+                  <Twitter className="w-5 h-5" />
+                </a>
+              </div>
             </div>
-            <div>
-              <h4 className="font-bold text-white mb-6">Company</h4>
-              <ul className="space-y-3 text-stone-400">
-                <li><a href="#" className="hover:text-primary">About Us</a></li>
-                <li><a href="#" className="hover:text-primary">Our Story</a></li>
-                <li><a href="#" className="hover:text-primary">Careers</a></li>
-                <li><a href="/contact" className="hover:text-primary">Contact</a></li>
+            
+            <div className="md:col-span-3">
+              <h4 className="font-bold text-white mb-8 tracking-widest uppercase text-xs">Company</h4>
+              <ul className="space-y-4 text-muted-foreground">
+                <li><a href="/about" className="hover:text-primary transition-colors">Our Story</a></li>
+                <li><a href="/why-hsnack" className="hover:text-primary transition-colors">Why HSnack</a></li>
+                <li><a href="/products" className="hover:text-primary transition-colors">Products</a></li>
+                <li><a href="/partnerships" className="hover:text-primary transition-colors">Partner With Us</a></li>
+                <li><a href="/contact" className="hover:text-primary transition-colors">Contact</a></li>
               </ul>
             </div>
-            <div>
-              <h4 className="font-bold text-white mb-6">Connect</h4>
-              <ul className="space-y-3 text-stone-400">
-                <li><a href="#" className="hover:text-primary">Instagram</a></li>
-                <li><a href="#" className="hover:text-primary">LinkedIn</a></li>
-                <li><a href="#" className="hover:text-primary">Twitter</a></li>
-              </ul>
+            
+            <div className="md:col-span-4">
+              <h4 className="font-bold text-white mb-8 tracking-widest uppercase text-xs">Stay Updated</h4>
+              <p className="text-muted-foreground mb-6">Subscribe to our newsletter for new flavor drops and health tips.</p>
+              <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
+                <input 
+                  type="email" 
+                  placeholder="Your email address" 
+                  className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-white/20 w-full focus:outline-none focus:border-primary transition-colors"
+                />
+                <button className="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-bold hover:bg-primary/90 transition-colors">
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+              </form>
             </div>
           </div>
-          <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-stone-500">
+          
+          <div className="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-muted-foreground/60">
             <p>&copy; 2026 HARA Foods & Nutrition Pvt. Ltd. All rights reserved.</p>
-            <div className="flex gap-6">
-              <a href="#" className="hover:text-white">Privacy Policy</a>
-              <a href="#" className="hover:text-white">Terms of Service</a>
+            <div className="flex gap-8">
+              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+              <a href="#" className="hover:text-white transition-colors">Shipping & Returns</a>
             </div>
           </div>
         </div>

@@ -9,39 +9,39 @@
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
 
-  /* Earthy, Natural Palette */
-  /* Backgrounds: Off-whites and Creams */
-  --color-background: hsl(38 30% 95%); /* Warmer, deeper cream/stone */
-  --color-foreground: hsl(140 10% 20%); /* Deep moss green/charcoal for text */
+  /* Earthy, Natural Palette - Dark Mode Default */
+  /* Backgrounds: Deep Stone/Charcoal */
+  --color-background: hsl(24 5% 6%); /* Stone-950 equivalent */
+  --color-foreground: hsl(0 0% 95%); /* Soft White */
 
   /* Cards & Surfaces */
-  --color-card: hsl(0 0% 100%); /* Pure white for contrast against the stone background */
-  --color-card-foreground: hsl(140 10% 20%);
-  --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(140 10% 20%);
+  --color-card: hsl(24 5% 10%); /* Stone-900 */
+  --color-card-foreground: hsl(0 0% 95%);
+  --color-popover: hsl(24 5% 10%);
+  --color-popover-foreground: hsl(0 0% 95%);
 
-  /* Primary: Deep Forest Green */
-  --color-primary: hsl(145 35% 25%); 
-  --color-primary-foreground: hsl(40 20% 97%);
+  /* Primary: Deep Forest Green (Keeping brand identity) */
+  --color-primary: hsl(145 35% 45%); /* Slightly lighter for dark mode contrast */
+  --color-primary-foreground: hsl(0 0% 100%);
 
-  /* Secondary: Warm Earth/Terracotta */
-  --color-secondary: hsl(35 30% 85%); /* Beige/Sand */
-  --color-secondary-foreground: hsl(145 35% 20%);
+  /* Secondary: Warm Earth */
+  --color-secondary: hsl(35 15% 20%); /* Darker stone/brown */
+  --color-secondary-foreground: hsl(0 0% 90%);
 
-  /* Muted: Soft Sage/Stone */
-  --color-muted: hsl(140 10% 90%);
-  --color-muted-foreground: hsl(140 10% 40%);
+  /* Muted: Soft Stone */
+  --color-muted: hsl(24 5% 15%);
+  --color-muted-foreground: hsl(24 5% 60%);
 
   /* Accent: Golden/Amber */
-  --color-accent: hsl(35 60% 50%);
-  --color-accent-foreground: hsl(40 20% 97%);
+  --color-accent: hsl(35 80% 50%);
+  --color-accent-foreground: hsl(0 0% 100%);
 
   --color-destructive: hsl(0 60% 40%);
   --color-destructive-foreground: hsl(0 0% 98%);
 
-  --color-border: hsl(140 10% 85%);
-  --color-input: hsl(140 10% 85%);
-  --color-ring: hsl(145 35% 25%);
+  --color-border: hsl(24 5% 20%);
+  --color-input: hsl(24 5% 20%);
+  --color-ring: hsl(145 35% 45%);
 
   --color-chart-1: hsl(145 35% 35%);
   --color-chart-2: hsl(35 40% 45%);

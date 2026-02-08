@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "wouter";
-import { X, Instagram, Linkedin, Twitter, Phone, Mail, ArrowRight, Menu } from "lucide-react";
+import { X, Instagram, Linkedin, Twitter, Menu } from "lucide-react";
 import { useState, useEffect } from "react";
 
 export function NavigationMenu() {
@@ -34,15 +34,15 @@ export function NavigationMenu() {
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-50 bg-stone-950/90 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+      <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border/40 transition-all duration-300">
         <div className="container mx-auto px-6 h-24 flex items-center justify-between">
           <Link href="/">
             <div className="flex flex-col cursor-pointer group">
-              <div className="text-3xl font-sans font-black italic tracking-tighter text-white leading-none group-hover:opacity-80 transition-opacity">
+              <div className="text-3xl font-sans font-black italic tracking-tighter text-foreground leading-none group-hover:opacity-80 transition-opacity">
                 HSNACK
               </div>
               <div className="h-px bg-primary/20 w-full my-1"></div>
-              <div className="text-[10px] font-bold tracking-[0.2em] text-stone-400 uppercase">
+              <div className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground uppercase">
                 BY HARA FOODS & NUTRITION
               </div>
             </div>
@@ -72,11 +72,11 @@ export function NavigationMenu() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] bg-stone-950 flex items-center justify-center"
+            className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-xl flex items-center justify-center"
           >
             <button 
               onClick={() => setIsOpen(false)}
-              className="absolute top-8 right-8 w-12 h-12 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-white hover:text-stone-950 hover:rotate-90 transition-all shadow-lg backdrop-blur-sm"
+              className="absolute top-8 right-8 w-12 h-12 bg-muted text-foreground rounded-full flex items-center justify-center hover:bg-foreground hover:text-background hover:rotate-90 transition-all shadow-lg"
             >
               <X className="w-6 h-6" />
             </button>
@@ -123,7 +123,7 @@ export function NavigationMenu() {
                       }}
                       className="cursor-pointer"
                     >
-                      <span className={`block text-5xl md:text-7xl font-black italic tracking-tighter transition-colors text-white/90 hover:text-white hover:scale-105 transform duration-300`}>
+                      <span className={`block text-5xl md:text-7xl font-black italic tracking-tighter transition-colors text-muted-foreground hover:text-foreground hover:scale-105 transform duration-300`}>
                         {item.label}
                       </span>
                     </a>
@@ -136,13 +136,13 @@ export function NavigationMenu() {
                   transition={{ delay: 0.4 }}
                   className="mt-12 flex gap-4 pt-12"
                 >
-                  <a href="#" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-primary transition-all">
+                  <a href="#" className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-foreground hover:text-background transition-all">
                     <Instagram className="w-6 h-6" />
                   </a>
-                  <a href="#" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-primary transition-all">
+                  <a href="#" className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-foreground hover:text-background transition-all">
                     <Linkedin className="w-6 h-6" />
                   </a>
-                  <a href="#" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-primary transition-all">
+                  <a href="#" className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-foreground hover:text-background transition-all">
                     <Twitter className="w-6 h-6" />
                   </a>
                 </motion.div>
