@@ -395,7 +395,7 @@ export default function Home() {
           </AnimatePresence>
 
           {/* Swinging Product */}
-          <div className="flex-1 relative flex items-center justify-center h-full max-h-[80vh]">
+          <div className="flex-1 relative flex items-center justify-center h-full">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentSlide}
@@ -423,16 +423,13 @@ export default function Home() {
                     delay: 0.5
                   }
                 }}
-                className="w-[80%] max-w-2xl object-contain drop-shadow-2xl relative z-10 mix-blend-screen"
-                style={{ maxHeight: "70vh" }}
+                className="w-full max-w-xl object-contain drop-shadow-2xl relative z-10"
               >
                 <img 
                   src={heroSlides[currentSlide].image} 
                   alt={heroSlides[currentSlide].subtitle} 
-                  className="w-full h-full object-contain"
+                  className="w-full h-auto object-contain max-h-[60vh]"
                 />
-                
-                {/* Benefits on Swinging Pack - Simulated Print */}
                 
                 {/* Floating Elements */}
                 <motion.div 
