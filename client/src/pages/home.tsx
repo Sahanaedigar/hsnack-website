@@ -357,20 +357,20 @@ export default function Home() {
           </video>
         </div>
         
-        <div className="container mx-auto px-6 relative z-20 h-full flex flex-col items-center justify-center pt-24 text-center">
+        <div className="container mx-auto px-6 relative z-20 h-full flex flex-col justify-center pt-24">
           {/* Text Content */}
           <AnimatePresence mode="wait">
             <motion.div 
               key={currentSlide}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -30 }}
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 30 }}
               transition={{ duration: 0.5 }}
-              className="max-w-4xl mx-auto"
+              className="max-w-4xl mr-auto text-left"
             >
               <motion.div 
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 }}
                 className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 mb-8 hover:bg-white/20 transition-colors cursor-default"
               >
@@ -384,11 +384,11 @@ export default function Home() {
                 {heroSlides[currentSlide].suffix}
               </h1>
               
-              <p className="text-xl md:text-2xl text-neutral-200 font-medium mb-10 max-w-2xl mx-auto leading-relaxed drop-shadow-lg text-balance">
+              <p className="text-xl md:text-2xl text-neutral-200 font-medium mb-10 max-w-2xl mr-auto leading-relaxed drop-shadow-lg text-balance">
                 {heroSlides[currentSlide].description}
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-6 justify-center">
+              <div className="flex flex-col sm:flex-row gap-6 justify-start">
                 <button 
                   onClick={() => setSelectedNutrition({name: makhanaProducts[currentSlide].name, nutrition: makhanaProducts[currentSlide].nutrition})}
                   className="px-10 py-5 bg-orange-600 text-white font-black text-base tracking-widest uppercase hover:bg-orange-500 hover:scale-105 transition-all shadow-xl shadow-orange-500/30 rounded-full"
