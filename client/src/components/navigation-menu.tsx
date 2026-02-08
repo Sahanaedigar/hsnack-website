@@ -27,7 +27,7 @@ export function NavigationMenu() {
   const menuItems = [
     { label: "Home", href: "/", color: "hover:text-primary" },
     { label: "Products", href: "/products", color: "hover:text-orange-500" },
-    { label: "Why HSNACK", href: "/#why-hsnack", color: "hover:text-primary" },
+    { label: "Why HSNACK", href: "#why-hsnack", color: "hover:text-primary" },
     { label: "About Us", href: "/about", color: "hover:text-emerald-600" },
     { label: "Contact", href: "/#contact", color: "hover:text-blue-500" },
   ];

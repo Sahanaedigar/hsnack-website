@@ -465,7 +465,7 @@ export default function Home() {
 
 
       {/* Bridging the Nutrition Gap */}
-      <section id="why-hsnack" className="py-24 bg-stone-100/50">
+      <section id="why-hsnack" className="py-24 bg-stone-100">
         <div className="container mx-auto px-6 text-center max-w-4xl">
           <h2 className="text-4xl md:text-5xl font-sans font-black tracking-tight text-primary mb-8">
             Bridging the Nutrition Gap.
@@ -477,7 +477,7 @@ export default function Home() {
       </section>
 
       {/* Engineered for Trust */}
-      <section className="py-32 bg-stone-100/80 relative overflow-hidden">
+      <section className="py-32 bg-stone-200 relative overflow-hidden">
         {/* Background Elements */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
