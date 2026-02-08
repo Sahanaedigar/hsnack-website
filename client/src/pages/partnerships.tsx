@@ -55,7 +55,7 @@ export default function Partnerships() {
               </div>
             </div>
             
-            <Link href="/#contact">
+            <Link href="/contact">
               <span className="bg-white text-primary px-10 py-4 rounded-sm text-sm font-bold tracking-widest uppercase hover:bg-secondary transition-colors inline-block cursor-pointer">
                 Partner With Us
               </span>
