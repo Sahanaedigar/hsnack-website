@@ -274,18 +274,9 @@ export default function Home() {
 
   const playSwish = () => {
     const audio = new Audio(SWISH_SOUND);
-    audio.volume = 0.2; // Lower volume for background effect
-    audio.play().catch(e => console.log("Swish audio play failed", e));
+    audio.volume = 0.2;
+    audio.play().catch(() => {});
   };
-
-  useEffect(() => {
-    // Play swish sound periodically during the swing animation
-    const interval = setInterval(() => {
-      playSwish();
-    }, 3000); // Plays every 3 seconds (half of the 6s swing cycle)
-    
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <div className="min-h-screen bg-neutral-950 text-white overflow-x-hidden selection:bg-orange-500/30 font-sans">
