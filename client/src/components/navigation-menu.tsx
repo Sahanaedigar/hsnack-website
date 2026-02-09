@@ -124,7 +124,7 @@ export function NavigationMenu() {
                       }}
                       className="cursor-pointer group/link block py-1"
                     >
-                      <span className={`block text-4xl md:text-5xl font-black tracking-tight transition-all duration-300 ${location === item.href ? "text-orange-brand translate-x-2" : "text-white/25 hover:text-white hover:translate-x-4 group-hover/link:text-white"}`}>
+                      <span className={`block text-3xl md:text-4xl font-serif font-bold italic tracking-wide transition-all duration-400 ${location === item.href ? "text-orange-brand scale-105" : "text-white/20 hover:text-white/80 hover:tracking-wider group-hover/link:text-white/80"}`}>
                         {item.label}
                       </span>
                     </a>
@@ -135,11 +135,11 @@ export function NavigationMenu() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.55, duration: 0.4 }}
-                  className="mt-10 flex gap-4 pt-6 border-t border-white/10"
+                  className="mt-12 flex gap-5 pt-8 border-t border-white/6"
                 >
                   {[Instagram, Linkedin, Twitter].map((Icon, i) => (
-                    <a key={i} href="#" className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:bg-orange-brand hover:border-orange-brand hover:text-white hover:scale-110 active:scale-95 transition-all duration-300">
-                      <Icon className="w-5 h-5" />
+                    <a key={i} href="#" className="w-11 h-11 rounded-full bg-transparent border border-white/15 flex items-center justify-center text-white/30 hover:text-orange-brand hover:border-orange-brand/50 hover:scale-110 active:scale-95 transition-all duration-400">
+                      <Icon className="w-4 h-4" strokeWidth={1.5} />
                     </a>
                   ))}
                 </motion.div>
