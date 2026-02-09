@@ -42,7 +42,7 @@ export function NavigationMenu() {
 
   return (
     <>
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? "bg-[#1a1a1a] shadow-lg shadow-black/20" : "bg-[#1a1a1a]/95 backdrop-blur-sm"}`}>
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? "bg-[#0d1f14] shadow-lg shadow-black/20" : "bg-[#0d1f14]/95 backdrop-blur-sm"}`}>
         <div className="container mx-auto px-6 md:px-8 h-20 flex items-center justify-between">
           <Link href="/">
             <div className="cursor-pointer group select-none">
@@ -80,7 +80,7 @@ export function NavigationMenu() {
             animate={{ opacity: 1, clipPath: "circle(150% at calc(100% - 3rem) 2.5rem)" }}
             exit={{ opacity: 0, clipPath: "circle(0% at calc(100% - 3rem) 2.5rem)" }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[100] bg-[#1a1a1a] flex items-center justify-center"
+            className="fixed inset-0 z-[100] bg-[#0d1f14] flex items-center justify-center"
           >
             <button 
               onClick={() => setIsOpen(false)}
