@@ -41,18 +41,23 @@ export function NavigationMenu() {
 
   return (
     <>
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? "bg-cream-light/95 backdrop-blur-md shadow-sm border-b border-green-brand/10" : "bg-cream-light/80 backdrop-blur-sm"}`}>
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? "bg-[#1a1a1a]/98 backdrop-blur-md shadow-lg" : "bg-[#1a1a1a]/95 backdrop-blur-sm"}`}>
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/">
             <div className="cursor-pointer group">
-              <img src="/images/hsnack-logo.png" alt="HSNACK - Hara Foods & Nutrition" className="h-12 w-auto object-contain group-hover:opacity-90 transition-opacity" />
+              <h1 className="text-2xl font-black italic tracking-tight text-white group-hover:text-orange-brand transition-colors leading-none">
+                HSNACK
+              </h1>
+              <p className="text-[9px] font-bold tracking-[0.2em] text-white/40 uppercase mt-0.5">
+                By Hara Foods & Nutrition
+              </p>
             </div>
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
             {menuItems.map((item) => (
               <Link key={item.label} href={item.href}>
-                <span className={`text-sm font-semibold tracking-wide transition-colors cursor-pointer ${location === item.href ? "text-green-brand" : "text-foreground/70 hover:text-green-brand"}`}>
+                <span className={`text-sm font-semibold tracking-wide transition-colors cursor-pointer ${location === item.href ? "text-orange-brand" : "text-white/70 hover:text-orange-brand"}`}>
                   {item.label}
                 </span>
               </Link>
@@ -61,14 +66,14 @@ export function NavigationMenu() {
 
           <div className="flex items-center gap-4">
             <Link href="/partnerships">
-              <span className="hidden sm:block bg-green-brand text-white px-6 py-2.5 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-green-dark hover:scale-105 transition-all shadow-sm cursor-pointer" data-testid="link-partner">
+              <span className="hidden sm:block bg-white/10 text-white border border-white/20 px-6 py-2.5 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-orange-brand hover:border-orange-brand hover:scale-105 transition-all cursor-pointer" data-testid="link-partner">
                 Partner With Us
               </span>
             </Link>
             
             <button 
               onClick={() => setIsOpen(true)}
-              className="md:hidden w-11 h-11 bg-green-brand text-white rounded-full flex items-center justify-center hover:bg-green-dark transition-all shadow-md z-50"
+              className="md:hidden w-11 h-11 bg-orange-brand text-white rounded-full flex items-center justify-center hover:bg-orange-dark transition-all shadow-md z-50"
               data-testid="button-menu"
             >
               <Menu className="w-5 h-5" />
@@ -84,11 +89,11 @@ export function NavigationMenu() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] bg-cream-light/98 backdrop-blur-xl flex items-center justify-center"
+            className="fixed inset-0 z-[100] bg-[#1a1a1a]/98 backdrop-blur-xl flex items-center justify-center"
           >
             <button 
               onClick={() => setIsOpen(false)}
-              className="absolute top-6 right-6 w-11 h-11 bg-green-brand/10 text-green-brand rounded-full flex items-center justify-center hover:bg-green-brand hover:text-white hover:rotate-90 transition-all"
+              className="absolute top-6 right-6 w-11 h-11 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-orange-brand hover:rotate-90 transition-all"
               data-testid="button-close-menu"
             >
               <X className="w-5 h-5" />
@@ -128,7 +133,7 @@ export function NavigationMenu() {
                       }}
                       className="cursor-pointer"
                     >
-                      <span className="block text-4xl md:text-5xl font-black tracking-tight transition-colors text-foreground/30 hover:text-green-brand transform duration-300">
+                      <span className="block text-4xl md:text-5xl font-black tracking-tight transition-colors text-white/30 hover:text-orange-brand transform duration-300">
                         {item.label}
                       </span>
                     </a>
@@ -141,13 +146,13 @@ export function NavigationMenu() {
                   transition={{ delay: 0.4 }}
                   className="mt-8 flex gap-4 pt-8"
                 >
-                  <a href="#" className="w-11 h-11 rounded-full bg-green-brand/10 flex items-center justify-center text-green-brand hover:bg-green-brand hover:text-white transition-all">
+                  <a href="#" className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:bg-orange-brand hover:text-white transition-all">
                     <Instagram className="w-5 h-5" />
                   </a>
-                  <a href="#" className="w-11 h-11 rounded-full bg-green-brand/10 flex items-center justify-center text-green-brand hover:bg-green-brand hover:text-white transition-all">
+                  <a href="#" className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:bg-orange-brand hover:text-white transition-all">
                     <Linkedin className="w-5 h-5" />
                   </a>
-                  <a href="#" className="w-11 h-11 rounded-full bg-green-brand/10 flex items-center justify-center text-green-brand hover:bg-green-brand hover:text-white transition-all">
+                  <a href="#" className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:bg-orange-brand hover:text-white transition-all">
                     <Twitter className="w-5 h-5" />
                   </a>
                 </motion.div>
