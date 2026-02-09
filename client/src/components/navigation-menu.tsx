@@ -6,13 +6,12 @@ import { useState, useEffect } from "react";
 export function NavigationMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const [location, setLocation] = useLocation();
+  const [scrolled, setScrolled] = useState(false);
 
-  // Close menu when route changes
   useEffect(() => {
     setIsOpen(false);
   }, [location]);
 
-  // Lock body scroll when menu is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -24,36 +23,55 @@ export function NavigationMenu() {
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const menuItems = [
-    { label: "Home", href: "/", color: "hover:text-primary" },
-    { label: "Products", href: "/products", color: "hover:text-orange-500" },
-    { label: "Why HSNACK", href: "/why-hsnack", color: "hover:text-primary" },
-    { label: "About Us", href: "/about", color: "hover:text-emerald-600" },
-    { label: "Contact", href: "/contact", color: "hover:text-blue-500" },
+    { label: "Home", href: "/" },
+    { label: "Products", href: "/products" },
+    { label: "Why HSNACK", href: "/why-hsnack" },
+    { label: "About Us", href: "/about" },
+    { label: "Contact", href: "/contact" },
   ];
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-md border-b border-white/5 transition-all duration-300">
-        <div className="container mx-auto px-6 h-24 flex items-center justify-between">
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? "bg-cream-light/95 backdrop-blur-md shadow-sm border-b border-green-brand/10" : "bg-cream-light/80 backdrop-blur-sm"}`}>
+        <div className="container mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/">
             <div className="cursor-pointer group">
-              <img src="/images/hsnack-logo.png" alt="HSNACK - Hara Foods & Nutrition" className="h-14 w-auto object-contain group-hover:opacity-90 transition-opacity" />
+              <img src="/images/hsnack-logo.png" alt="HSNACK - Hara Foods & Nutrition" className="h-12 w-auto object-contain group-hover:opacity-90 transition-opacity" />
             </div>
           </Link>
 
-          <div className="flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-8">
+            {menuItems.map((item) => (
+              <Link key={item.label} href={item.href}>
+                <span className={`text-sm font-semibold tracking-wide transition-colors cursor-pointer ${location === item.href ? "text-green-brand" : "text-foreground/70 hover:text-green-brand"}`}>
+                  {item.label}
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-4">
             <Link href="/partnerships">
-              <span className="hidden sm:block bg-white/10 text-white px-6 py-2.5 rounded-full border border-white/10 text-xs font-bold tracking-widest uppercase hover:bg-white/20 hover:scale-105 transition-all shadow-sm cursor-pointer">
+              <span className="hidden sm:block bg-green-brand text-white px-6 py-2.5 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-green-dark hover:scale-105 transition-all shadow-sm cursor-pointer" data-testid="link-partner">
                 Partner With Us
               </span>
             </Link>
             
             <button 
               onClick={() => setIsOpen(true)}
-              className="w-12 h-12 bg-orange-600 text-white rounded-full flex items-center justify-center hover:bg-orange-500 hover:scale-110 transition-all shadow-lg shadow-orange-500/20 z-50"
+              className="md:hidden w-11 h-11 bg-green-brand text-white rounded-full flex items-center justify-center hover:bg-green-dark transition-all shadow-md z-50"
+              data-testid="button-menu"
             >
-              <Menu className="w-6 h-6" />
+              <Menu className="w-5 h-5" />
             </button>
           </div>
         </div>
@@ -66,25 +84,25 @@ export function NavigationMenu() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] bg-neutral-950/95 backdrop-blur-xl flex items-center justify-center"
+            className="fixed inset-0 z-[100] bg-cream-light/98 backdrop-blur-xl flex items-center justify-center"
           >
             <button 
               onClick={() => setIsOpen(false)}
-              className="absolute top-8 right-8 w-12 h-12 bg-white/10 text-white rounded-full flex items-center justify-center hover:bg-white hover:text-black hover:rotate-90 transition-all shadow-lg"
+              className="absolute top-6 right-6 w-11 h-11 bg-green-brand/10 text-green-brand rounded-full flex items-center justify-center hover:bg-green-brand hover:text-white hover:rotate-90 transition-all"
+              data-testid="button-close-menu"
             >
-              <X className="w-6 h-6" />
+              <X className="w-5 h-5" />
             </button>
 
             <div className="container mx-auto px-6 flex flex-col items-center justify-center h-full max-h-[80vh] text-center">
-              
-              <div className="flex flex-col justify-center items-center space-y-4 w-full max-w-lg">
+              <div className="flex flex-col justify-center items-center space-y-6 w-full max-w-lg">
                 {menuItems.map((item, index) => (
                   <motion.div
                     key={item.label}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 20 }}
-                    transition={{ delay: index * 0.1 }}
+                    transition={{ delay: index * 0.08 }}
                     className="w-full"
                   >
                     <a 
@@ -92,23 +110,16 @@ export function NavigationMenu() {
                       onClick={(e) => {
                         e.preventDefault();
                         setIsOpen(false);
-                        
                         if (item.href.includes('#')) {
                           const [path, hash] = item.href.split('#');
-                          // If we're on the same path, just scroll
                           if (location === path || (path === "/" && location === "/")) {
                             const element = document.getElementById(hash);
-                            if (element) {
-                              element.scrollIntoView({ behavior: 'smooth' });
-                            }
+                            if (element) element.scrollIntoView({ behavior: 'smooth' });
                           } else {
-                            // If different path, navigate then hash
                             setLocation(path || '/');
                             setTimeout(() => {
                               const element = document.getElementById(hash);
-                              if (element) {
-                                element.scrollIntoView({ behavior: 'smooth' });
-                              }
+                              if (element) element.scrollIntoView({ behavior: 'smooth' });
                             }, 100);
                           }
                         } else {
@@ -117,7 +128,7 @@ export function NavigationMenu() {
                       }}
                       className="cursor-pointer"
                     >
-                      <span className={`block text-5xl md:text-7xl font-black italic tracking-tighter transition-colors text-neutral-600 hover:text-white hover:scale-105 transform duration-300`}>
+                      <span className="block text-4xl md:text-5xl font-black tracking-tight transition-colors text-foreground/30 hover:text-green-brand transform duration-300">
                         {item.label}
                       </span>
                     </a>
@@ -128,16 +139,16 @@ export function NavigationMenu() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.4 }}
-                  className="mt-12 flex gap-4 pt-12"
+                  className="mt-8 flex gap-4 pt-8"
                 >
-                  <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all">
-                    <Instagram className="w-6 h-6" />
+                  <a href="#" className="w-11 h-11 rounded-full bg-green-brand/10 flex items-center justify-center text-green-brand hover:bg-green-brand hover:text-white transition-all">
+                    <Instagram className="w-5 h-5" />
                   </a>
-                  <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all">
-                    <Linkedin className="w-6 h-6" />
+                  <a href="#" className="w-11 h-11 rounded-full bg-green-brand/10 flex items-center justify-center text-green-brand hover:bg-green-brand hover:text-white transition-all">
+                    <Linkedin className="w-5 h-5" />
                   </a>
-                  <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all">
-                    <Twitter className="w-6 h-6" />
+                  <a href="#" className="w-11 h-11 rounded-full bg-green-brand/10 flex items-center justify-center text-green-brand hover:bg-green-brand hover:text-white transition-all">
+                    <Twitter className="w-5 h-5" />
                   </a>
                 </motion.div>
               </div>

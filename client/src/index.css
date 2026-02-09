@@ -9,45 +9,48 @@
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
 
-  /* Earthy, Natural Palette - Dark Mode Default */
-  /* Backgrounds: Deep Stone/Charcoal */
-  --color-background: hsl(24 5% 6%); /* Stone-950 equivalent */
-  --color-foreground: hsl(0 0% 95%); /* Soft White */
+  --color-background: hsl(40 30% 95%);
+  --color-foreground: hsl(30 10% 15%);
 
-  /* Cards & Surfaces */
-  --color-card: hsl(24 5% 10%); /* Stone-900 */
-  --color-card-foreground: hsl(0 0% 95%);
-  --color-popover: hsl(24 5% 10%);
-  --color-popover-foreground: hsl(0 0% 95%);
+  --color-card: hsl(40 25% 92%);
+  --color-card-foreground: hsl(30 10% 15%);
+  --color-popover: hsl(40 30% 97%);
+  --color-popover-foreground: hsl(30 10% 15%);
 
-  /* Primary: Deep Forest Green (Keeping brand identity) */
-  --color-primary: hsl(145 35% 45%); /* Slightly lighter for dark mode contrast */
+  --color-primary: hsl(145 45% 35%);
   --color-primary-foreground: hsl(0 0% 100%);
 
-  /* Secondary: Warm Earth */
-  --color-secondary: hsl(35 15% 20%); /* Darker stone/brown */
-  --color-secondary-foreground: hsl(0 0% 90%);
+  --color-secondary: hsl(35 30% 88%);
+  --color-secondary-foreground: hsl(30 10% 20%);
 
-  /* Muted: Soft Stone */
-  --color-muted: hsl(24 5% 15%);
-  --color-muted-foreground: hsl(24 5% 60%);
+  --color-muted: hsl(40 20% 90%);
+  --color-muted-foreground: hsl(30 10% 45%);
 
-  /* Accent: Golden/Amber */
-  --color-accent: hsl(35 80% 50%);
+  --color-accent: hsl(25 90% 52%);
   --color-accent-foreground: hsl(0 0% 100%);
 
-  --color-destructive: hsl(0 60% 40%);
+  --color-destructive: hsl(0 60% 45%);
   --color-destructive-foreground: hsl(0 0% 98%);
 
-  --color-border: hsl(24 5% 20%);
-  --color-input: hsl(24 5% 20%);
-  --color-ring: hsl(145 35% 45%);
+  --color-border: hsl(35 20% 82%);
+  --color-input: hsl(35 20% 82%);
+  --color-ring: hsl(145 45% 35%);
 
-  --color-chart-1: hsl(145 35% 35%);
-  --color-chart-2: hsl(35 40% 45%);
-  --color-chart-3: hsl(140 20% 55%);
-  --color-chart-4: hsl(40 30% 70%);
-  --color-chart-5: hsl(25 40% 60%);
+  --color-chart-1: hsl(145 45% 35%);
+  --color-chart-2: hsl(25 90% 52%);
+  --color-chart-3: hsl(40 50% 60%);
+  --color-chart-4: hsl(140 30% 50%);
+  --color-chart-5: hsl(30 40% 45%);
+
+  --color-cream: hsl(40 30% 95%);
+  --color-cream-dark: hsl(40 25% 90%);
+  --color-cream-light: hsl(40 35% 97%);
+  --color-green-brand: hsl(145 45% 35%);
+  --color-green-light: hsl(145 30% 92%);
+  --color-green-dark: hsl(145 50% 22%);
+  --color-orange-brand: hsl(25 90% 52%);
+  --color-orange-light: hsl(25 80% 94%);
+  --color-orange-dark: hsl(25 90% 42%);
 
   --font-sans: 'Manrope', sans-serif;
   --font-serif: 'Lora', serif;
