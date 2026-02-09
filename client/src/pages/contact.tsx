@@ -59,7 +59,7 @@ export default function Contact() {
     <div className="min-h-screen bg-cream text-foreground font-sans">
       <NavigationMenu />
       
-      <div className="h-20" />
+      <div className="h-24" />
 
       <section className="py-24 md:py-32 bg-cream">
         <div className="container mx-auto px-6 md:px-8">

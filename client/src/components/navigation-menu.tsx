@@ -43,31 +43,31 @@ export function NavigationMenu() {
   return (
     <>
       <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? "bg-[#0d1f14] shadow-lg shadow-black/20" : "bg-[#0d1f14]/95 backdrop-blur-sm"}`}>
-        <div className="container mx-auto px-6 md:px-8 h-20 flex items-center justify-between">
+        <div className="container mx-auto px-6 md:px-8 h-24 flex items-center justify-between">
           <Link href="/">
             <div className="cursor-pointer group select-none">
-              <h1 className="text-2xl font-black italic tracking-tight text-white group-hover:text-orange-brand transition-colors duration-300 leading-none">
+              <h1 className="text-3xl md:text-4xl font-black italic tracking-tight text-white group-hover:text-orange-brand transition-colors duration-300 leading-none">
                 HSNACK
               </h1>
-              <p className="text-[9px] font-bold tracking-[0.2em] text-white/40 uppercase mt-0.5">
+              <p className="text-[10px] md:text-[11px] font-bold tracking-[0.2em] text-white/40 uppercase mt-1">
                 By Hara Foods & Nutrition
               </p>
             </div>
           </Link>
 
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-6">
             <Link href="/partnerships">
-              <span className="hidden sm:block bg-white/10 text-white border border-white/15 px-7 py-2.5 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-orange-brand hover:border-orange-brand hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer backdrop-blur-sm" data-testid="link-partner">
+              <span className="hidden sm:block bg-white/10 text-white border border-white/15 px-9 py-3 rounded-full text-sm font-bold tracking-widest uppercase hover:bg-orange-brand hover:border-orange-brand hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer backdrop-blur-sm" data-testid="link-partner">
                 Partner With Us
               </span>
             </Link>
             
             <button 
               onClick={() => setIsOpen(true)}
-              className="w-11 h-11 bg-orange-brand text-white rounded-full flex items-center justify-center hover:bg-orange-dark hover:scale-110 active:scale-95 transition-all duration-300 shadow-lg shadow-orange-brand/30 z-50"
+              className="w-13 h-13 bg-orange-brand text-white rounded-full flex items-center justify-center hover:bg-orange-dark hover:scale-110 active:scale-95 transition-all duration-300 shadow-lg shadow-orange-brand/30 z-50"
               data-testid="button-menu"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-6 h-6" />
             </button>
           </div>
         </div>

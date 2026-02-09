@@ -25,7 +25,7 @@ export default function WhyHsnack() {
     <div className="min-h-screen bg-cream font-sans text-foreground">
       <NavigationMenu />
       
-      <div className="h-20" />
+      <div className="h-24" />
 
       <section className="py-28 md:py-36">
         <div className="container mx-auto px-6 md:px-8 text-center max-w-4xl">

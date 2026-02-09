@@ -32,7 +32,7 @@ export default function Partnerships() {
     <div className="min-h-screen bg-cream font-sans">
       <NavigationMenu />
       
-      <div className="h-20" />
+      <div className="h-24" />
 
       <section className="min-h-[calc(100vh-5rem)] flex items-center py-24 md:py-32 bg-green-dark text-white relative overflow-hidden">
         <div className="container mx-auto px-6 md:px-8 relative z-10">
