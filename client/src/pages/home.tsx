@@ -386,9 +386,9 @@ export default function Home() {
         <div className="container mx-auto px-6 md:px-8 relative z-10">
           <div className="grid md:grid-cols-12 gap-12 lg:gap-16 mb-16">
             <div className="md:col-span-4">
-              <h2 className="text-2xl tracking-tight leading-none mb-6 font-sans">
-                <span className="font-light text-white/40">HARA</span><span className="font-bold text-white">FOODS</span>
-              </h2>
+              <div className="text-3xl font-serif font-bold tracking-tight text-white mb-8">
+                HARA<span className="text-white/40 font-normal">FOODS</span>
+              </div>
               <p className="text-white/40 text-sm leading-relaxed max-w-xs mb-8">
                 Building a healthier India, one bite at a time. We believe in the power of real food, honest ingredients, and sustainable sourcing.
               </p>
