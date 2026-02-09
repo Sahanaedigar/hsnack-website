@@ -36,12 +36,13 @@ export function NavigationMenu() {
     { label: "Products", href: "/products" },
     { label: "Why HSNACK", href: "/why-hsnack" },
     { label: "About Us", href: "/about" },
+    { label: "Partnerships", href: "/partnerships" },
     { label: "Contact", href: "/contact" },
   ];
 
   return (
     <>
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? "bg-[#1a1a1a]/98 backdrop-blur-md shadow-lg" : "bg-[#1a1a1a]/95 backdrop-blur-sm"}`}>
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? "bg-green-dark/98 backdrop-blur-md shadow-lg" : "bg-green-dark/95 backdrop-blur-sm"}`}>
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/">
             <div className="cursor-pointer group">
@@ -54,16 +55,6 @@ export function NavigationMenu() {
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
-            {menuItems.map((item) => (
-              <Link key={item.label} href={item.href}>
-                <span className={`text-sm font-semibold tracking-wide transition-colors cursor-pointer ${location === item.href ? "text-orange-brand" : "text-white/70 hover:text-orange-brand"}`}>
-                  {item.label}
-                </span>
-              </Link>
-            ))}
-          </div>
-
           <div className="flex items-center gap-4">
             <Link href="/partnerships">
               <span className="hidden sm:block bg-white/10 text-white border border-white/20 px-6 py-2.5 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-orange-brand hover:border-orange-brand hover:scale-105 transition-all cursor-pointer" data-testid="link-partner">
@@ -73,7 +64,7 @@ export function NavigationMenu() {
             
             <button 
               onClick={() => setIsOpen(true)}
-              className="md:hidden w-11 h-11 bg-orange-brand text-white rounded-full flex items-center justify-center hover:bg-orange-dark transition-all shadow-md z-50"
+              className="w-11 h-11 bg-orange-brand text-white rounded-full flex items-center justify-center hover:bg-orange-dark transition-all shadow-md z-50"
               data-testid="button-menu"
             >
               <Menu className="w-5 h-5" />
@@ -89,7 +80,7 @@ export function NavigationMenu() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] bg-[#1a1a1a]/98 backdrop-blur-xl flex items-center justify-center"
+            className="fixed inset-0 z-[100] bg-green-dark/98 backdrop-blur-xl flex items-center justify-center"
           >
             <button 
               onClick={() => setIsOpen(false)}
@@ -133,7 +124,7 @@ export function NavigationMenu() {
                       }}
                       className="cursor-pointer"
                     >
-                      <span className="block text-4xl md:text-5xl font-black tracking-tight transition-colors text-white/30 hover:text-orange-brand transform duration-300">
+                      <span className={`block text-4xl md:text-5xl font-black tracking-tight transition-colors transform duration-300 ${location === item.href ? "text-orange-brand" : "text-white/30 hover:text-orange-brand"}`}>
                         {item.label}
                       </span>
                     </a>
@@ -143,7 +134,7 @@ export function NavigationMenu() {
                 <motion.div 
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 0.4 }}
+                  transition={{ delay: 0.5 }}
                   className="mt-8 flex gap-4 pt-8"
                 >
                   <a href="#" className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-white/70 hover:bg-orange-brand hover:text-white transition-all">
