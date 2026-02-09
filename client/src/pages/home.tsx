@@ -174,9 +174,8 @@ export default function Home() {
 
       <section className="relative h-screen flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-orange-900/50 z-10" />
-          <div className="absolute inset-0 bg-gradient-to-t from-orange-950/80 via-orange-900/20 to-transparent z-10" />
-          <video autoPlay loop muted playsInline className="w-full h-full object-cover opacity-70">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 z-10" />
+          <video autoPlay loop muted playsInline className="w-full h-full object-cover">
             <source src={heroVideo} type="video/mp4" />
           </video>
         </div>
