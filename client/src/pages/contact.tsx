@@ -2,6 +2,7 @@ import { NavigationMenu } from "@/components/navigation-menu";
 import { Mail, Phone, MapPin, Instagram, Linkedin, Twitter } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function Contact() {
   const { toast } = useToast();
@@ -12,25 +13,33 @@ export default function Contact() {
     message: ""
   });
 
-  // Scroll to top on mount
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleContactSubmit = (e: React.FormEvent) => {
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const res = await apiRequest("POST", "/api/contact", contactForm);
+      const data = await res.json();
       setContactForm({ name: "", email: "", message: "" });
       toast({
         title: "Message Sent",
-        description: "Thank you for reaching out. We'll get back to you shortly.",
+        description: data.message,
         duration: 5000,
       });
-    }, 1500);
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+        duration: 5000,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

@@ -4,6 +4,7 @@ import { ArrowRight, X, Instagram, Linkedin, Twitter, Mail } from "lucide-react"
 import { Link } from "wouter";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 import heroVideo from "../assets/videos/hero-bg.mp4";
 
 const FadeInWhenVisible = ({ children, delay = 0 }: { children: React.ReactNode, delay?: number }) => {
@@ -223,31 +224,46 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
-  const handleContactSubmit = (e: React.FormEvent) => {
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const res = await apiRequest("POST", "/api/contact", contactForm);
+      const data = await res.json();
       setContactForm({ name: "", email: "", message: "" });
       toast({
         title: "Enquiry Sent",
-        description: "We have received your message and will get back to you via email shortly.",
+        description: data.message,
       });
-      
-      // Open mail client
-      window.location.href = `mailto:rvijayar5996@gmail.com?subject=Enquiry from ${contactForm.name}&body=${encodeURIComponent(contactForm.message + "\n\nFrom: " + contactForm.email)}`;
-    }, 1500);
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Subscribed!",
-      description: "You're now on the list for new flavor drops.",
-    });
-    setEmail("");
+    try {
+      const res = await apiRequest("POST", "/api/newsletter", { email });
+      const data = await res.json();
+      toast({
+        title: "Subscribed!",
+        description: data.message,
+      });
+      setEmail("");
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+    }
   }
 
   const playPop = () => {
