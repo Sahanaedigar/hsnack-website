@@ -46,7 +46,7 @@ export function NavigationMenu() {
         <div className="container mx-auto px-6 md:px-8 h-24 flex items-center justify-between">
           <Link href="/">
             <div className="cursor-pointer group select-none">
-              <h1 className="text-3xl md:text-4xl font-black italic tracking-tight text-white group-hover:text-orange-brand transition-colors duration-300 leading-none">
+              <h1 className="text-3xl font-sans font-black italic tracking-tighter text-white group-hover:text-orange-brand transition-colors duration-300 leading-none">
                 HSNACK
               </h1>
               <p className="text-[10px] md:text-[11px] font-bold tracking-[0.2em] text-white/40 uppercase mt-1">
