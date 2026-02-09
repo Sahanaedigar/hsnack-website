@@ -539,9 +539,7 @@ export default function Home() {
         <div className="container mx-auto px-6 relative z-10">
           <div className="grid md:grid-cols-12 gap-12 lg:gap-24 mb-20">
             <div className="md:col-span-5">
-              <div className="text-3xl font-serif font-bold tracking-tight text-white mb-8">
-                HARA<span className="text-white/40 font-normal">FOODS</span>
-              </div>
+              <img src="/images/hsnack-logo.png" alt="HSNACK - Hara Foods & Nutrition" className="h-14 w-auto object-contain mb-8" />
               <p className="text-neutral-400 text-lg leading-relaxed max-w-sm mb-8">
                 Building a healthier India, one bite at a time. We believe in the power of real food, honest ingredients, and sustainable sourcing.
               </p>

@@ -37,14 +37,8 @@ export function NavigationMenu() {
       <nav className="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-md border-b border-white/5 transition-all duration-300">
         <div className="container mx-auto px-6 h-24 flex items-center justify-between">
           <Link href="/">
-            <div className="flex flex-col cursor-pointer group">
-              <div className="text-3xl font-sans font-black italic tracking-tighter text-white leading-none group-hover:text-orange-500 transition-colors">
-                HSNACK
-              </div>
-              <div className="h-px bg-white/20 w-full my-1 group-hover:bg-orange-500/50 transition-colors"></div>
-              <div className="text-[10px] font-bold tracking-[0.2em] text-neutral-400 uppercase group-hover:text-white transition-colors">
-                BY HARA FOODS & NUTRITION
-              </div>
+            <div className="cursor-pointer group">
+              <img src="/images/hsnack-logo.png" alt="HSNACK - Hara Foods & Nutrition" className="h-14 w-auto object-contain group-hover:opacity-90 transition-opacity" />
             </div>
           </Link>
 

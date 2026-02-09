@@ -164,9 +164,7 @@ export default function Contact() {
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-4 gap-12">
             <div className="col-span-1 md:col-span-2">
-              <div className="text-2xl font-serif font-bold tracking-tight text-white mb-6">
-                HARA<span className="text-white/80 font-normal">FOODS</span>
-              </div>
+              <img src="/images/hsnack-logo.png" alt="HSNACK - Hara Foods & Nutrition" className="h-12 w-auto object-contain mb-6" />
               <p className="text-stone-400 max-w-xs">
                 HARA Foods & Nutrition Pvt. Ltd.<br/>
                 Building a healthier India, one bite at a time.
