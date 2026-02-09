@@ -170,6 +170,13 @@ export default function WhyHsnack() {
           </FadeIn>
         </div>
       </section>
+
+      <footer className="bg-green-dark pt-14 pb-8 relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-green-brand via-orange-brand to-green-brand" />
+        <div className="container mx-auto px-6 md:px-8 text-center text-white/25 text-sm">
+          <p>&copy; {new Date().getFullYear()} Hara Foods & Nutrition. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }
