@@ -124,7 +124,7 @@ export function NavigationMenu() {
                       }}
                       className="cursor-pointer group/link block py-1"
                     >
-                      <span className={`block text-3xl md:text-4xl font-serif font-bold italic tracking-wide transition-all duration-400 ${location === item.href ? "text-orange-brand scale-105" : "text-white/20 hover:text-white/80 hover:tracking-wider group-hover/link:text-white/80"}`}>
+                      <span className={`block text-4xl md:text-6xl font-serif font-bold italic tracking-wide transition-all duration-400 ${location === item.href ? "text-orange-brand scale-105" : "text-white/20 hover:text-white/80 hover:tracking-wider group-hover/link:text-white/80"}`}>
                         {item.label}
                       </span>
                     </a>
