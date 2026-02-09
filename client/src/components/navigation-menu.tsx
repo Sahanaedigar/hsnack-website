@@ -42,13 +42,16 @@ export function NavigationMenu() {
 
   return (
     <>
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? "bg-green-dark shadow-lg shadow-green-dark/20" : "bg-green-dark/95 backdrop-blur-sm"}`}>
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? "bg-[#1a1a1a] shadow-lg shadow-black/20" : "bg-[#1a1a1a]/95 backdrop-blur-sm"}`}>
         <div className="container mx-auto px-6 md:px-8 h-20 flex items-center justify-between">
           <Link href="/">
             <div className="cursor-pointer group select-none">
-              <div className="text-2xl font-serif font-bold tracking-tight text-white transition-colors duration-300 leading-none">
-                HARA<span className="text-white/40 font-normal group-hover:text-orange-brand transition-colors duration-300">FOODS</span>
-              </div>
+              <h1 className="text-2xl font-black italic tracking-tight text-white group-hover:text-orange-brand transition-colors duration-300 leading-none">
+                HSNACK
+              </h1>
+              <p className="text-[9px] font-bold tracking-[0.2em] text-white/40 uppercase mt-0.5">
+                By Hara Foods & Nutrition
+              </p>
             </div>
           </Link>
 
@@ -77,7 +80,7 @@ export function NavigationMenu() {
             animate={{ opacity: 1, clipPath: "circle(150% at calc(100% - 3rem) 2.5rem)" }}
             exit={{ opacity: 0, clipPath: "circle(0% at calc(100% - 3rem) 2.5rem)" }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[100] bg-green-dark flex items-center justify-center"
+            className="fixed inset-0 z-[100] bg-[#1a1a1a] flex items-center justify-center"
           >
             <button 
               onClick={() => setIsOpen(false)}
