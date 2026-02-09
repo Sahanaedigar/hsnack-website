@@ -2,7 +2,18 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { NavigationMenu } from "@/components/navigation-menu";
 import { ArrowRight, X } from "lucide-react";
-import { Link } from "wouter";
+
+const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode, delay?: number, className?: string }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 25 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-60px" }}
+    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
 
 const makhanaProducts = [
   {
@@ -21,7 +32,7 @@ const makhanaProducts = [
     name: "Tangy Tomato",
     category: "Makhana",
     description: "Sun-ripened tomatoes blended with a secret mix of aromatic spices.",
-    longDescription: "Nostalgia in every bite. Sun-ripened tomatoes blended with a secret mix of aromatic spices. Sweet, savory, and impossibly tangy \u2013 a timeless classic reinvented.",
+    longDescription: "Nostalgia in every bite. Sun-ripened tomatoes blended with a secret mix of aromatic spices. Sweet, savory, and impossibly tangy — a timeless classic reinvented.",
     image: "/images/hsnack-packet-tomato.png",
     bg: "bg-red-50",
     accent: "bg-red-500",
@@ -54,7 +65,6 @@ const seedProducts = [
 ];
 
 export default function Products() {
-  const [hoveredIndex, setHoveredIndex] = useState<string | null>(null);
   const [selectedNutrition, setSelectedNutrition] = useState<{name: string, nutrition: any} | null>(null);
 
   useEffect(() => {
@@ -93,14 +103,14 @@ export default function Products() {
 
   const ProductCard = ({ product, index, section }: { product: any, index: number, section: string }) => {
     const uniqueId = `${section}-${index}`;
-    const [clickedIndex, setClickedIndex] = useState<string | null>(null);
+    const [isExpanded, setIsExpanded] = useState(false);
 
     if (product.isPlaceholder) {
       return (
-        <div className="min-w-[300px] w-[300px] md:w-[350px] h-[550px] rounded-3xl border-4 border-dashed border-green-brand/20 flex items-center justify-center bg-cream-dark mx-4">
+        <div className="min-w-[300px] w-[300px] md:w-[340px] h-[520px] rounded-3xl border-2 border-dashed border-green-brand/15 flex items-center justify-center bg-cream-dark/50 mx-4">
           <div className="text-center p-8">
-            <h3 className="text-4xl font-black italic text-muted-foreground uppercase mb-4">More <br/>Flavors</h3>
-            <p className="text-muted-foreground font-bold tracking-widest uppercase text-sm">Coming Soon</p>
+            <h3 className="text-3xl font-black italic text-muted-foreground/50 uppercase mb-3">More <br/>Flavors</h3>
+            <p className="text-muted-foreground/40 font-bold tracking-widest uppercase text-xs">Coming Soon</p>
           </div>
         </div>
       );
@@ -108,75 +118,76 @@ export default function Products() {
 
     return (
       <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: index * 0.05, duration: 0.4 }}
-        onClick={() => setClickedIndex(clickedIndex === uniqueId ? null : uniqueId)}
-        className={`relative min-w-[300px] w-[300px] md:w-[350px] h-[550px] rounded-3xl overflow-hidden flex flex-col transition-all duration-500 ${product.bg} group cursor-pointer shadow-lg hover:shadow-xl`}
+        whileHover={{ y: -10, transition: { type: "spring", stiffness: 300, damping: 20 } }}
+        onClick={() => setIsExpanded(!isExpanded)}
+        className={`relative min-w-[300px] w-[300px] md:w-[340px] h-[520px] rounded-3xl overflow-hidden flex flex-col transition-all duration-500 ${product.bg} group cursor-pointer shadow-md hover:shadow-xl hover:shadow-black/8`}
         data-testid={`card-product-${section}-${index}`}
       >
-        <div className={`absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl opacity-30 translate-x-1/3 -translate-y-1/3 ${product.accent}`}></div>
+        <div className={`absolute top-0 right-0 w-48 h-48 rounded-full blur-3xl opacity-20 translate-x-1/3 -translate-y-1/3 ${product.accent}`} />
         
-        <div className="relative flex-1 flex items-center justify-center p-2 z-10">
-          <motion.img 
+        <div className="relative flex-1 flex items-center justify-center p-4 z-10">
+          <img 
             src={product.image} 
             alt={product.name}
-            animate={{ 
-              y: hoveredIndex === uniqueId ? -20 : 0,
-              scale: hoveredIndex === uniqueId ? 1.1 : 1,
-              rotate: hoveredIndex === uniqueId ? 5 : 0
-            }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            className={`w-full h-auto object-contain drop-shadow-2xl ${product.name === "Super 7 Mix" ? 'w-[90%]' : ''}`}
+            loading="lazy"
+            className="w-full h-auto object-contain drop-shadow-2xl transition-all duration-700 group-hover:scale-110 group-hover:rotate-3"
           />
         </div>
 
-        <div className="relative z-20 p-6 pt-0 mt-auto">
+        <div className="relative z-20 p-6 pt-2 mt-auto">
           <div className="flex items-center gap-2 mb-2">
             <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-white/80 backdrop-blur-sm ${product.textAccent}`}>
               {product.category}
             </span>
           </div>
           
-          <h3 className="text-3xl font-black italic tracking-tighter uppercase mb-2 text-green-dark" data-testid={`text-product-${section}-${index}`}>
+          <h3 className="text-2xl font-black italic tracking-tighter uppercase mb-1 text-green-dark group-hover:text-orange-brand transition-colors duration-300" data-testid={`text-product-${section}-${index}`}>
             {product.name}
           </h3>
+          <p className="text-sm text-muted-foreground/70 line-clamp-1">{product.description}</p>
           
-          <div className="flex items-end justify-center mt-4">
-            <button className={`w-10 h-10 rounded-full flex items-center justify-center ${product.accent} text-white shadow-lg group-hover:scale-110 transition-transform`}>
+          <div className="flex items-center justify-between mt-4">
+            <span className="text-xs font-bold text-muted-foreground/50 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+              Tap to explore
+            </span>
+            <button className={`w-10 h-10 rounded-full flex items-center justify-center ${product.accent} text-white shadow-lg group-hover:scale-110 active:scale-95 transition-all duration-300`}>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
         
         <AnimatePresence>
-          {clickedIndex === uniqueId && (
+          {isExpanded && (
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
               className="absolute inset-0 bg-green-dark/95 backdrop-blur-md flex flex-col items-center justify-center p-8 text-center z-30"
               onClick={(e) => e.stopPropagation()} 
             >
-              <div className="absolute top-4 right-4">
-                <button onClick={(e) => { e.stopPropagation(); setClickedIndex(null); }} className="text-white/50 hover:text-white">
-                  <X className="w-6 h-6" />
-                </button>
-              </div>
-              
-              <h4 className="text-2xl font-black italic text-white mb-2">{product.name}</h4>
-              <p className="text-white/80 text-sm mb-8 leading-relaxed line-clamp-4">{product.longDescription || product.description}</p>
-              
               <button 
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedNutrition({name: product.name, nutrition: product.nutrition});
-                }}
-                className="bg-orange-brand text-white px-8 py-3 rounded-full text-xs font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-lg"
-                data-testid={`button-nutrition-${section}-${index}`}
+                onClick={(e) => { e.stopPropagation(); setIsExpanded(false); }} 
+                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/20 transition-all duration-200"
               >
-                View Nutrition
+                <X className="w-5 h-5" />
               </button>
+              
+              <motion.div initial={{ y: 10 }} animate={{ y: 0 }} transition={{ delay: 0.1 }}>
+                <h4 className="text-2xl font-black italic text-white mb-3">{product.name}</h4>
+                <p className="text-white/70 text-sm mb-8 leading-relaxed max-w-xs mx-auto">{product.longDescription || product.description}</p>
+                
+                <button 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedNutrition({name: product.name, nutrition: product.nutrition});
+                  }}
+                  className="bg-orange-brand text-white px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-orange-dark hover:scale-105 active:scale-95 transition-all duration-300 shadow-lg shadow-orange-brand/30"
+                  data-testid={`button-nutrition-${section}-${index}`}
+                >
+                  View Nutrition
+                </button>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -185,7 +196,7 @@ export default function Products() {
   };
 
   return (
-    <div className="min-h-screen bg-cream font-sans selection:bg-green-brand/20">
+    <div className="min-h-screen bg-cream font-sans">
       <style>{styles}</style>
       <NavigationMenu />
 
@@ -196,26 +207,28 @@ export default function Products() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
               onClick={() => setSelectedNutrition(null)}
-              className="fixed inset-0 bg-black/40 z-[80] backdrop-blur-sm"
+              className="fixed inset-0 bg-black/50 z-[80] backdrop-blur-md"
             />
             <motion.div 
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={{ opacity: 0, scale: 0.9, y: 30 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="fixed inset-0 m-auto w-full max-w-sm h-fit bg-cream-light z-[90] p-8 shadow-2xl rounded-2xl border border-green-brand/20"
+              exit={{ opacity: 0, scale: 0.9, y: 30 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="fixed inset-0 m-auto w-full max-w-sm h-fit bg-cream-light z-[90] p-8 shadow-2xl rounded-3xl border border-green-brand/15"
             >
               <div className="flex justify-between items-start mb-6">
                 <div>
                   <h3 className="text-xl font-bold text-green-dark font-serif">{selectedNutrition.name}</h3>
-                  <p className="text-xs text-muted-foreground tracking-widest uppercase mt-1">Nutrition Facts</p>
+                  <p className="text-xs text-muted-foreground tracking-widest uppercase mt-1">Nutrition Facts (per 30g)</p>
                 </div>
-                <button onClick={() => setSelectedNutrition(null)} className="p-1 hover:bg-green-brand/10 rounded-full transition-colors">
+                <button onClick={() => setSelectedNutrition(null)} className="p-2 hover:bg-green-brand/10 rounded-full transition-all duration-200 hover:rotate-90">
                   <X className="w-5 h-5 text-muted-foreground" />
                 </button>
               </div>
               
-              <div className="space-y-3">
+              <div className="space-y-1">
                 {[
                   { label: "Calories", value: selectedNutrition.nutrition.calories, highlight: true },
                   { label: "Protein", value: selectedNutrition.nutrition.protein },
@@ -223,17 +236,23 @@ export default function Products() {
                   { label: "Carbohydrates", value: selectedNutrition.nutrition.carbs },
                   { label: "Dietary Fiber", value: selectedNutrition.nutrition.fiber },
                 ].map((item, i) => (
-                  <div key={i} className="flex justify-between items-center py-3 border-b border-border">
+                  <motion.div 
+                    key={i}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                    className="flex justify-between items-center py-3.5 border-b border-border/60"
+                  >
                     <span className={item.highlight ? "font-bold text-foreground" : "text-muted-foreground"}>{item.label}</span>
-                    <span className={`font-mono font-bold ${item.highlight ? "text-orange-brand" : "text-foreground"}`}>{item.value}</span>
-                  </div>
+                    <span className={`font-mono font-bold ${item.highlight ? "text-orange-brand text-lg" : "text-foreground"}`}>{item.value}</span>
+                  </motion.div>
                 ))}
               </div>
               
-              <div className="mt-6">
+              <div className="mt-8">
                 <button 
                   onClick={() => setSelectedNutrition(null)}
-                  className="w-full bg-green-brand text-white py-3 text-xs font-bold tracking-widest uppercase hover:bg-green-dark transition-colors rounded-xl"
+                  className="w-full bg-green-brand text-white py-4 text-xs font-bold tracking-widest uppercase hover:bg-green-dark active:scale-[0.98] transition-all duration-200 rounded-2xl shadow-md shadow-green-brand/20"
                 >
                   Close
                 </button>
@@ -243,30 +262,37 @@ export default function Products() {
         )}
       </AnimatePresence>
 
-      <main className="pt-24 pb-24">
-        <section className="py-12 md:py-16">
-          <div className="container mx-auto px-6 mb-12 text-center">
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-5xl md:text-8xl font-black italic tracking-tighter text-green-dark mb-4 uppercase"
-              data-testid="text-products-heading"
-            >
-              Our <span className="text-orange-brand">Products</span>
-            </motion.h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Guilt-free snacking, engineered for taste and health.
-            </p>
+      <main className="pt-24 pb-32">
+        <section className="py-16 md:py-20">
+          <div className="container mx-auto px-6 md:px-8 mb-16 text-center">
+            <FadeIn>
+              <span className="text-xs font-bold tracking-[0.3em] text-orange-brand uppercase mb-4 block">Explore Our Range</span>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <h1 
+                className="text-5xl md:text-7xl lg:text-8xl font-black italic tracking-tighter text-green-dark mb-5 uppercase"
+                data-testid="text-products-heading"
+              >
+                Our <span className="text-orange-brand">Products</span>
+              </h1>
+            </FadeIn>
+            <FadeIn delay={0.2}>
+              <p className="text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
+                Guilt-free snacking, engineered for taste and health. Every pack is a promise of purity.
+              </p>
+            </FadeIn>
           </div>
 
-          <div className="mb-20">
-            <div className="container mx-auto px-6 mb-8">
-              <h2 className="text-3xl font-black italic tracking-tight text-green-dark border-l-4 border-orange-brand pl-4 uppercase">
-                Roasted Makhana
-              </h2>
+          <div className="mb-24">
+            <div className="container mx-auto px-6 md:px-8 mb-10">
+              <FadeIn>
+                <h2 className="text-2xl md:text-3xl font-black italic tracking-tight text-green-dark border-l-4 border-orange-brand pl-5 uppercase">
+                  Roasted Makhana
+                </h2>
+              </FadeIn>
             </div>
-            <div className="w-full overflow-hidden pb-8">
-              <div className="flex px-6 md:px-12 gap-12 min-w-max animate-scroll">
+            <div className="w-full overflow-hidden pb-4">
+              <div className="flex px-6 md:px-12 gap-8 min-w-max animate-scroll">
                 {[...extendedMakhana, ...extendedMakhana].map((product, index) => (
                   <ProductCard key={`${index}-${product.name}`} product={product} index={index} section="makhana" />
                 ))}
@@ -275,13 +301,15 @@ export default function Products() {
           </div>
 
           <div>
-            <div className="container mx-auto px-6 mb-8">
-              <h2 className="text-3xl font-black italic tracking-tight text-green-dark border-l-4 border-green-brand pl-4 uppercase">
-                Super Seeds
-              </h2>
+            <div className="container mx-auto px-6 md:px-8 mb-10">
+              <FadeIn>
+                <h2 className="text-2xl md:text-3xl font-black italic tracking-tight text-green-dark border-l-4 border-green-brand pl-5 uppercase">
+                  Super Seeds
+                </h2>
+              </FadeIn>
             </div>
-            <div className="w-full overflow-hidden pb-8">
-              <div className="flex px-6 md:px-12 gap-12 min-w-max animate-scroll">
+            <div className="w-full overflow-hidden pb-4">
+              <div className="flex px-6 md:px-12 gap-8 min-w-max animate-scroll">
                 {[...extendedSeeds, ...extendedSeeds].map((product, index) => (
                   <ProductCard key={`${index}-${product.name}`} product={product} index={index} section="seeds" />
                 ))}

@@ -1,12 +1,32 @@
 import { NavigationMenu } from "@/components/navigation-menu";
-import { CheckCircle2 } from "lucide-react";
+import { motion } from "framer-motion";
+import { CheckCircle2, Building2, Dumbbell, GraduationCap, Store } from "lucide-react";
 import { Link } from "wouter";
 import { useEffect } from "react";
+
+const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode, delay?: number, className?: string }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 25 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-60px" }}
+    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
 
 export default function Partnerships() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const partnerTypes = [
+    { label: "Corporate Gifting", icon: Building2, desc: "Premium snack hampers for your team" },
+    { label: "Gyms & Cafes", icon: Dumbbell, desc: "Healthy options for health-conscious spaces" },
+    { label: "Institutional Supply", icon: GraduationCap, desc: "Bulk supply for schools and hospitals" },
+    { label: "Retail Partnerships", icon: Store, desc: "Stock HSnack in your store" }
+  ];
 
   return (
     <div className="min-h-screen bg-cream font-sans">
@@ -14,37 +34,50 @@ export default function Partnerships() {
       
       <div className="h-20" />
 
-      <section className="min-h-[calc(100vh-5rem)] flex items-center py-20 bg-green-dark text-white relative overflow-hidden">
-        <div className="container mx-auto px-6 relative z-10">
+      <section className="min-h-[calc(100vh-5rem)] flex items-center py-24 md:py-32 bg-green-dark text-white relative overflow-hidden">
+        <div className="container mx-auto px-6 md:px-8 relative z-10">
           <div className="max-w-4xl">
-            <h2 className="text-5xl md:text-7xl font-sans font-black italic tracking-tight mb-8 leading-[0.9]" data-testid="text-partnerships-heading">
-              PARTNERSHIPS & <br/>BULK ORDERS.
-            </h2>
-            <p className="text-xl text-white/70 mb-12 max-w-2xl leading-relaxed">
-              Join the HSnack network. We serve corporate pantries, gyms, institutions, and retail partners across India with custom healthy snacking solutions.
-            </p>
+            <FadeIn>
+              <span className="text-xs font-bold tracking-[0.3em] text-orange-300/80 uppercase mb-6 block">Grow With Us</span>
+              <h2 className="text-5xl md:text-7xl font-sans font-black italic tracking-tight mb-8 leading-[0.9]" data-testid="text-partnerships-heading">
+                PARTNERSHIPS & <br/>BULK ORDERS.
+              </h2>
+              <p className="text-lg md:text-xl text-white/60 mb-16 max-w-2xl leading-relaxed">
+                Join the HSnack network. We serve corporate pantries, gyms, institutions, and retail partners across India with custom healthy snacking solutions.
+              </p>
+            </FadeIn>
             
-            <div className="grid md:grid-cols-2 gap-8 mb-16">
-              {["Corporate Gifting", "Gyms & Cafes", "Institutional Supply", "Retail Partnerships"].map((item, i) => (
-                <div key={i} className="flex items-center gap-4">
-                  <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center">
-                    <CheckCircle2 className="w-5 h-5 text-orange-300" />
-                  </div>
-                  <span className="font-bold tracking-widest text-sm uppercase">{item}</span>
-                </div>
+            <div className="grid sm:grid-cols-2 gap-6 mb-16">
+              {partnerTypes.map((item, i) => (
+                <FadeIn key={i} delay={i * 0.08}>
+                  <motion.div 
+                    whileHover={{ x: 4, transition: { type: "spring", stiffness: 300, damping: 20 } }}
+                    className="flex items-center gap-5 p-5 rounded-2xl bg-white/5 border border-white/8 hover:border-orange-300/20 transition-all duration-300 group"
+                  >
+                    <div className="w-12 h-12 rounded-2xl bg-orange-brand/15 flex items-center justify-center text-orange-300 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      <item.icon className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <span className="font-bold text-white text-sm">{item.label}</span>
+                      <p className="text-white/40 text-xs mt-0.5">{item.desc}</p>
+                    </div>
+                  </motion.div>
+                </FadeIn>
               ))}
             </div>
             
-            <Link href="/contact">
-              <span className="bg-orange-brand text-white px-10 py-4 rounded-full text-sm font-bold tracking-widest uppercase hover:bg-orange-dark hover:scale-105 transition-all inline-block cursor-pointer shadow-lg" data-testid="link-partner-contact">
-                Partner With Us
-              </span>
-            </Link>
+            <FadeIn delay={0.3}>
+              <Link href="/contact">
+                <span className="bg-orange-brand text-white px-12 py-5 rounded-full text-sm font-bold tracking-widest uppercase hover:bg-orange-dark hover:scale-105 active:scale-95 transition-all duration-300 inline-block cursor-pointer shadow-xl shadow-orange-brand/25" data-testid="link-partner-contact">
+                  Partner With Us
+                </span>
+              </Link>
+            </FadeIn>
           </div>
         </div>
         
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-brand/10 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3"></div>
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-emerald-500/10 rounded-full blur-3xl -translate-x-1/3 translate-y-1/3"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-brand/8 rounded-full blur-[200px] translate-x-1/3 -translate-y-1/3 pointer-events-none"></div>
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-emerald-500/8 rounded-full blur-[200px] -translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
       </section>
     </div>
   );
