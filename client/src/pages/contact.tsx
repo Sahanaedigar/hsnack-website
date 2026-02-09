@@ -177,8 +177,8 @@ export default function Contact() {
         <div className="container mx-auto px-6 md:px-8">
           <div className="grid md:grid-cols-4 gap-12 mb-16">
             <div className="col-span-1 md:col-span-2">
-              <h2 className="text-2xl tracking-tight text-white/50 leading-none mb-6 font-sans">
-                HARA<span className="font-black italic text-white">FOODS</span>
+              <h2 className="text-2xl tracking-tight leading-none mb-6 font-sans">
+                <span className="font-light text-white/40">HARA</span><span className="font-bold text-white">FOODS</span>
               </h2>
               <p className="text-white/40 max-w-xs leading-relaxed text-sm">
                 Building a healthier India, one bite at a time. We believe in the power of real food, honest ingredients, and sustainable sourcing.
