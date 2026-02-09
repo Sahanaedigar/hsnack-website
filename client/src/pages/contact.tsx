@@ -172,21 +172,20 @@ export default function Contact() {
         </div>
       </section>
 
-      <footer className="bg-green-dark py-20">
+      <footer className="bg-green-dark pt-20 pb-8 relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-green-brand via-orange-brand to-green-brand" />
         <div className="container mx-auto px-6 md:px-8">
-          <div className="grid md:grid-cols-4 gap-12">
+          <div className="grid md:grid-cols-4 gap-12 mb-16">
             <div className="col-span-1 md:col-span-2">
-              <div className="mb-6">
-                <h2 className="text-2xl font-black italic tracking-tight text-white leading-none">HSNACK</h2>
-                <p className="text-[9px] font-bold tracking-[0.2em] text-white/40 uppercase mt-1">By Hara Foods & Nutrition</p>
-              </div>
+              <h2 className="text-2xl tracking-tight text-white/50 leading-none mb-6 font-sans">
+                HARA<span className="font-black italic text-white">FOODS</span>
+              </h2>
               <p className="text-white/40 max-w-xs leading-relaxed text-sm">
-                HARA Foods & Nutrition Pvt. Ltd.<br/>
-                Building a healthier India, one bite at a time.
+                Building a healthier India, one bite at a time. We believe in the power of real food, honest ingredients, and sustainable sourcing.
               </p>
             </div>
             <div>
-              <h4 className="font-bold text-white mb-8 text-xs tracking-widest uppercase">Company</h4>
+              <h4 className="font-bold text-white mb-6 text-xs tracking-widest uppercase">Company</h4>
               <ul className="space-y-4">
                 {[
                   { label: "About Us", href: "/about" },
@@ -195,27 +194,27 @@ export default function Contact() {
                   { label: "Contact", href: "/contact" }
                 ].map((link, i) => (
                   <li key={i}>
-                    <a href={link.href} className="text-white/40 hover:text-orange-300 hover:translate-x-1 inline-block transition-all duration-300 text-sm">{link.label}</a>
+                    <a href={link.href} className="text-white/40 hover:text-orange-300 transition-colors duration-300 text-sm">{link.label}</a>
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h4 className="font-bold text-white mb-8 text-xs tracking-widest uppercase">Connect</h4>
+              <h4 className="font-bold text-white mb-6 text-xs tracking-widest uppercase">Connect</h4>
               <ul className="space-y-4">
                 {["Instagram", "LinkedIn", "Twitter"].map((name, i) => (
                   <li key={i}>
-                    <a href="#" className="text-white/40 hover:text-orange-300 hover:translate-x-1 inline-block transition-all duration-300 text-sm">{name}</a>
+                    <a href="#" className="text-white/40 hover:text-orange-300 transition-colors duration-300 text-sm">{name}</a>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-          <div className="mt-16 pt-8 border-t border-white/8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/25">
-            <p>&copy; {new Date().getFullYear()} HARA Foods & Nutrition Pvt. Ltd. All rights reserved.</p>
+          <div className="border-t border-white/8 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/25">
+            <p>&copy; {new Date().getFullYear()} Hara Foods & Nutrition. All rights reserved.</p>
             <div className="flex gap-8">
-              <a href="#" className="hover:text-white/60 transition-colors duration-300">Privacy Policy</a>
-              <a href="#" className="hover:text-white/60 transition-colors duration-300">Terms of Service</a>
+              <a href="#" className="hover:text-white/50 transition-colors duration-300">Privacy Policy</a>
+              <a href="#" className="hover:text-white/50 transition-colors duration-300">Terms of Service</a>
             </div>
           </div>
         </div>

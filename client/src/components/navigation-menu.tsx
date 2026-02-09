@@ -46,12 +46,9 @@ export function NavigationMenu() {
         <div className="container mx-auto px-6 md:px-8 h-20 flex items-center justify-between">
           <Link href="/">
             <div className="cursor-pointer group select-none">
-              <h1 className="text-2xl font-black italic tracking-tight text-white group-hover:text-orange-brand transition-colors duration-300 leading-none">
-                HSNACK
+              <h1 className="text-2xl tracking-tight text-white/50 leading-none font-sans group-hover:text-white/60 transition-colors duration-300">
+                HARA<span className="font-black italic text-white group-hover:text-orange-brand transition-colors duration-300">FOODS</span>
               </h1>
-              <p className="text-[9px] font-bold tracking-[0.2em] text-white/40 uppercase mt-0.5 group-hover:text-white/60 transition-colors duration-300">
-                By Hara Foods & Nutrition
-              </p>
             </div>
           </Link>
 

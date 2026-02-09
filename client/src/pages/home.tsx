@@ -380,30 +380,29 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="bg-green-dark pt-24 pb-10 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-orange-brand/40 to-transparent" />
+      <footer className="bg-green-dark pt-20 pb-8 relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-green-brand via-orange-brand to-green-brand" />
         
         <div className="container mx-auto px-6 md:px-8 relative z-10">
-          <div className="grid md:grid-cols-12 gap-12 lg:gap-20 mb-20">
-            <div className="md:col-span-5">
-              <div className="mb-8">
-                <h2 className="text-2xl font-black italic tracking-tight text-white leading-none">HSNACK</h2>
-                <p className="text-[9px] font-bold tracking-[0.2em] text-white/40 uppercase mt-1">By Hara Foods & Nutrition</p>
-              </div>
-              <p className="text-white/50 text-base leading-relaxed max-w-sm mb-10">
+          <div className="grid md:grid-cols-12 gap-12 lg:gap-16 mb-16">
+            <div className="md:col-span-4">
+              <h2 className="text-2xl tracking-tight text-white/50 leading-none mb-6 font-sans">
+                HARA<span className="font-black italic text-white">FOODS</span>
+              </h2>
+              <p className="text-white/40 text-sm leading-relaxed max-w-xs mb-8">
                 Building a healthier India, one bite at a time. We believe in the power of real food, honest ingredients, and sustainable sourcing.
               </p>
               <div className="flex gap-3">
                 {[Instagram, Linkedin, Twitter].map((Icon, i) => (
-                  <a key={i} href="#" className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:bg-orange-brand hover:border-orange-brand hover:text-white hover:scale-110 active:scale-95 transition-all duration-300">
-                    <Icon className="w-5 h-5" />
+                  <a key={i} href="#" className="w-10 h-10 rounded-full bg-white/8 flex items-center justify-center text-white/40 hover:bg-orange-brand hover:text-white hover:scale-110 active:scale-95 transition-all duration-300" data-testid={`link-social-${i}`}>
+                    <Icon className="w-4 h-4" />
                   </a>
                 ))}
               </div>
             </div>
             
-            <div className="md:col-span-3">
-              <h4 className="font-bold text-white mb-8 tracking-widest uppercase text-xs">Company</h4>
+            <div className="md:col-span-3 md:col-start-6">
+              <h4 className="font-bold text-white mb-6 tracking-widest uppercase text-xs">Company</h4>
               <ul className="space-y-4">
                 {[
                   { label: "Our Story", href: "/about" },
@@ -413,7 +412,7 @@ export default function Home() {
                   { label: "Contact", href: "/contact" }
                 ].map((link, i) => (
                   <li key={i}>
-                    <a href={link.href} className="text-white/40 hover:text-orange-300 hover:translate-x-1 inline-block transition-all duration-300 text-sm">
+                    <a href={link.href} className="text-white/40 hover:text-orange-300 transition-colors duration-300 text-sm" data-testid={`link-footer-${link.label.toLowerCase().replace(/\s/g, '-')}`}>
                       {link.label}
                     </a>
                   </li>
@@ -422,8 +421,8 @@ export default function Home() {
             </div>
             
             <div className="md:col-span-4">
-              <h4 className="font-bold text-white mb-8 tracking-widest uppercase text-xs">Stay Updated</h4>
-              <p className="text-white/40 mb-6 text-sm leading-relaxed">Subscribe to our newsletter for new flavor drops, health tips, and exclusive offers.</p>
+              <h4 className="font-bold text-white mb-6 tracking-widest uppercase text-xs">Stay Updated</h4>
+              <p className="text-white/40 mb-5 text-sm leading-relaxed">Subscribe to our newsletter for new flavor drops and health tips.</p>
               <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-3" data-testid="form-newsletter">
                 <input 
                   type="email" 
@@ -431,23 +430,23 @@ export default function Home() {
                   placeholder="Your email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-white/25 focus:outline-none focus:border-orange-brand/40 focus:bg-white/8 transition-all duration-300 text-sm"
+                  className="bg-white/5 border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder:text-white/25 focus:outline-none focus:border-orange-brand/50 transition-all duration-300 text-sm"
                   data-testid="input-newsletter-email"
                 />
-                <button type="submit" className="bg-orange-brand text-white font-bold uppercase tracking-widest py-4 rounded-2xl hover:bg-orange-dark active:scale-[0.98] transition-all duration-300 shadow-md shadow-orange-brand/20 text-sm" data-testid="button-newsletter-subscribe">
+                <button type="submit" className="bg-orange-brand text-white font-bold uppercase tracking-widest py-3.5 rounded-xl hover:bg-orange-dark active:scale-[0.98] transition-all duration-300 text-sm" data-testid="button-newsletter-subscribe">
                   Subscribe
                 </button>
               </form>
             </div>
           </div>
           
-          <div className="border-t border-white/8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="border-t border-white/8 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-white/25 text-sm">
-              &copy; {new Date().getFullYear()} Hara Foods & Nutrition Pvt. Ltd. All rights reserved.
+              &copy; {new Date().getFullYear()} Hara Foods & Nutrition. All rights reserved.
             </p>
             <div className="flex gap-8 text-white/25 text-sm">
-              <a href="#" className="hover:text-white/60 transition-colors duration-300">Privacy Policy</a>
-              <a href="#" className="hover:text-white/60 transition-colors duration-300">Terms of Service</a>
+              <a href="#" className="hover:text-white/50 transition-colors duration-300">Privacy Policy</a>
+              <a href="#" className="hover:text-white/50 transition-colors duration-300">Terms of Service</a>
             </div>
           </div>
         </div>
