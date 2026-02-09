@@ -1,6 +1,6 @@
 import { NavigationMenu } from "@/components/navigation-menu";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Instagram, Linkedin, Twitter, Send } from "lucide-react";
+import { Mail, MapPin, Instagram, Linkedin, Twitter, Send } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -78,7 +78,6 @@ export default function Contact() {
               <div className="space-y-8">
                 {[
                   { icon: Mail, label: "Email Us", value: "rvijayar5996@gmail.com", href: "mailto:rvijayar5996@gmail.com", color: "bg-green-brand/10 text-green-brand", testId: "link-email" },
-                  { icon: Phone, label: "Call Us", value: "+91 9743915394", href: "tel:+919743915394", color: "bg-orange-brand/10 text-orange-brand", testId: "link-phone" },
                   { icon: MapPin, label: "Visit Us", value: "Bangalore, India", href: null, color: "bg-green-brand/10 text-green-brand", testId: null }
                 ].map((item, i) => (
                   <FadeIn key={i} delay={i * 0.1}>
